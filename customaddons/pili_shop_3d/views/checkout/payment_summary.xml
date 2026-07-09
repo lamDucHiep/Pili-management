@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pili_payment_checkout_summary" inherit_id="pili_shop_3d.pili_cart_summary" name="PILI Payment Checkout Summary" priority="65">
+        <xpath expr="//p[@class='pili-flow-summary__hint']" position="replace">
+            <p class="pili-flow-summary__hint" t-if="show_shorter_cart_summary">Kiểm tra lại đơn hàng</p>
+            <p class="pili-flow-summary__hint" t-elif="pili_checkout_payment_page and website_sale_order">
+                <t t-out="len(website_sale_order.website_order_line)"/> sản phẩm
+            </p>
+            <p class="pili-flow-summary__hint" t-else="">Kiểm tra lại đơn hàng</p>
+        </xpath>
+        <xpath expr="//h2[@class='pili-flow-summary__title']" position="attributes">
+            <attribute name="t-attf-class">pili-flow-summary__title #{(pili_checkout_delivery_page or pili_checkout_payment_page) and 'pili-flow-summary__title--delivery' or ''}</attribute>
+        </xpath>
+    </template>
+
+    <!-- Hide secure using CSS instead to avoid view inheritance issues -->
+    <!-- The CSS in payment_flow.css hides .pili-flow-summary__secure on confirmation and payment pages -->
+
+    <template id="pili_payment_checkout_total" inherit_id="pili_shop_3d.pili_delivery_checkout_total" name="PILI Payment Checkout Total" priority="65">
+        <xpath expr="//tr[@id='order_total_untaxed']//td[@class='pili-flow-summary__label']" position="replace">
+            <td class="pili-flow-summary__label" colspan="2">
+                <t t-if="pili_checkout_payment_page">
+                    Tạm tính
+                </t>
+                <t t-elif="pili_checkout_delivery_page">
+                    Tạm tính (<t t-out="len(website_sale_order.website_order_line)"/> sản phẩm)
+                </t>
+                <t t-else="">Tạm tính</t>
+            </td>
+        </xpath>
+    </template>
+</odoo>

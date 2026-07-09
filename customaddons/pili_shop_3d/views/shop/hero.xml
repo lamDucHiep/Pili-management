@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="products_pili_hero" inherit_id="website_sale.products" name="PILI Shop Hero">
+        <xpath expr="//div[@id='oe_structure_website_sale_products_1']" position="replace">
+            <div class="oe_structure oe_empty oe_structure_not_nearest" id="oe_structure_website_sale_products_1">
+                <div id="psHeroCarousel" class="carousel slide carousel-fade ps-shop-hero mb-5" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#psHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"/>
+                        <button type="button" data-bs-target="#psHeroCarousel" data-bs-slide-to="1" aria-label="Slide 2"/>
+                        <button type="button" data-bs-target="#psHeroCarousel" data-bs-slide-to="2" aria-label="Slide 3"/>
+                    </div>
+
+                    <div class="carousel-inner">
+                        <div class="carousel-item active" data-bs-interval="6000">
+                            <div class="container-fluid p-0">
+                                <div class="row g-0 align-items-center ps-shop-hero__row">
+                                    <div class="col-12 col-md-6 d-flex justify-content-center p-5 order-2 order-md-1">
+                                        <div class="ps-shop-hero__content text-start">
+                                            <span class="ps-shop-hero__kicker">Bộ sưu tập Mùa xuân</span>
+                                            <h1 class="ps-shop-hero__title">Tinh tế &amp; Tối giản</h1>
+                                            <p class="ps-shop-hero__desc">Những đường cắt thanh lịch và chất liệu thượng hạng, tạo nên vẻ đẹp vượt thời gian.</p>
+                                            <a href="#o_wsale_container" class="btn btn-dark ps-shop-hero__cta">Khám phá</a>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6 order-1 order-md-2 ps-shop-hero__media">
+                                        <img src="/pili_home_3d/static/src/img/user_img1.png" class="ps-shop-hero__img" alt="PILI Shop Banner 1"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item" data-bs-interval="6000">
+                            <div class="container-fluid p-0">
+                                <div class="row g-0 align-items-center ps-shop-hero__row">
+                                    <div class="col-12 col-md-6 d-flex justify-content-center p-5 order-2 order-md-1">
+                                        <div class="ps-shop-hero__content text-start">
+                                            <span class="ps-shop-hero__kicker">Bộ sưu tập Thu Đông</span>
+                                            <h1 class="ps-shop-hero__title">Phong cách &amp; Hiện đại</h1>
+                                            <p class="ps-shop-hero__desc">Sự cân bằng hoàn hảo giữa hiệu năng thể thao và tính ứng dụng thời trang cao cấp.</p>
+                                            <a href="#o_wsale_container" class="btn btn-dark ps-shop-hero__cta">Khám phá</a>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6 order-1 order-md-2 ps-shop-hero__media">
+                                        <img src="/pili_home_3d/static/src/img/user_img2.png" class="ps-shop-hero__img" alt="PILI Shop Banner 2"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item" data-bs-interval="6000">
+                            <div class="container-fluid p-0">
+                                <div class="row g-0 align-items-center ps-shop-hero__row">
+                                    <div class="col-12 col-md-6 d-flex justify-content-center p-5 order-2 order-md-1">
+                                        <div class="ps-shop-hero__content text-start">
+                                            <span class="ps-shop-hero__kicker">Sự phóng khoáng</span>
+                                            <h1 class="ps-shop-hero__title">Tự do &amp; Thoải mái</h1>
+                                            <p class="ps-shop-hero__desc">Thiết kế bay bổng tôn vinh trọn vẹn từng chuyển động tự nhiên của phái đẹp.</p>
+                                            <a href="#o_wsale_container" class="btn btn-dark ps-shop-hero__cta">Khám phá</a>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6 order-1 order-md-2 ps-shop-hero__media">
+                                        <img src="/pili_home_3d/static/src/img/user_img3.png" class="ps-shop-hero__img" alt="PILI Shop Banner 3"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="carousel-control-prev ps-shop-hero__control" type="button" data-bs-target="#psHeroCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"/>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next ps-shop-hero__control" type="button" data-bs-target="#psHeroCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"/>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+
+                <div class="container text-center ps-shop-section-header mb-5 mt-5">
+                    <h2 class="ps-shop-section-header__title">Cửa hàng</h2>
+                    <span class="ps-shop-section-header__kicker">Tất cả sản phẩm</span>
+                </div>
+
+                <div class="modal fade ps-quick-view-modal oe_website_sale" id="psQuickViewModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content ps-quick-view-modal__content">
+                            <div class="modal-body p-0 position-relative">
+                                <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close"/>
+                                <div class="row g-0 ps-quick-view-content" id="psQuickViewContent">
+                                    <div class="col-12 d-flex justify-content-center align-items-center ps-quick-view-modal__loader">
+                                        <div class="spinner-border text-dark" role="status">
+                                            <span class="visually-hidden">Loading...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

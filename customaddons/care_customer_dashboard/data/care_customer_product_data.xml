@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_care_discount" model="product.product">
+        <field name="name">Care Discount</field>
+        <field name="default_code">CARE_DISCOUNT</field>
+        <field name="type">service</field>
+        <field name="list_price">0</field>
+        <field name="taxes_id" eval="[(6, 0, [])]"/>
+    </record>
+</odoo>

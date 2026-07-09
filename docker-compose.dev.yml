@@ -1,0 +1,36 @@
+# MAINTAINER Tuan Nguyen <tuanan@hdbankamc.com.vn>
+
+services:
+  pili-mgt-dev:
+    env_file:
+      - ~/apps/pili-mgt-dev/.pili-mgt-dev-env
+    build: .
+    image: pili-mgt-dev:${CI_COMMIT_SHORT_SHA:-latest}
+    restart: always
+    networks:
+      - pili-mgt-net
+    ports:
+      - "10.10.13.35:9069:8069"
+      - "10.10.13.35:9072:8072"
+    container_name: pili-mgt-dev
+    environment:
+      - USER=$DB_USER
+      - PASSWORD=$DB_PASS
+      - HOST=$DB_HOST
+      - PORT=$DB_PORT
+    volumes:
+      - "~/apps/pili-mgt-dev/data/filestore:/var/lib/odoo/filestore:rw"
+      - type: volume
+        source: pg18-socket
+        target: /var/run/postgresql
+        read_only: false
+    command: ["odoo", "-d", "pili_mgt_dev_2", "--no-database-list"]
+
+
+networks:
+  pili-mgt-net:
+    external: true
+
+volumes:
+  pg18-socket:
+    external: true

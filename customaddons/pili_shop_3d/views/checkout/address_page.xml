@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- /shop/address — same checkout shell as delivery (wizard + summary sidebar) -->
+    <template id="pili_checkout_address_flow" inherit_id="website_sale.address" name="PILI Checkout Address Flow" priority="56">
+        <xpath expr="//t[@t-call='website_sale.checkout_layout']" position="before">
+            <t t-set="pili_checkout_address_page" t-value="True"/>
+            <t t-set="pili_checkout_delivery_page" t-value="True"/>
+        </xpath>
+        <xpath expr="//t[@t-call='website_sale.checkout_layout']" position="inside">
+            <t t-set="show_navigation_button" t-value="False"/>
+        </xpath>
+    </template>
+</odoo>

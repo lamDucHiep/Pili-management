@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+
+    <record id="view_picking_tree_inherit_pili_field" model="ir.ui.view">
+        <field name="name">stock.picking.tree.inherit.pili.field</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="note" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_form_inherit_pili_buttons" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.pili.buttons</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='button_validate' and @class='oe_highlight']" position="attributes">
+                <attribute name="groups">stock.group_stock_user,pili_inventory.stockkeeper_group</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_validate' and @class='o_btn_validate']" position="attributes">
+                <attribute name="groups">stock.group_stock_user,pili_inventory.stockkeeper_group</attribute>
+            </xpath>
+            <xpath expr="//button[@name='do_print_picking']" position="attributes">
+                <attribute name="groups">stock.group_stock_user,pili_inventory.stockkeeper_group</attribute>
+            </xpath>
+            <!--new operation-->
+            <xpath expr="//field[@name='picking_type_id']" position="before">
+                <field name="operation_type" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='location_id'][@groups='stock.group_stock_multi_locations']" position="attributes">
+                <attribute name="invisible">picking_type_code == 'incoming' or operation_type == 'pili_transfer'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='location_dest_id'][@groups='stock.group_stock_multi_locations']" position="attributes">
+                <attribute name="domain">operation_type == 'pili_transfer' and [('usage', '=', 'transit'), ('complete_name', 'ilike', 'Chuyển TĐ đến')] or (operation_type == 'pili_receipt' and [('usage', '=', 'internal'), ('warehouse_id.code', 'in', ['WH_BD', 'WH_DN', 'WH_19' ]), ('location_id.usage', '=', 'view')] or [('id', '!=', False)])</attribute>
+                <attribute name="context">{'pili_current_op_type': operation_type}</attribute>
+                <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='picking_type_id']" position="attributes">
+                <attribute name="force_save">1</attribute>
+                <attribute name="readonly">operation_type in ['pili_receipt', 'pili_transfer']</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="stock.action_picking_tree_all" model="ir.actions.act_window">
+        <field name="domain">[('operation_type', 'not in', ('pili_transfer', 'pili_receipt'))]</field>
+    </record>
+
+    <record id="stock.action_picking_tree_incoming" model="ir.actions.act_window">
+        <field name="domain">[('operation_type', 'not in', ('pili_transfer', 'pili_receipt'))]</field>
+    </record>
+
+    <record id="stock.action_picking_tree_outgoing" model="ir.actions.act_window">
+        <field name="domain">[('operation_type', 'not in', ('pili_transfer', 'pili_receipt'))]</field>
+    </record>
+
+    <record id="stock.action_picking_tree_internal" model="ir.actions.act_window">
+        <field name="domain">[('operation_type', 'not in', ('pili_transfer', 'pili_receipt'))]</field>
+    </record>
+
+    <record id="it_from_main_inventory_action_server" model="ir.actions.server">
+        <field name="name">Internal transfer from main inventory</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_get_internal_transfer_from_main_inventory()</field>
+    </record>
+
+    <record id="rcpt_from_main_inventory_action_server" model="ir.actions.server">
+        <field name="name">Receipt from main inventory</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_get_receipt_from_main_inventory()</field>
+    </record>
+
+    <record id="view_picking_form_pili_outgoing_label" model="ir.ui.view">
+        <field name="name">stock.picking.form.pili.outgoing.label</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='o_td_label']/label[@for='partner_id'][1]" position="attributes">
+                <attribute name="string">Customer</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

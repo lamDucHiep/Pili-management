@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="uom_chiec" model="uom.uom">
+            <field name="name">chiếc</field>
+        </record>
+        <record id="uom_cai" model="uom.uom">
+            <field name="name">cái</field>
+        </record>
+        <record id="uom_chai" model="uom.uom">
+            <field name="name">chai</field>
+        </record>
+        <record id="uom_qua" model="uom.uom">
+            <field name="name">quả</field>
+        </record>
+        <record id="uom_goi" model="uom.uom">
+            <field name="name">gói</field>
+        </record>
+        <record id="uom_cay" model="uom.uom">
+            <field name="name">cây</field>
+        </record>
+        <record id="uom_doi" model="uom.uom">
+            <field name="name">đôi</field>
+        </record>
+        <record id="uom_trai" model="uom.uom">
+            <field name="name">trái</field>
+        </record>
+        
+    </data>
+</odoo>

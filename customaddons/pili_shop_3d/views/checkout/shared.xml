@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Shared snippets for shop → cart → checkout → payment.
+        Call via t-call="pili_shop_3d.<template_id>".
+    -->
+
+    <template id="pili_flow_page_header" name="PILI Flow Page Header">
+        <t t-set="pili_flow_step" t-value="current_website_checkout_step_href or ''"/>
+        <t t-set="pili_flow_title" t-value="pili_flow_title or ''"/>
+        <t t-if="not pili_flow_title">
+            <t t-if="pili_flow_step == '/shop/cart' or pili_flow_step == ''">
+                <t t-set="pili_flow_title">Giỏ hàng của bạn</t>
+            </t>
+            <t t-elif="pili_flow_step in ('/shop/checkout', '/shop/address')">
+                <t t-set="pili_flow_title">Thông tin giao hàng</t>
+            </t>
+            <t t-elif="pili_flow_step == '/shop/payment'">
+                <t t-set="pili_flow_title">Thanh toán</t>
+            </t>
+            <t t-else="">
+                <t t-set="pili_flow_title">Đơn hàng</t>
+            </t>
+        </t>
+        <header class="pili-flow-header">
+            <h1 class="pili-flow-header__title" t-out="pili_flow_title"/>
+            <p t-if="pili_flow_step == '/shop/cart' and website_sale_order and website_sale_order.website_order_line"
+               class="pili-flow-header__subtitle pili-cart-count">
+                <t t-out="len(website_sale_order.website_order_line)"/>/<t t-out="len(website_sale_order.website_order_line)"/> sản phẩm được chọn
+            </p>
+        </header>
+    </template>
+
+    <template id="pili_flow_back_link" name="PILI Flow Back Link">
+        <a class="pili-back-to-shop" href="/shop" aria-label="Tiếp tục mua sắm" title="Tiếp tục mua sắm">
+            <span class="material-symbols-outlined pili-back-to-shop__icon" aria-hidden="true">arrow_back</span>
+            <span class="pili-back-to-shop__label">Tiếp tục mua sắm</span>
+        </a>
+    </template>
+
+    <template id="pili_flow_summary_secure" name="PILI Flow Summary Secure Badge">
+        <div class="pili-flow-summary__secure">
+            <span class="material-symbols-outlined pili-flow-summary__secure-icon" aria-hidden="true">lock</span>
+            <span>Thanh toán an toàn &amp; bảo mật</span>
+        </div>
+    </template>
+
+    <template id="pili_flow_mobile_nav" name="PILI Flow Mobile Nav">
+        <nav class="pili-flow-mobile-nav d-lg-none" aria-label="PILI mobile navigation">
+            <a class="pili-flow-mobile-nav__item" href="/shop">
+                <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+                <span>Shop</span>
+            </a>
+            <a class="pili-flow-mobile-nav__item" href="/fit">
+                <span class="material-symbols-outlined" aria-hidden="true">straighten</span>
+                <span>Fit</span>
+            </a>
+            <a class="pili-flow-mobile-nav__item is-active" href="/shop/cart">
+                <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+                <span>Cart</span>
+            </a>
+            <a class="pili-flow-mobile-nav__item" href="/my/home">
+                <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </template>
+
+    <!-- PILI Success Page: clean centered, follows ARCHITECTURE.md (pili-flow-* classes, CSS in refinements last, layout in CSS not markup, pili tokens) -->
+    <template id="pili_shop_confirmation" inherit_id="website_sale.confirmation" name="PILI Shop Confirmation" priority="100">
+        <xpath expr="//t[@t-call='website_sale.checkout_layout']" position="replace">
+            <t t-call="website.layout">
+                <!-- Header shown (user requested), footer hidden for clean success look -->
+                <t t-set="no_footer" t-value="True"/>
+                <t t-set="show_navigation_button" t-value="False"/>
+                <t t-set="show_wizard_checkout" t-value="False"/>
+                <t t-set="show_mobile_cart_summary" t-value="False"/>
+                <t t-set="show_footer" t-value="False"/>
+                <t t-set="additional_title">Đặt hàng thành công</t>
+                <t t-set="body_classname" t-value="'o_website_sale_checkout pili-checkout-confirmation-page'"/>
+
+                <div id="wrap" class="pili-flow d-flex flex-column flex-grow-1">
+                    <main class="pili-flow-success">
+                        <!-- Check Icon -->
+                        <div class="pili-flow-success__icon">
+                            <span class="material-symbols-outlined">check</span>
+                        </div>
+
+                        <!-- Title -->
+                        <h1 class="pili-flow-success__title">Đặt hàng thành công!</h1>
+
+                        <!-- Subtitle -->
+                        <p class="pili-flow-success__subtitle">
+                            Cảm ơn bạn đã tin tưởng Pili Sport. Mã đơn hàng của bạn là
+                            <span class="pili-flow-success__order">#<t t-out="order.name"/></span>.
+                        </p>
+
+                        <!-- Info Box (shipping + email) -->
+                        <div class="pili-flow-success__box">
+                            <div class="pili-flow-success__info">
+                                <span class="material-symbols-outlined pili-flow-success__info-icon">local_shipping</span>
+                                <div class="pili-flow-success__info-body">
+                                    <div class="pili-flow-success__info-title">Thời gian giao hàng dự kiến</div>
+                                    <p class="pili-flow-success__info-text">Đơn hàng của bạn sẽ được giao trong vòng 2-4 ngày làm việc. Chúng tôi sẽ gửi email thông báo khi đơn hàng bắt đầu vận chuyển.</p>
+                                </div>
+                            </div>
+                            <div class="pili-flow-success__divider"></div>
+                            <div class="pili-flow-success__info">
+                                <span class="material-symbols-outlined pili-flow-success__info-icon">mail</span>
+                                <div class="pili-flow-success__info-body">
+                                    <div class="pili-flow-success__info-title">Xác nhận qua Email</div>
+                                    <p class="pili-flow-success__info-text">Hóa đơn chi tiết đã được gửi đến địa chỉ email của bạn.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="pili-flow-success__actions">
+                            <a href="/shop" class="pili-flow-success__btn">Tiếp tục mua sắm</a>
+                            <a href="/my/orders" class="pili-flow-success__btn pili-flow-success__btn--secondary">Xem lịch sử đơn hàng</a>
+                        </div>
+                    </main>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

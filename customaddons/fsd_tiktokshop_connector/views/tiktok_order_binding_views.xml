@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tiktok_order_binding_list" model="ir.ui.view">
+        <field name="name">tiktok.order.binding.list</field>
+        <field name="model">tiktok.order.binding</field>
+        <field name="arch" type="xml">
+            <list string="TikTok Orders" create="false">
+                <field name="tiktok_order_id"/>
+                <field name="shop_id"/>
+                <field name="sale_order_id"/>
+                <field name="tiktok_order_status"/>
+                <field name="state"/>
+                <field name="sync_status"/>
+                <field name="customer_partner_id"/>
+                <field name="amount_total"/>
+                <field name="currency"/>
+                <field name="last_sync_at"/>
+                <field name="last_error_message"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tiktok_order_binding_form" model="ir.ui.view">
+        <field name="name">tiktok.order.binding.form</field>
+        <field name="model">tiktok.order.binding</field>
+        <field name="arch" type="xml">
+            <form string="TikTok Order Binding" create="false">
+                <header>
+                    <button name="action_sync_status" string="Sync Status" type="object"/>
+                    <button name="action_reprocess_order" string="Reprocess Order" type="object"/>
+                    <button name="action_open_sale_order" string="Open Sale Order" type="object" invisible="not sale_order_id"/>
+                    <button name="action_create_sale_order" string="Create Sale Order" type="object" invisible="sale_order_id"/>
+                    <button name="action_view_raw_json" string="View Raw JSON" type="object"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="shop_id" readonly="1"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="sale_order_id" readonly="1"/>
+                            <field name="customer_partner_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="tiktok_order_id" readonly="1"/>
+                            <field name="tiktok_order_status" readonly="1"/>
+                            <field name="state" readonly="1"/>
+                            <field name="sync_status" readonly="1"/>
+                            <field name="odoo_state" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="fulfillment_type" readonly="1"/>
+                            <field name="delivery_type" readonly="1"/>
+                            <field name="payment_method" readonly="1"/>
+                            <field name="currency" readonly="1"/>
+                            <field name="currency_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="amount_total" readonly="1"/>
+                            <field name="shipping_amount" readonly="1"/>
+                            <field name="discount_amount" readonly="1"/>
+                            <field name="tax_amount" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="recipient_name" readonly="1"/>
+                            <field name="recipient_phone" readonly="1"/>
+                            <field name="buyer_message" readonly="1"/>
+                            <field name="seller_note" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="last_sync_at" readonly="1"/>
+                            <field name="last_status_sync_at" readonly="1"/>
+                            <field name="last_error_code" readonly="1"/>
+                            <field name="last_error_message" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines">
+                            <field name="line_binding_ids" readonly="1">
+                                <list>
+                                    <field name="tiktok_order_line_id"/>
+                                    <field name="tiktok_product_id"/>
+                                    <field name="tiktok_sku_id"/>
+                                    <field name="seller_sku"/>
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="unit_price"/>
+                                    <field name="subtotal"/>
+                                    <field name="discount_amount"/>
+                                    <field name="tax_amount"/>
+                                    <field name="sale_order_line_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Payment JSON">
+                            <field name="payment_json" widget="text" readonly="1"/>
+                        </page>
+                        <page string="Price JSON">
+                            <field name="price_json" widget="text" readonly="1"/>
+                        </page>
+                        <page string="Address JSON">
+                            <field name="shipping_address_json" widget="text" readonly="1"/>
+                        </page>
+                        <page string="Package JSON">
+                            <field name="package_json" widget="text" readonly="1"/>
+                        </page>
+                        <page string="Raw JSON">
+                            <field name="raw_order_json" widget="text" readonly="1"/>
+                        </page>
+                        <page string="Warnings">
+                            <field name="warning_message" widget="text" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tiktok_order_binding_search" model="ir.ui.view">
+        <field name="name">tiktok.order.binding.search</field>
+        <field name="model">tiktok.order.binding</field>
+        <field name="arch" type="xml">
+            <search string="TikTok Orders">
+                <field name="tiktok_order_id"/>
+                <field name="shop_id"/>
+                <field name="sale_order_id"/>
+                <field name="customer_partner_id"/>
+                <filter name="filter_unpaid" string="Unpaid" domain="[('state', '=', 'unpaid')]"/>
+                <filter name="filter_on_hold" string="On Hold" domain="[('state', '=', 'on_hold')]"/>
+                <filter name="filter_awaiting" string="Awaiting Shipment" domain="[('state', '=', 'awaiting_shipment')]"/>
+                <filter name="filter_in_transit" string="In Transit" domain="[('state', '=', 'in_transit')]"/>
+                <filter name="filter_completed" string="Completed" domain="[('state', '=', 'completed')]"/>
+                <filter name="filter_cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <filter name="filter_sync_error" string="Error" domain="[('sync_status', '=', 'error')]"/>
+                <filter name="filter_without_sale" string="No Sale Order" domain="[('sale_order_id', '=', False)]"/>
+                <separator/>
+                <filter name="group_by_shop" string="Shop" context="{'group_by': 'shop_id'}"/>
+                <filter name="group_by_state" string="State" context="{'group_by': 'state'}"/>
+                <filter name="group_by_sync_status" string="Sync Status" context="{'group_by': 'sync_status'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tiktok_order_binding" model="ir.actions.act_window">
+        <field name="name">TikTok Orders</field>
+        <field name="res_model">tiktok.order.binding</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

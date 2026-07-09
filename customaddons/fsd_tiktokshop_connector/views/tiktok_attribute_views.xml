@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tiktok_attribute_list" model="ir.ui.view">
+        <field name="name">tiktok.attribute.list</field>
+        <field name="model">tiktok.attribute</field>
+        <field name="arch" type="xml">
+            <list string="TikTok Attributes">
+                <field name="shop_id"/>
+                <field name="category_id"/>
+                <field name="name"/>
+                <field name="tiktok_attribute_id"/>
+                <field name="required"/>
+                <field name="attribute_scope"/>
+                <field name="is_multiple_selection"/>
+                <field name="allow_custom_value"/>
+                <field name="input_type"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tiktok_attribute_form" model="ir.ui.view">
+        <field name="name">tiktok.attribute.form</field>
+        <field name="model">tiktok.attribute</field>
+        <field name="arch" type="xml">
+            <form string="TikTok Attribute">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="tiktok_attribute_id"/>
+                            <field name="shop_id"/>
+                            <field name="category_id"/>
+                        </group>
+                        <group>
+                            <field name="required"/>
+                            <field name="attribute_scope"/>
+                            <field name="input_type"/>
+                            <field name="value_type"/>
+                            <field name="is_multiple_selection"/>
+                            <field name="allow_custom_value"/>
+                            <field name="unit_supported"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Values">
+                            <field name="value_ids">
+                                <list editable="bottom">
+                                    <field name="sequence"/>
+                                    <field name="name"/>
+                                    <field name="display_name"/>
+                                    <field name="tiktok_attribute_value_id"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Raw Data">
+                            <field name="raw_data" widget="text" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tiktok_attribute" model="ir.actions.act_window">
+        <field name="name">Attributes</field>
+        <field name="res_model">tiktok.attribute</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_tiktok_attribute_search" model="ir.ui.view">
+        <field name="name">tiktok.attribute.search</field>
+        <field name="model">tiktok.attribute</field>
+        <field name="arch" type="xml">
+            <search string="TikTok Attributes">
+                <field name="name"/>
+                <field name="tiktok_attribute_id"/>
+                <field name="category_id"/>
+                <field name="shop_id"/>
+                <filter name="filter_required" string="Required" domain="[('required', '=', True)]"/>
+                <filter name="filter_sales" string="Sales" domain="[('attribute_scope', '=', 'sales')]"/>
+                <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_tiktok_attribute_value_list" model="ir.ui.view">
+        <field name="name">tiktok.attribute.value.list</field>
+        <field name="model">tiktok.attribute.value</field>
+        <field name="arch" type="xml">
+            <list string="TikTok Attribute Values">
+                <field name="attribute_id"/>
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="display_name"/>
+                <field name="tiktok_attribute_value_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tiktok_attribute_value_form" model="ir.ui.view">
+        <field name="name">tiktok.attribute.value.form</field>
+        <field name="model">tiktok.attribute.value</field>
+        <field name="arch" type="xml">
+            <form string="TikTok Attribute Value">
+                <sheet>
+                    <group>
+                        <field name="attribute_id"/>
+                        <field name="sequence"/>
+                        <field name="name"/>
+                        <field name="display_name"/>
+                        <field name="tiktok_attribute_value_id"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="raw_data" widget="text" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tiktok_attribute_value_search" model="ir.ui.view">
+        <field name="name">tiktok.attribute.value.search</field>
+        <field name="model">tiktok.attribute.value</field>
+        <field name="arch" type="xml">
+            <search string="TikTok Attribute Values">
+                <field name="attribute_id"/>
+                <field name="name"/>
+                <field name="tiktok_attribute_value_id"/>
+                <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tiktok_attribute_value" model="ir.actions.act_window">
+        <field name="name">Attribute Values</field>
+        <field name="res_model">tiktok.attribute.value</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Keep checkout address dropdowns self-contained for new/cloud databases.
+        This runs during module install/upgrade so Website users do not need CLI
+        access to seed res.district/res.ward manually.
+    -->
+    <function model="mobile.address.api" name="sync_dvhcvn"/>
+</odoo>

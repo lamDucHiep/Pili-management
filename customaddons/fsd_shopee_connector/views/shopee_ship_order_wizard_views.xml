@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_shopee_ship_order_wizard_form" model="ir.ui.view">
+        <field name="name">shopee.ship.order.wizard.form</field>
+        <field name="model">shopee.ship.order.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Ship Shopee Order">
+                <group>
+                    <group>
+                        <field name="order_id"/>
+                        <field name="order_sn"/>
+                        <field name="order_status"/>
+                    </group>
+                    <group>
+                        <field name="package_number"/>
+                        <field name="shipping_method" widget="radio"/>
+                    </group>
+                </group>
+                <group invisible="1">
+                    <field name="show_raw_parameters"/>
+                    <field name="option_ids"/>
+                </group>
+                <separator string="Shipping Options"/>
+                <group>
+                    <field name="parameter_summary" readonly="1"/>
+                </group>
+                <group string="Pickup" invisible="shipping_method != 'pickup'">
+                    <field
+                        name="pickup_address_option_id"
+                        domain="[('wizard_id', '=', id), ('option_type', '=', 'pickup_address')]"
+                    />
+                    <field
+                        name="pickup_time_option_id"
+                        domain="[('wizard_id', '=', id), ('option_type', '=', 'pickup_time')]"
+                    />
+                </group>
+                <group string="Dropoff" invisible="shipping_method != 'dropoff'">
+                    <field
+                        name="dropoff_branch_option_id"
+                        domain="[('wizard_id', '=', id), ('option_type', '=', 'dropoff_branch')]"
+                    />
+                </group>
+                <group string="Non-integrated" invisible="shipping_method != 'non_integrated'">
+                    <field
+                        name="non_integrated_payload"
+                        placeholder='{"tracking_number": "TRACKING_NUMBER"}'
+                    />
+                </group>
+                <group string="Raw Parameters" invisible="not show_raw_parameters">
+                    <field name="shipping_parameters" nolabel="1"/>
+                </group>
+                <footer>
+                    <button name="action_get_shipping_parameters" string="Get Parameters" type="object"/>
+                    <button
+                        name="action_toggle_raw_parameters"
+                        string="View Raw"
+                        type="object"
+                        invisible="show_raw_parameters"
+                    />
+                    <button
+                        name="action_toggle_raw_parameters"
+                        string="Hide Raw"
+                        type="object"
+                        invisible="not show_raw_parameters"
+                    />
+                    <button name="action_confirm_ship_order" string="Confirm Ship" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

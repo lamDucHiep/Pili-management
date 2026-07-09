@@ -1,0 +1,77 @@
+:root {
+        --paper: oklch(99.4% 0.006 92);
+        --paper-warm: oklch(98.2% 0.012 92);
+        --ink: oklch(32% 0.048 224);
+        --ink-strong: oklch(26% 0.055 218);
+        --muted: oklch(48% 0.038 226);
+        --soft-text: oklch(42% 0.045 226 / 0.76);
+        --warm-label: oklch(43% 0.065 32);
+        --line: oklch(88% 0.036 78 / 0.62);
+        --glass: oklch(100% 0.018 82 / 0.62);
+        --rose: oklch(76% 0.16 18);
+        --citrus: oklch(88% 0.18 114);
+        --aqua: oklch(80% 0.14 202);
+        --violet: oklch(68% 0.13 300);
+        --shadow: 0 30px 86px oklch(42% 0.06 260 / 0.13);
+        --display: "Urbanist", "Be Vietnam Pro", system-ui, sans-serif;
+        --body: "Be Vietnam Pro", system-ui, sans-serif;
+        --font-editorial: "Cormorant Garamond", "Be Vietnam Pro", serif;
+        --font-hero: var(--font-editorial);
+        --font-collection: var(--font-editorial);
+        --font-story: var(--font-editorial);
+        --font-lookbook: var(--font-editorial);
+        --font-cta: var(--font-editorial);
+        --font-product: "Urbanist", "Be Vietnam Pro", system-ui, sans-serif;
+        --heading-weight: 300;
+        --label-weight: 400;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--paper);
+        color: var(--ink);
+        scroll-behavior: auto;
+      }
+      body {
+        margin: 0;
+        min-height: 100%;
+        font-family: var(--body);
+        background-color: oklch(99.6% 0.004 92);
+        background:
+          radial-gradient(
+            circle at 16% 10%,
+            oklch(94% 0.1 20 / 0.22),
+            transparent 26rem
+          ),
+          radial-gradient(
+            circle at 84% 10%,
+            oklch(94% 0.1 205 / 0.2),
+            transparent 28rem
+          ),
+          linear-gradient(
+            145deg,
+            oklch(99.8% 0.003 92),
+            oklch(99.2% 0.006 100) 54%,
+            oklch(99.4% 0.008 332)
+          );
+        color: var(--ink);
+        overflow-x: hidden;
+        font-weight: 300;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+      }
+      ::selection {
+        background: var(--ink);
+        color: var(--paper);
+      }
+

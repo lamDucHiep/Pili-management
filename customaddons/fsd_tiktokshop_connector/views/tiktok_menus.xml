@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_tiktok_products" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_tiktok_orders" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="res_model">tiktok.order.binding</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_tiktok_shop_root"
+        name="TikTok Shop"
+        sequence="60"
+        web_icon="fsd_tiktokshop_connector,static/description/icon.png"
+        groups="fsd_tiktokshop_connector.tiktok_group_user"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_configuration"
+        name="Configuration"
+        parent="menu_tiktok_shop_root"
+        action="action_tiktok_shop_config"
+        sequence="10"
+        groups="fsd_tiktokshop_connector.tiktok_group_manager"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_shops"
+        name="Shops"
+        parent="menu_tiktok_shop_root"
+        action="action_tiktok_shop"
+        sequence="20"
+        groups="fsd_tiktokshop_connector.tiktok_group_manager"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_categories"
+        name="Categories"
+        parent="menu_tiktok_shop_root"
+        action="action_tiktok_category"
+        sequence="25"
+        groups="fsd_tiktokshop_connector.tiktok_group_user"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_products_root"
+        name="Products"
+        parent="menu_tiktok_shop_root"
+        sequence="30"
+        groups="fsd_tiktokshop_connector.tiktok_group_user"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_products"
+        name="Product Bindings"
+        parent="menu_tiktok_shop_products_root"
+        action="action_tiktok_product_binding"
+        sequence="30"
+        groups="fsd_tiktokshop_connector.tiktok_group_user"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_import_batches"
+        name="Import Batches"
+        parent="menu_tiktok_shop_products_root"
+        action="action_tiktok_product_import_batch"
+        sequence="32"
+        groups="fsd_tiktokshop_connector.tiktok_group_user"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_import_lines"
+        name="Import Lines"
+        parent="menu_tiktok_shop_products_root"
+        action="action_tiktok_product_import_line"
+        sequence="33"
+        groups="fsd_tiktokshop_connector.tiktok_group_user"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_sku_bindings"
+        name="SKU Bindings"
+        parent="menu_tiktok_shop_products_root"
+        action="action_tiktok_sku_binding"
+        sequence="31"
+        groups="fsd_tiktokshop_connector.tiktok_group_user"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_orders"
+        name="Orders"
+        parent="menu_tiktok_shop_root"
+        action="action_tiktok_order_binding"
+        sequence="40"
+        groups="fsd_tiktokshop_connector.tiktok_group_user"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_category_mapping"
+        name="Category Mappings"
+        parent="menu_tiktok_shop_configuration"
+        action="action_tiktok_category_mapping"
+        sequence="11"
+        groups="fsd_tiktokshop_connector.tiktok_group_manager"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_attribute_mapping"
+        name="Attribute Mappings"
+        parent="menu_tiktok_shop_configuration"
+        action="action_tiktok_attribute_mapping"
+        sequence="12"
+        groups="fsd_tiktokshop_connector.tiktok_group_manager"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_attributes"
+        name="Attributes"
+        parent="menu_tiktok_shop_configuration"
+        action="action_tiktok_attribute"
+        sequence="13"
+        groups="fsd_tiktokshop_connector.tiktok_group_manager"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_category_rules"
+        name="Category Rules"
+        parent="menu_tiktok_shop_configuration"
+        action="action_tiktok_category_rule"
+        sequence="14"
+        groups="fsd_tiktokshop_connector.tiktok_group_manager"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_attribute_values"
+        name="Attribute Values"
+        parent="menu_tiktok_shop_configuration"
+        action="action_tiktok_attribute_value"
+        sequence="15"
+        groups="fsd_tiktokshop_connector.tiktok_group_manager"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_warehouses"
+        name="Warehouses"
+        parent="menu_tiktok_shop_configuration"
+        action="action_tiktok_warehouse"
+        sequence="16"
+        groups="fsd_tiktokshop_connector.tiktok_group_manager"
+    />
+
+    <menuitem
+        id="menu_tiktok_shop_logs"
+        name="Logs"
+        parent="menu_tiktok_shop_root"
+        action="action_tiktok_api_log"
+        sequence="50"
+        groups="fsd_tiktokshop_connector.tiktok_group_user"
+    />
+</odoo>

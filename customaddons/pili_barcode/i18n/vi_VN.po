@@ -1,0 +1,486 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* pili_barcode
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-27 07:20+0000\n"
+"PO-Revision-Date: 2026-05-27 07:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: pili_barcode
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_delivery_form_view
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_receipt_form_view
+msgid "Are you sure you want to save the scanned quantities?"
+msgstr "Bạn có chắc chắn muốn lưu tiến độ quét không?"
+
+#. module: pili_barcode
+#: model:ir.model.fields,field_description:pili_barcode.field_stock_move__barcode
+#: model:ir.model.fields,field_description:pili_barcode.field_stock_picking__barcode
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_delivery_form_view
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_receipt_form_view
+msgid "Barcode"
+msgstr "Mã vạch"
+
+#. module: pili_barcode
+#: model:ir.ui.menu,name:pili_barcode.menu_pili_barcode_root
+msgid "Barcode Scanning"
+msgstr "Quét mã vạch"
+
+#. module: pili_barcode
+#: model:ir.model.fields,help:pili_barcode.field_stock_move__barcode
+#: model:ir.model.fields,help:pili_barcode.field_stock_picking__barcode
+msgid "Barcode for Scanning Product"
+msgstr "Mã vạch để quét sản phẩm"
+
+#. module: pili_barcode
+#: model:ir.actions.act_window,name:pili_barcode.action_pili_barcode_delivery
+#: model:ir.ui.menu,name:pili_barcode.menu_pili_barcode_delivery
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_delivery_list_view
+msgid "Delivery (Barcode)"
+msgstr "Xuất kho (Barcode)"
+
+#. module: pili_barcode
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_delivery_list_view
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_receipt_list_view
+msgid "Destination Location"
+msgstr "Địa điểm đích"
+
+#. module: pili_barcode
+#: model:ir.model.fields,field_description:pili_barcode.field_stock_move__display_name
+#: model:ir.model.fields,field_description:pili_barcode.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: pili_barcode
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_delivery_form_view
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_receipt_form_view
+msgid "Effective Date"
+msgstr "Ngày hiệu lực"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Failed to process batch scans."
+msgstr "Không thể xử lý quét hàng loạt."
+
+#. module: pili_barcode
+#: model:ir.model.fields,field_description:pili_barcode.field_stock_move__id
+#: model:ir.model.fields,field_description:pili_barcode.field_stock_picking__id
+msgid "ID"
+msgstr "ID"
+
+#. module: pili_barcode
+#. odoo-python
+#: code:addons/pili_barcode/models/stock_picking.py:0
+msgid "Internal Server Error: %s"
+msgstr "Lỗi máy chủ nội bộ: %s"
+
+#. module: pili_barcode
+#. odoo-python
+#: code:addons/pili_barcode/models/stock_picking.py:0
+msgid "No barcodes to process."
+msgstr "Không có mã vạch nào để xử lý."
+
+#. module: pili_barcode
+#. odoo-python
+#: code:addons/pili_barcode/models/stock_picking.py:0
+msgid "No scan data to commit."
+msgstr "Không có dữ liệu quét nào để lưu."
+
+
+#. module: pili_barcode
+#. odoo-python
+#: code:addons/pili_barcode/models/stock_picking.py:0
+msgid "No products match these barcodes: %s"
+msgstr "Không có sản phẩm nào khớp với các mã vạch này: %s"
+
+#. module: pili_barcode
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_delivery_list_view
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_receipt_list_view
+msgid "Picking Number"
+msgstr "Mã phiếu"
+
+#. module: pili_barcode
+#. odoo-python
+#: code:addons/pili_barcode/models/stock_picking.py:0
+msgid "Picking record not found."
+msgstr "Không tìm thấy bản ghi phiếu chuyển hàng."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Please save or reload the picking record."
+msgstr "Vui lòng lưu hoặc tải lại bản ghi phiếu."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/xml/barcode_scanner_field.xml:0
+msgid "Processing scanned data..."
+msgstr "Đang xử lý dữ liệu quét..."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/xml/barcode_scanner_field.xml:0
+msgid "Ready to scan"
+msgstr "Sẵn sàng quét"
+
+#. module: pili_barcode
+#: model:ir.actions.act_window,name:pili_barcode.action_pili_barcode_receipt
+#: model:ir.ui.menu,name:pili_barcode.menu_pili_barcode_receipt
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_receipt_list_view
+msgid "Receipt (Barcode)"
+msgstr "Nhập kho (Barcode)"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/xml/barcode_scanner_field.xml:0
+msgid "SCAN"
+msgstr "QUÉT"
+
+#. module: pili_barcode
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_delivery_form_view
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_receipt_form_view
+msgid "Save"
+msgstr "Lưu"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Scan Error"
+msgstr "Lỗi quét"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Scan Failed"
+msgstr "Quét thất bại"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Scan Timeout"
+msgstr "Quét quá giờ"
+
+#. module: pili_barcode
+#: model_terms:ir.actions.act_window,help:pili_barcode.action_pili_barcode_receipt
+msgid "Scan incoming barcodes"
+msgstr "Quét mã vạch hàng nhập kho"
+
+#. module: pili_barcode
+#: model_terms:ir.actions.act_window,help:pili_barcode.action_pili_barcode_delivery
+msgid "Scan outgoing barcodes"
+msgstr "Quét mã vạch hàng xuất kho"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Scan processing timeout. Please scan again."
+msgstr "Quá thời gian xử lý quét. Vui lòng quét lại."
+
+#. module: pili_barcode
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_delivery_list_view
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_receipt_list_view
+msgid "Scheduled Date"
+msgstr "Ngày lên lịch"
+
+#. module: pili_barcode
+#: model_terms:ir.actions.act_window,help:pili_barcode.action_pili_barcode_delivery
+msgid ""
+"Select an existing delivery order or create a new one to start scanning "
+"products."
+msgstr ""
+"Chọn một lệnh giao hàng hiện có hoặc tạo mới để bắt đầu quét các sản phẩm."
+
+#. module: pili_barcode
+#: model_terms:ir.actions.act_window,help:pili_barcode.action_pili_barcode_receipt
+msgid ""
+"Select an existing receipt or create a new one to start scanning products."
+msgstr ""
+"Chọn một phiếu nhập kho hiện có hoặc tạo mới để bắt đầu quét các sản phẩm."
+
+#. module: pili_barcode
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_delivery_list_view
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_receipt_list_view
+msgid "Source Document"
+msgstr "Chứng từ gốc"
+
+#. module: pili_barcode
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_delivery_list_view
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_receipt_list_view
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: pili_barcode
+#: model:ir.model,name:pili_barcode.model_stock_move
+msgid "Stock Move"
+msgstr "Điều chuyển tồn kho"
+
+#. module: pili_barcode
+#. odoo-python
+#: code:addons/pili_barcode/models/stock_picking.py:0
+msgid "Successfully processed %d scans."
+msgstr "Đã xử lý thành công %d lượt quét."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "System connection error."
+msgstr "Lỗi kết nối hệ thống."
+
+#. module: pili_barcode
+#: model:ir.model,name:pili_barcode.model_stock_picking
+msgid "Transfer"
+msgstr "Lệnh chuyển hàng"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/xml/barcode_scanner_field.xml:0
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_delivery_form_view
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_receipt_form_view
+msgid "Type manually..."
+msgstr "Nhập thủ công..."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "You have unsaved scanned quantities. Are you sure you want to leave?"
+msgstr "Bạn có số lượng đã quét chưa lưu. Bạn có chắc chắn muốn rời khỏi trang không?"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "No scanned items to save."
+msgstr "Không có mặt hàng đã quét nào để lưu."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Scanned quantities saved successfully."
+msgstr "Đã lưu thành công số lượng đã quét."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Failed to save scanned quantities."
+msgstr "Lưu số lượng quét thất bại."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Save Error"
+msgstr "Lỗi lưu dữ liệu"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "System connection error during save."
+msgstr "Lỗi kết nối hệ thống trong lúc lưu."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Product barcode not found in system."
+msgstr "Không tìm thấy mã vạch sản phẩm trong hệ thống."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Unknown Product"
+msgstr "Sản phẩm không xác định"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Failed to locate picking ID. Please reload."
+msgstr "Không thể xác định ID phiếu. Vui lòng tải lại trang."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "unsaved scans"
+msgstr "mã quét chưa lưu"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Scanned: %s"
+msgstr "Đã quét: %s"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Added extra product: %s"
+msgstr "Đã thêm sản phẩm ngoài kế hoạch: %s"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Added extra product %s to save queue."
+msgstr "Đã thêm sản phẩm ngoài kế hoạch %s vào hàng đợi."
+
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Failed to add extra product."
+msgstr "Không thể thêm sản phẩm ngoài kế hoạch."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Failed to add extra product due to network error."
+msgstr "Không thể thêm sản phẩm ngoài kế hoạch do lỗi kết nối mạng."
+
+#. module: pili_barcode
+#: code:addons/pili_barcode/models/stock_picking.py:0
+msgid "Product added successfully."
+msgstr "Thêm sản phẩm thành công."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Changes saved successfully."
+msgstr "Đã lưu thành công."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Failed to save changes."
+msgstr "Lưu thất bại."
+
+#. module: pili_barcode
+#: model:ir.actions.act_window,name:pili_barcode.action_pili_barcode_internal
+#: model:ir.ui.menu,name:pili_barcode.menu_pili_barcode_internal
+#: model_terms:ir.ui.view,arch_db:pili_barcode.pili_barcode_picking_internal_list_view
+msgid "Internal Transfer (Barcode)"
+msgstr "Chuyển kho nội bộ (Barcode)"
+
+#. module: pili_barcode
+#: model_terms:ir.actions.act_window,help:pili_barcode.action_pili_barcode_internal
+msgid "Scan internal transfer barcodes"
+msgstr "Quét mã vạch chuyển kho nội bộ"
+
+#. module: pili_barcode
+#: model_terms:ir.actions.act_window,help:pili_barcode.action_pili_barcode_internal
+msgid ""
+"Select an existing internal transfer or create a new one to start scanning "
+"products."
+msgstr ""
+"Chọn một phiếu chuyển kho nội bộ hiện có hoặc tạo mới để bắt đầu quét các sản phẩm."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Draft Document"
+msgstr "Phiếu nháp"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Please click 'Mark as Todo' before scanning barcodes."
+msgstr "Vui lòng bấm 'Chuẩn bị' trước khi quét mã vạch."
+
+#. module: pili_barcode
+#: model_terms:ir.ui.view,arch_db:pili_barcode.stock_picking_form_inherit_pili_barcode
+msgid "Save"
+msgstr "Lưu"
+
+#. module: pili_barcode
+#: code:addons/pili_barcode/models/stock_picking.py:0
+msgid "Successfully processed %d scans."
+msgstr "Đã xử lý thành công %d mã quét."
+
+#. module: pili_barcode
+#: code:addons/pili_barcode/models/stock_picking.py:0
+msgid "Scanned quantities saved successfully."
+msgstr "Đã lưu số lượng quét thành công."
+
+#. module: pili_barcode
+#: code:addons/pili_barcode/models/stock_picking.py:0
+msgid "Product added successfully."
+msgstr "Thêm sản phẩm thành công."
+
+#. module: pili_barcode
+#: code:addons/pili_barcode/models/stock_picking.py:0
+msgid "Product barcode not found in system."
+msgstr "Không tìm thấy mã vạch sản phẩm trong hệ thống."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Adding extra product to operations list..."
+msgstr "Đang thêm sản phẩm ngoài danh mục vào danh sách..."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Please save the picking record before scanning products."
+msgstr "Vui lòng lưu phiếu trước khi quét sản phẩm."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Unsaved Record"
+msgstr "Phiếu chưa lưu"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Unknown Product"
+msgstr "Sản phẩm không xác định"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Failed to add extra product."
+msgstr "Thêm sản phẩm ngoài danh mục thất bại."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Product added successfully."
+msgstr "Thêm sản phẩm thành công."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Error communicating with server."
+msgstr "Lỗi kết nối với máy chủ."
+
+#. module: pili_barcode
+#: code:addons/pili_barcode/models/stock_picking.py:0
+msgid "Picking record not found."
+msgstr "Không tìm thấy phiếu chuyển kho."
+
+#. module: pili_barcode
+#: model_terms:ir.ui.view,arch_db:pili_barcode.stock_picking_form_inherit_pili_barcode
+msgid "Demand Qty"
+msgstr "Số lượng yêu cầu"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Cannot scan barcode. The picking must be in an active state to scan products."
+msgstr "Không thể quét mã vạch. Phiếu kho phải ở trạng thái hoạt động để bắt đầu quét sản phẩm."
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Barcode Scanning Locked"
+msgstr "Quét mã vạch đã bị khóa"
+
+#. module: pili_barcode
+#. odoo-javascript
+#: code:addons/pili_barcode/static/src/js/barcode_scanner_field.js:0
+msgid "Barcode Scanning Locked..."
+msgstr "Quét mã vạch đã bị khóa..."
+

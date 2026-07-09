@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Redirect form: Odoo auto-submits this form after rendering.
+         PayOS uses a simple GET redirect to checkout_url, so
+         the form action points directly to the PayOS checkout URL. -->
+    <template id="redirect_form">
+        <form t-att-action="api_url" method="get" name="o_payment_redirect_form">
+            <input type="hidden" name="redirect" value="1"/>
+        </form>
+    </template>
+</odoo>

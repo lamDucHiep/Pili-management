@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Không replace Odoo header#top — home 3D dùng .topbar trong #wrap.
+        website.page (/) có header_visible=False → Odoo ẩn header#top bằng d-none.
+        Shop/checkout giữ header Odoo + css/layout/odoo_header.css.
+    -->
+
+    <template id="pili_custom_footer" inherit_id="website.layout" name="PILI Custom Footer" priority="999">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer"
+                 class="pili-footer oe_structure oe_structure_solo"
+                 t-ignore="true"
+                 t-if="not no_footer and not (main_object and 'footer_visible' in main_object and not main_object.sudo().footer_visible)">
+                <div class="container py-5">
+                    <div class="row align-items-center mb-5 pb-5 border-bottom pili-footer-border">
+                        <div class="col-lg-6 mb-4 mb-lg-0">
+                            <h2 class="mb-2 pili-footer-heading">Join the PILI Club</h2>
+                            <p class="pili-footer-text mb-0">Đăng ký nhận bản tin để cập nhật những bộ sưu tập mới nhất và ưu đãi đặc quyền.</p>
+                        </div>
+                        <div class="col-lg-6">
+                            <form action="#" class="d-flex w-100">
+                                <input type="email" class="form-control rounded-0 bg-transparent shadow-none ps-3 py-3 pili-footer-input" placeholder="Địa chỉ email của bạn"/>
+                                <button class="btn rounded-0 px-4 py-3 text-uppercase pili-footer-btn" type="button">Đăng ký</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-4 mb-5 mb-lg-0">
+                            <a href="/" class="d-inline-block mb-4 text-decoration-none text-dark">
+                                <h3 class="mb-0 pili-footer-logo">PILI.</h3>
+                            </a>
+                            <p class="pili-footer-text pe-lg-5">Thương hiệu thời trang tối giản và hiện đại dành cho giới trẻ. Nâng tầm phong cách sống hàng ngày của bạn.</p>
+                        </div>
+
+                        <div class="col-6 col-lg-2 mb-4 mb-lg-0">
+                            <h6 class="text-uppercase mb-4 pili-footer-title">Cửa hàng</h6>
+                            <ul class="list-unstyled mb-0 pili-footer-links">
+                                <li class="mb-3"><a href="/shop">Tất cả sản phẩm</a></li>
+                                <li class="mb-3"><a href="/shop/category/1">Nữ</a></li>
+                                <li class="mb-3"><a href="/shop/category/2">Nam</a></li>
+                                <li class="mb-3"><a href="/shop/category/3">Phụ kiện</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="col-6 col-lg-2 mb-4 mb-lg-0">
+                            <h6 class="text-uppercase mb-4 pili-footer-title">Hỗ trợ</h6>
+                            <ul class="list-unstyled mb-0 pili-footer-links">
+                                <li class="mb-3"><a href="#">Theo dõi đơn hàng</a></li>
+                                <li class="mb-3"><a href="#">Đổi trả</a></li>
+                                <li class="mb-3"><a href="#">Vận chuyển</a></li>
+                                <li class="mb-3"><a href="/contactus">Liên hệ</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="col-lg-4">
+                            <h6 class="text-uppercase mb-4 pili-footer-title">Kết nối</h6>
+                            <div class="d-flex gap-3 mb-4 pili-footer-social">
+                                <a href="#"><i class="fa fa-instagram fa-lg"/></a>
+                                <a href="#"><i class="fa fa-facebook fa-lg"/></a>
+                                <a href="#"><i class="fa fa-tiktok fa-lg"/></a>
+                                <a href="#"><i class="fa fa-youtube-play fa-lg"/></a>
+                            </div>
+
+                            <h6 class="text-uppercase mb-3 mt-5 pili-footer-title">Thanh toán</h6>
+                            <div class="d-flex gap-2 pili-footer-payments">
+                                <i class="fa fa-cc-visa fa-2x"/>
+                                <i class="fa fa-cc-mastercard fa-2x"/>
+                                <i class="fa fa-cc-paypal fa-2x"/>
+                                <i class="fa fa-credit-card fa-2x"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pili-footer-bottom py-4 border-top pili-footer-border">
+                    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+                        <p class="mb-0 small pili-footer-text">© 2026 PILI Fashion. Bản quyền thuộc về CÔNG TY TNHH PILI.</p>
+                        <div class="d-flex gap-4 mt-3 mt-md-0 small pili-footer-links">
+                            <a href="#">Điều khoản dịch vụ</a>
+                            <a href="#">Chính sách bảo mật</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="footer" class="oe_structure oe_structure_solo" t-else=""/>
+        </xpath>
+    </template>
+</odoo>

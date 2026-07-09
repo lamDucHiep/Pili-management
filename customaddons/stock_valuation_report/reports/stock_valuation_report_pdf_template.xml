@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Paper Format for Landscape A4 -->
+    <record id="paperformat_stock_valuation_landscape" model="report.paperformat">
+        <field name="name">Stock Valuation Landscape</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">30</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">5</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- PDF Report Action -->
+    <record id="action_report_stock_valuation_pdf" model="ir.actions.report">
+        <field name="name">Stock Valuation Report</field>
+        <field name="model">sh.stock.valuation.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">stock_valuation_report.report_stock_valuation</field>
+        <field name="report_file">stock_valuation_report.report_stock_valuation</field>
+        <field name="paperformat_id" ref="paperformat_stock_valuation_landscape"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Main Wrapper Template (Handles Language Switch) -->
+    <template id="report_stock_valuation">
+        <t t-call="web.html_container">
+            <t t-set="lang" t-value="env.user.lang or 'en_US'"/>
+            <t t-call="stock_valuation_report.report_stock_valuation_document" t-lang="lang"/>
+        </t>
+    </template>
+
+    <!-- Actual Document Template containing all layout and translation strings -->
+    <template id="report_stock_valuation_document">
+        <html t-att-lang="lang">
+            <head>
+                <meta charset="utf-8"/>
+                <style>
+                    html, body, .header, .article, .footer, .page, img {
+                        border: none !important;
+                        outline: none !important;
+                        box-shadow: none !important;
+                        background-image: none !important;
+                        margin: 0;
+                        padding: 0;
+                    }
+                </style>
+            </head>
+            <body>
+                <!-- Explicit Header for wkhtmltopdf -->
+                <div class="header" style="font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; margin-bottom: 20px;">
+                    <div style="width: 100%; text-align: left;">
+                        <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="max-height: 45px; margin-bottom: 8px;" alt="Logo"/>
+                        <div style="font-size: 12px; font-weight: bold; text-transform: uppercase; color: #333; margin-bottom: 3px;" t-esc="res_company.name"/>
+                        <div style="color: #555; line-height: 1.3;">
+                            <span t-esc="res_company.street"/>
+                            <span t-if="res_company.street2">, <t t-esc="res_company.street2"/></span>
+                            <br/>
+                            <span t-if="res_company.city" t-esc="res_company.city"/> <span t-if="res_company.state_id" t-esc="res_company.state_id.name"/>
+                            <br/>
+                            <span t-if="res_company.country_id" t-esc="res_company.country_id.name"/>
+                        </div>
+                    </div>
+                </div>
+
+                <main>
+                    <!-- Explicit Article (Body) -->
+                    <div class="article" style="font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; color: #333333;">
+                        
+                        <!-- Report Title -->
+                        <div style="text-align: center; margin-top: 15px; margin-bottom: 20px; border-bottom: 2px solid #1F4E79; padding-bottom: 8px;">
+                            <h2 style="color: #1F4E79; font-weight: 700; margin: 0; text-transform: uppercase; letter-spacing: 0.05em; font-size: 22px;">Stock Valuation Report</h2>
+                        </div>
+
+                        <!-- Metadata Grid -->
+                        <div style="border: 1px solid #E2E8F0; border-radius: 6px; background-color: #F8FAFC; overflow: hidden; display: table; width: 100%; margin-bottom: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.03);">
+                            <div style="display: table-cell; width: 25%; text-align: center; border-right: 1px solid #E2E8F0; padding: 10px 5px;">
+                                <div style="font-size: 9px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em;">Start Date</div>
+                                <div style="font-size: 11px; font-weight: 600; color: #1E293B; margin-top: 3px;"><span t-esc="form.get('start_date', '')"/></div>
+                            </div>
+                            <div style="display: table-cell; width: 25%; text-align: center; border-right: 1px solid #E2E8F0; padding: 10px 5px;">
+                                <div style="font-size: 9px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em;">End Date</div>
+                                <div style="font-size: 11px; font-weight: 600; color: #1E293B; margin-top: 3px;"><span t-esc="form.get('end_date', '')"/></div>
+                            </div>
+                            <div style="display: table-cell; width: 25%; text-align: center; border-right: 1px solid #E2E8F0; padding: 10px 5px;">
+                                <div style="font-size: 9px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em;">Company</div>
+                                <div style="font-size: 11px; font-weight: 600; color: #1E293B; margin-top: 3px;"><span t-esc="company_name"/></div>
+                            </div>
+                            <div style="display: table-cell; width: 25%; text-align: center; padding: 10px 5px;">
+                                <div style="font-size: 9px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.05em;">Warehouse</div>
+                                <div style="font-size: 11px; font-weight: 600; color: #1E293B; margin-top: 3px;"><span t-esc="warehouse_name"/></div>
+                            </div>
+                        </div>
+
+                        <!-- Main Data Table -->
+                        <table class="table table-sm" style="width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 10px;">
+                            <thead>
+                                <tr style="background-color: #1F4E79; color: #FFFFFF; font-weight: 600; border-bottom: 2px solid #0F2D4A;">
+                                    <th style="padding: 6px 4px; text-align: center; width: 2%;">#</th>
+                                    <th style="padding: 6px 4px; text-align: left; width: 8%;">Default Code</th>
+                                    <th style="padding: 6px 4px; text-align: left; width: 18%;">Product Name</th>
+                                    <th style="padding: 6px 4px; text-align: left; width: 8%;">Category</th>
+                                    
+                                    <th style="padding: 6px 4px; text-align: right; width: 4%;">Opening Qty</th>
+                                    <th style="padding: 6px 4px; text-align: right; width: 5%;">Opening Cost</th>
+                                    <th style="padding: 6px 4px; text-align: right; width: 7%;">Opening Value</th>
+                                    
+                                    <th style="padding: 6px 4px; text-align: right; width: 4%;">Inward Qty</th>
+                                    <th style="padding: 6px 4px; text-align: right; width: 5%;">Inward Cost</th>
+                                    <th style="padding: 6px 4px; text-align: right; width: 7%;">Inward Value</th>
+                                    
+                                    <th style="padding: 6px 4px; text-align: right; width: 4%;">Outward Qty</th>
+                                    <th style="padding: 6px 4px; text-align: right; width: 5%;">Outward Cost</th>
+                                    <th style="padding: 6px 4px; text-align: right; width: 7%;">Outward Value</th>
+                                    
+                                    <th style="padding: 6px 4px; text-align: right; width: 4%;">Closing Qty</th>
+                                    <th style="padding: 6px 4px; text-align: right; width: 5%;">Closing Cost</th>
+                                    <th style="padding: 6px 4px; text-align: right; width: 7%;">Closing Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Iterate over categories if group_by is category, or all products directly -->
+                                <t t-foreach="grouped_lines" t-as="group_key">
+                                    <t t-if="group_by == 'category'">
+                                        <tr style="background-color: #EAF2F9; font-weight: bold; border-bottom: 1px solid #B9D1E6;">
+                                            <td colspan="16" style="padding: 6px 8px; color: #1F4E79; font-size: 11px; text-align: left;">
+                                                <span>Category</span>: <span t-esc="group_key"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    
+                                    <t t-foreach="grouped_lines[group_key]" t-as="line">
+                                        <tr t-att-style="'background-color: #F8FAFC; border-bottom: 1px solid #E2E8F0;' if line_index % 2 == 0 else 'background-color: #FFFFFF; border-bottom: 1px solid #E2E8F0;'">
+                                            <td style="padding: 5px 4px; text-align: center; color: #64748B;"><t t-esc="line_index + 1"/></td>
+                                            <td style="padding: 5px 4px; font-weight: 500; color: #334155;"><t t-esc="line.get('default_code', '')"/></td>
+                                            <td style="padding: 5px 4px; color: #1E293B;"><t t-esc="line.get('product_name', '')"/></td>
+                                            <td style="padding: 5px 4px; color: #475569;"><t t-esc="line.get('category_name', '')"/></td>
+                                            
+                                            <!-- Numeric Columns with Elegant - format for zero values -->
+                                            <!-- Opening -->
+                                            <td style="padding: 5px 4px; text-align: right; color: #1E293B;">
+                                                <t t-if="abs(line.get('beginning_qty', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % line.get('beginning_qty')"/></t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            <td style="padding: 5px 4px; text-align: right; color: #475569;">
+                                                <t t-if="abs(line.get('beginning_price', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % line.get('beginning_price')"/></t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            <td style="padding: 5px 4px; text-align: right; color: #1E293B;">
+                                                <t t-if="abs(line.get('beginning_value', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % line.get('beginning_value')"/></t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            
+                                            <!-- Inward -->
+                                            <td style="padding: 5px 4px; text-align: right; color: #1E293B;">
+                                                <t t-if="abs(line.get('in_qty', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % line.get('in_qty')"/></t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            <td style="padding: 5px 4px; text-align: right; color: #475569;">
+                                                <t t-if="abs(line.get('in_price', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % line.get('in_price')"/></t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            <td style="padding: 5px 4px; text-align: right; color: #1E293B;">
+                                                <t t-if="abs(line.get('in_value', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % line.get('in_value')"/></t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            
+                                            <!-- Outward -->
+                                            <td style="padding: 5px 4px; text-align: right; color: #1E293B;">
+                                                <t t-if="abs(line.get('out_qty', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % line.get('out_qty')"/></t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            <td style="padding: 5px 4px; text-align: right; color: #475569;">
+                                                <t t-if="abs(line.get('out_price', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % line.get('out_price')"/></t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            <td style="padding: 5px 4px; text-align: right; color: #1E293B;">
+                                                <t t-if="abs(line.get('out_value', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % line.get('out_value')"/></t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            
+                                            <!-- Closing -->
+                                            <td style="padding: 5px 4px; text-align: right; font-weight: 500; color: #1E293B;">
+                                                <t t-if="abs(line.get('ending_qty', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % line.get('ending_qty')"/></t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            <td style="padding: 5px 4px; text-align: right; color: #475569;">
+                                                <t t-if="abs(line.get('average_cost', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % line.get('average_cost')"/></t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                            <td style="padding: 5px 4px; text-align: right; font-weight: 500; color: #1E293B;">
+                                                <t t-if="abs(line.get('ending_value', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % line.get('ending_value')"/></t>
+                                                <t t-else="">-</t>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </tbody>
+                            <tfoot>
+                                <tr style="background-color: #EBF2F7; color: #1F4E79; font-weight: 700; border-top: 2px solid #1F4E79; border-bottom: 2px solid #1F4E79;">
+                                    <td colspan="4" style="padding: 6px 4px; text-align: left; text-transform: uppercase;">Grand Total</td>
+                                    
+                                    <td style="padding: 6px 4px; text-align: right;"><t t-if="abs(totals.get('beginning_qty', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % totals.get('beginning_qty')"/></t><t t-else="">-</t></td>
+                                    <td style="padding: 6px 4px; text-align: right; border-right: none;"></td>
+                                    <td style="padding: 6px 4px; text-align: right;"><t t-if="abs(totals.get('beginning_value', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % totals.get('beginning_value')"/></t><t t-else="">-</t></td>
+                                    
+                                    <td style="padding: 6px 4px; text-align: right;"><t t-if="abs(totals.get('in_qty', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % totals.get('in_qty')"/></t><t t-else="">-</t></td>
+                                    <td style="padding: 6px 4px; text-align: right; border-right: none;"></td>
+                                    <td style="padding: 6px 4px; text-align: right;"><t t-if="abs(totals.get('in_value', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % totals.get('in_value')"/></t><t t-else="">-</t></td>
+                                    
+                                    <td style="padding: 6px 4px; text-align: right;"><t t-if="abs(totals.get('out_qty', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % totals.get('out_qty')"/></t><t t-else="">-</t></td>
+                                    <td style="padding: 6px 4px; text-align: right; border-right: none;"></td>
+                                    <td style="padding: 6px 4px; text-align: right;"><t t-if="abs(totals.get('out_value', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % totals.get('out_value')"/></t><t t-else="">-</t></td>
+                                    
+                                    <td style="padding: 6px 4px; text-align: right;"><t t-if="abs(totals.get('ending_qty', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % totals.get('ending_qty')"/></t><t t-else="">-</t></td>
+                                    <td style="padding: 6px 4px; text-align: right; border-right: none;"></td>
+                                    <td style="padding: 6px 4px; text-align: right;"><t t-if="abs(totals.get('ending_value', 0.0)) &gt; 0.001"><t t-esc="'%.2f' % totals.get('ending_value')"/></t><t t-else="">-</t></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div> <!-- End Article -->
+                </main>
+
+                <!-- Explicit Footer for wkhtmltopdf -->
+                <div class="footer" style="font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; color: #555; border-top: 1px solid #999; padding-top: 5px;">
+                    <div style="width: 100%; display: table;">
+                        <div style="display: table-cell; width: 80%; text-align: left;">
+                            <span t-if="res_company.phone"><t t-esc="res_company.phone"/> </span>
+                            <span t-if="res_company.email"><t t-esc="res_company.email"/> </span>
+                            <span t-if="res_company.website"><t t-esc="res_company.website"/> </span>
+                            <span t-if="res_company.vat"><t t-esc="res_company.vat"/></span>
+                        </div>
+                        <div style="display: table-cell; width: 20%; text-align: right;">
+                            Page <span class="page"/> / <span class="topage"/>
+                        </div>
+                    </div>
+                </div>
+            </body>
+        </html>
+    </template>
+</odoo>

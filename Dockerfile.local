@@ -1,0 +1,9 @@
+FROM odoo:19.0
+MAINTAINER Tuan Nguyen <tuanan@hdbankamc.com.vn>
+
+USER root
+RUN apt-get update && \
+    apt-get -y install python3-pandas && \
+    pip3 install --no-cache-dir openpyxl==3.0.10 --break-system-packages && \
+    rm -rf /var/lib/apt/lists/*
+USER odoo

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_tiktok_refresh_tokens" model="ir.cron">
+        <field name="name">TikTok Refresh Tokens</field>
+        <field name="model_id" ref="model_tiktok_shop_config"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_refresh_tiktok_tokens()</field>
+        <field name="interval_number">6</field>
+        <field name="interval_type">hours</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_tiktok_product_status_sync" model="ir.cron">
+        <field name="name">TikTok Product Status Sync</field>
+        <field name="model_id" ref="model_tiktok_product_binding"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_sync_tiktok_product_statuses()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active">False</field>
+    </record>
+
+    <record id="ir_cron_tiktok_sync_orders" model="ir.cron">
+        <field name="name">TikTok Sync Orders</field>
+        <field name="model_id" ref="model_tiktok_shop"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_sync_orders()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">False</field>
+    </record>
+</odoo>

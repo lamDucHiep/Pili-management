@@ -1,0 +1,279 @@
+      .loader {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        background: var(--paper);
+        transition:
+          opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+          visibility 0.8s;
+      }
+
+      .loader-inner {
+        width: min(360px, 78vw);
+        color: var(--ink);
+      }
+
+      .loader-word {
+        font-family: var(--display);
+        font-size: 42px;
+        font-weight: 300;
+        letter-spacing: 0;
+        line-height: 1.08;
+      }
+
+      .loader-bar {
+        position: relative;
+        height: 2px;
+        margin-top: 24px;
+        background: oklch(30% 0.035 260 / 0.12);
+        overflow: hidden;
+      }
+
+      .loader-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          var(--rose),
+          var(--citrus),
+          var(--aqua)
+        );
+        animation: loadbar 1.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+
+      @keyframes loadbar {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(100%);
+        }
+      }
+
+      @keyframes loader-exit {
+        to {
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+        }
+      }
+
+      body.is-ready .loader {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .door-intro {
+        position: fixed;
+        inset: 0;
+        z-index: 44;
+        pointer-events: auto;
+        perspective: 1800px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 50% 32%,
+            oklch(100% 0.006 92 / 0.72),
+            transparent 30rem
+          ),
+          linear-gradient(135deg, oklch(99% 0.008 92), oklch(96% 0.018 88));
+        transition:
+          opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+          visibility 0.7s;
+      }
+
+      body.door-opened .door-intro,
+      .pili-home-page.is-door-opened .door-intro {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .door-track {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        transform-style: preserve-3d;
+      }
+
+      .door-panel {
+        position: relative;
+        overflow: hidden;
+        background:
+          linear-gradient(
+            105deg,
+            oklch(100% 0.006 92 / 0.82),
+            oklch(96% 0.014 90 / 0.66)
+          ),
+          radial-gradient(
+            circle at 18% 16%,
+            oklch(88% 0.12 18 / 0.22),
+            transparent 22rem
+          ),
+          radial-gradient(
+            circle at 82% 82%,
+            oklch(88% 0.12 205 / 0.18),
+            transparent 24rem
+          );
+        border: 1px solid oklch(86% 0.045 86 / 0.58);
+        box-shadow:
+          inset 0 0 0 1px oklch(100% 0 0 / 0.7),
+          0 26px 90px oklch(30% 0.04 260 / 0.12);
+        backdrop-filter: blur(24px) saturate(1.15);
+        transform-style: preserve-3d;
+        will-change: transform;
+      }
+
+      .door-panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            90deg,
+            transparent,
+            oklch(100% 0 0 / 0.48),
+            transparent
+          ),
+          repeating-linear-gradient(
+            90deg,
+            oklch(44% 0.04 260 / 0.04) 0 1px,
+            transparent 1px 74px
+          );
+        opacity: 0.58;
+        transform: translateX(-18%);
+      }
+
+      .door-panel::after {
+        content: "";
+        position: absolute;
+        top: 9vh;
+        bottom: 9vh;
+        width: 1px;
+        background: linear-gradient(
+          transparent,
+          oklch(76% 0.08 86 / 0.78),
+          transparent
+        );
+        box-shadow: 0 0 28px oklch(78% 0.09 86 / 0.25);
+      }
+
+      .door-panel-left {
+        transform-origin: left center;
+        border-right-color: oklch(74% 0.07 86 / 0.72);
+      }
+
+      .door-panel-left::after {
+        right: 18px;
+      }
+
+      .door-panel-right {
+        transform-origin: right center;
+        border-left-color: oklch(74% 0.07 86 / 0.72);
+      }
+
+      .door-panel-right::after {
+        left: 18px;
+      }
+
+      .door-handle {
+        position: absolute;
+        top: 50%;
+        z-index: 2;
+        width: 7px;
+        height: min(22vh, 180px);
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          oklch(100% 0.006 92 / 0.9),
+          oklch(77% 0.07 86 / 0.95),
+          oklch(100% 0.006 92 / 0.78)
+        );
+        box-shadow:
+          inset 1px 0 0 oklch(100% 0 0 / 0.86),
+          0 18px 54px oklch(49% 0.05 86 / 0.18);
+        transform: translateY(-50%);
+      }
+
+      .door-panel-left .door-handle {
+        right: 44px;
+      }
+      .door-panel-right .door-handle {
+        left: 44px;
+      }
+
+      .door-seam {
+        position: absolute;
+        top: 8vh;
+        bottom: 8vh;
+        left: 50%;
+        z-index: 2;
+        width: 1px;
+        background: linear-gradient(
+          transparent,
+          oklch(69% 0.08 86),
+          transparent
+        );
+        box-shadow: 0 0 40px oklch(78% 0.09 86 / 0.36);
+        transform: translateX(-50%);
+      }
+
+      .door-logo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        z-index: 3;
+        translate: -50% -50%;
+        display: grid;
+        place-items: center;
+        gap: 12px;
+        width: min(270px, 70vw);
+        height: 170px;
+        border-radius: 32px;
+        border: 1px solid oklch(100% 0 0 / 0.72);
+        background: oklch(100% 0.006 92 / 0.72);
+        backdrop-filter: blur(22px) saturate(1.2);
+        box-shadow: 0 28px 80px oklch(30% 0.04 260 / 0.16);
+        font-family: var(--display);
+        font-weight: 400;
+        color: var(--ink);
+      }
+
+      .door-logo-mark {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: oklch(100% 0.006 92 / 0.82);
+        box-shadow:
+          inset 0 0 0 1px oklch(100% 0 0 / 0.72),
+          0 14px 34px oklch(55% 0.07 86 / 0.18);
+        object-fit: cover;
+      }
+
+      .door-logo-word {
+        font-size: 34px;
+        font-weight: 400;
+        letter-spacing: 0.16em;
+      }
+
+      .door-hint {
+        position: absolute;
+        left: 50%;
+        bottom: 34px;
+        z-index: 3;
+        translate: -50% 0;
+        color: oklch(48% 0.035 226 / 0.62);
+        font-size: 11px;
+        font-weight: 400;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(36px);
+      }

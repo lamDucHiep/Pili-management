@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_order_view_form_inherit_care_customer" model="ir.ui.view">
+        <field name="name">pos.order.view.form.inherit.care.customer</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Customer Care">
+                    <group>
+                        <field name="care_loyalty_points_earned" readonly="1"/>
+                        <field name="care_loyalty_points_redeemed" readonly="1"/>
+                        <field name="care_coin_earned" readonly="1"/>
+                        <field name="care_coin_redeemed" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

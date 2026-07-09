@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="pili_product_template_kanban_view" model="ir.ui.view">
+        <field name="name">Pili.Product.template.product.kanban</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-name='card']/main/span/field[@name='list_price']" position="replace">
+                <span>
+                    Price: <field name="list_price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                </span>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pili_product_template_form_view_sku" model="ir.ui.view">
+        <field name="name">product.template.form.sku</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product_sku_automation.product_template_form_view_sku"/>
+        <field name="arch" type="xml">
+            <field name="supplier_symbol" position="replace">
+                <field name="supplier_symbol"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="pili_product_template_form_view_variant_attribute_lock" model="ir.ui.view">
+        <field name="name">product.template.form.variant.attribute.lock</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='variants']/field[@name='attribute_line_ids']" position="attributes" groups="!base.group_system">
+                <attribute name="readonly">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='variants']/field[@name='attribute_line_ids']" position="attributes" groups="base.group_system">
+                <attribute name="readonly">0</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

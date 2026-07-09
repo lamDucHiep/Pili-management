@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pili_wishlist_translation" inherit_id="website_sale_wishlist.product_cart_lines" name="PILI Save for Later translation">
+        <xpath expr="//a[contains(@class, 'o_add_wishlist')]" position="replace">
+            <a href="#"
+               class="o_add_wishlist js_delete_product small"
+               t-att-data-product-template-id="line.product_id.product_tmpl_id.id"
+               t-att-data-product-product-id="line.product_id.id"
+               data-action="o_wishlist"
+               aria-label="Lưu để mua sau"
+               title="Lưu để mua sau">
+                Lưu để mua sau
+            </a>
+        </xpath>
+    </template>
+    <template id="pili_quick_reorder_translation" inherit_id="website_sale.quick_reorder_button">
+        <xpath expr="//button[@id='quick_reorder_button']" position="replace">
+            <button
+                id="quick_reorder_button"
+                type="button"
+                class="btn btn-sm btn-link text-dark text-decoration-none"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#quick_reorder_sidebar"
+                aria-controls="quick_reorder_sidebar"
+                t-att-disabled="not order_history"
+                style="font-family: 'Hanken Grotesk', sans-serif; font-size: 14px;"
+            >
+                <i class="fa fa-rotate-left me-2"/>Đặt hàng lại
+            </button>
+        </xpath>
+    </template>
+    <template id="pili_quick_reorder_sidebar_translation" inherit_id="website_sale.quick_reorder_sidebar">
+        <xpath expr="//h5" position="replace">
+            <h5 class="offcanvas-title fw-bold" style="font-family: 'Hanken Grotesk', sans-serif;">Đặt hàng lại</h5>
+        </xpath>
+    </template>
+    <template id="pili_coupon_form_translation" inherit_id="website_sale.coupon_form">
+        <xpath expr="//input[@name='promo']" position="attributes">
+            <attribute name="placeholder">Mã giảm giá / Thẻ quà tặng...</attribute>
+        </xpath>
+        <xpath expr="//button[@type='submit']" position="replace">
+            <button type="submit" class="btn">ÁP DỤNG</button>
+        </xpath>
+    </template>
+    <template id="pili_checkout_address_translation" inherit_id="website_sale.address">
+        <xpath expr="//h4" position="replace">
+            <h2 class="mb-4 text-dark fw-bold" style="font-family: 'Hanken Grotesk', sans-serif;">
+                <t t-if="partner_sudo">Cập nhật địa chỉ</t>
+                <t t-else="">Địa chỉ giao hàng mới</t>
+            </h2>
+        </xpath>
+        <xpath expr="//h4[contains(@class, 'w-100')]" position="replace">
+            <h4 class="w-100 w-md-auto" style="font-family: 'Hanken Grotesk', sans-serif;">Chi tiết</h4>
+        </xpath>
+        <xpath expr="//div[hasclass('o_address_signin')]/span[hasclass('align-middle')]" position="replace">
+            <span class="align-middle">Bạn đã có tài khoản?</span>
+        </xpath>
+        <xpath expr="//div[contains(@class, 'alert-warning')]/p" position="replace">
+            <p class="mb-0">
+                Bạn đang cập nhật <b>địa chỉ giao hàng</b>.<br />
+                Địa chỉ thanh toán sẽ tự động dùng cùng địa chỉ này.
+            </p>
+        </xpath>
+    </template>
+</odoo>

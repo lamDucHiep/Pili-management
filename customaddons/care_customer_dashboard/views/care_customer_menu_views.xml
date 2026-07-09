@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_care_customer_profiles"
+              name="Customer Profiles"
+              parent="menu_care_customer_root"
+              action="action_care_customer_profiles"
+              groups="care_customer_dashboard.group_care_customer_sales,care_customer_dashboard.group_care_customer_pos,care_customer_dashboard.group_care_customer_admin"
+              sequence="20"/>
+
+    <menuitem id="menu_care_customer_tiers"
+              name="Membership Tiers"
+              parent="menu_care_customer_root"
+              action="action_care_customer_tiers"
+              groups="care_customer_dashboard.group_care_customer_sales,care_customer_dashboard.group_care_customer_pos,care_customer_dashboard.group_care_customer_admin"
+              sequence="30"/>
+
+    <menuitem id="menu_care_customer_loyalty_points"
+              name="Loyalty Points"
+              parent="menu_care_customer_root"
+              action="action_loyalty_points"
+              groups="care_customer_dashboard.group_care_customer_sales,care_customer_dashboard.group_care_customer_pos,care_customer_dashboard.group_care_customer_admin"
+              sequence="60"/>
+
+    <menuitem id="menu_care_customer_interactions"
+              name="Customer Interactions"
+              parent="menu_care_customer_root"
+              action="action_care_customer_interactions"
+              groups="care_customer_dashboard.group_care_customer_sales,care_customer_dashboard.group_care_customer_pos,care_customer_dashboard.group_care_customer_admin"
+              sequence="70"/>
+
+    <menuitem id="menu_care_customer_coin_tx"
+              name="Coin Transactions"
+              parent="menu_care_customer_root"
+              action="action_care_customer_coin_tx"
+              groups="care_customer_dashboard.group_care_customer_sales,care_customer_dashboard.group_care_customer_pos,care_customer_dashboard.group_care_customer_admin"
+              sequence="80"/>
+
+    <menuitem id="menu_care_customer_snapshots"
+              name="Loyalty Snapshots"
+              parent="menu_care_customer_root"
+              action="action_care_customer_snapshots"
+              groups="care_customer_dashboard.group_care_customer_sales,care_customer_dashboard.group_care_customer_pos,care_customer_dashboard.group_care_customer_admin"
+              sequence="90"/>
+
+    <menuitem id="menu_care_customer_settings"
+              name="Settings"
+              parent="menu_care_customer_root"
+              action="care_customer_config_settings_action"
+              groups="base.group_system"
+              sequence="100"/>
+</odoo>

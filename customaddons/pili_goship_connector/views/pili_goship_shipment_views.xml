@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pili_goship_shipment_list" model="ir.ui.view">
+        <field name="name">pili.goship.shipment.list</field>
+        <field name="model">pili.goship.shipment</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'failed'"
+                  decoration-warning="state == 'needs_review'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="create_date"/>
+                <field name="sale_order_id"/>
+                <field name="picking_id" optional="show"/>
+                <field name="tracking_display"/>
+                <field name="carrier"/>
+                <field name="service_name"/>
+                <field name="fee" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="status_text"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'created'"
+                       decoration-danger="state == 'failed'"
+                       decoration-warning="state == 'needs_review'"
+                       decoration-muted="state == 'cancelled'"/>
+                <field name="is_mock" optional="hide"/>
+                <field name="error_message" optional="hide"/>
+                <field name="attempt_count" optional="hide"/>
+                <field name="last_attempt_date" optional="hide"/>
+                <field name="last_external_update" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pili_goship_shipment_form" model="ir.ui.view">
+        <field name="name">pili.goship.shipment.form</field>
+        <field name="model">pili.goship.shipment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,created,needs_review,cancelled"/>
+                    <button name="action_refresh_status" type="object"
+                            string="Refresh Status"
+                            invisible="state != 'created'"/>
+                    <button name="action_retry_now" type="object" string="Retry Now"
+                            class="btn-primary"
+                            invisible="state == 'created'"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="not is_mock"
+                         style="margin-bottom: 12px;">
+                        <strong>Mock shipment.</strong>
+                        This record was created in mock mode (no GoShip sandbox
+                        was called). The buttons below drive it through the
+                        standard 901 → 913 lifecycle.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="sale_order_id"/>
+                            <field name="picking_id"/>
+                            <field name="tracking_display"/>
+                            <field name="shipment_code"/>
+                            <field name="carrier"/>
+                            <field name="service_name"/>
+                        </group>
+                        <group>
+                            <field name="fee" widget="monetary"/>
+                            <field name="status"/>
+                            <field name="status_text"/>
+                            <field name="shipping_rate_key"/>
+                            <field name="attempt_count"/>
+                            <field name="last_attempt_date"/>
+                            <field name="last_external_update"/>
+                            <field name="webhook_event_id"/>
+                            <field name="is_mock"/>
+                            <field name="created_via"/>
+                            <field name="destination_latitude" optional="hide"/>
+                            <field name="destination_longitude" optional="hide"/>
+                            <field name="shipment_event_count" string="Số sự kiện"/>
+                        </group>
+                    </group>
+                    <group string="Giả lập trạng thái vận chuyển" invisible="not is_mock">
+                        <div class="alert alert-info" role="alert"
+                             style="margin-bottom: 12px;">
+                            <strong>Luồng test:</strong>
+                            bấm lần lượt 903 → 904 → 905 để giả lập đơn đã
+                            bàn giao, đang giao và giao thành công. Không cần
+                            bấm Refresh Status cho đơn mock.
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 align-items-center"
+                             style="margin-bottom: 8px;">
+                            <button name="action_mock_status_901" type="object"
+                                    string="901 · Đã xác nhận"
+                                    class="btn-secondary"/>
+                            <span class="text-muted">→</span>
+                            <button name="action_mock_status_903" type="object"
+                                    string="903 · Đã lấy hàng"
+                                    class="btn-secondary"/>
+                            <span class="text-muted">→</span>
+                            <button name="action_mock_status_904" type="object"
+                                    string="904 · Đang giao"
+                                    class="btn-secondary"/>
+                            <span class="text-muted">→</span>
+                            <button name="action_mock_status_905" type="object"
+                                    string="905 · Giao thành công"
+                                    class="btn-primary"/>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <button name="action_mock_status_902" type="object"
+                                    string="902 · Chờ lấy hàng"
+                                    class="btn-outline-secondary"/>
+                            <button name="action_mock_status_913" type="object"
+                                    string="913 · Hủy mock"
+                                    class="btn-danger"
+                                    confirm="Hủy mock shipment này?"/>
+                        </div>
+                    </group>
+                    <group string="Error" invisible="state != 'failed' and state != 'needs_review'">
+                        <field name="error_message" nolabel="1" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Lịch sử vận chuyển" name="shipment_events">
+                            <field name="shipment_event_count" invisible="1"/>
+                            <div class="alert alert-info" role="alert"
+                                 invisible="shipment_event_count > 0"
+                                 style="margin-bottom: 12px;">
+                                Chưa có sự kiện vận chuyển nào. Bấm nút giả
+                                lập phía trên (đơn mock) hoặc chờ webhook từ
+                                GoShip để tạo sự kiện đầu tiên.
+                            </div>
+                            <field name="shipment_event_ids" nolabel="1" readonly="1">
+                                <list decoration-muted="source == 'system'"
+                                      decoration-warning="source == 'mock'"
+                                      decoration-info="source in ('created', 'refresh')"
+                                      default_order="event_time desc, id desc">
+                                    <field name="event_time"/>
+                                    <field name="status_code"/>
+                                    <field name="status_text"/>
+                                    <field name="source" widget="badge"
+                                           decoration-muted="source == 'system'"
+                                           decoration-warning="source == 'mock'"
+                                           decoration-info="source in ('created', 'refresh')"
+                                           decoration-success="source == 'webhook'"/>
+                                    <field name="event_id" optional="hide"/>
+                                    <field name="latitude" optional="hide"/>
+                                    <field name="longitude" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <group string="Raw GoShip Payload">
+                        <field name="payload_json" nolabel="1" readonly="1" widget="text"
+                               style="font-family: monospace; max-height: 240px; overflow: auto;"/>
+                        <field name="payload_html" nolabel="1" readonly="1"
+                               widget="html"
+                               style="font-family: monospace; white-space: pre; background: #f8f8f8; padding: 8px; border: 1px solid #ddd; max-height: 320px; overflow: auto;"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pili_goship_shipment_search" model="ir.ui.view">
+        <field name="name">pili.goship.shipment.search</field>
+        <field name="model">pili.goship.shipment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="tracking_code"/>
+                <field name="shipment_code"/>
+                <field name="sale_order_id"/>
+                <field name="carrier"/>
+                <field name="status_text"/>
+                <field name="webhook_event_id"/>
+                <filter name="state_created" string="Created" domain="[('state', '=', 'created')]"/>
+                <filter name="state_failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <filter name="state_needs_review" string="Needs Review" domain="[('state', '=', 'needs_review')]"/>
+                <filter name="state_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="state_cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter name="is_mock" string="Mock Only" domain="[('is_mock', '=', True)]"/>
+                <filter name="no_tracking" string="No Tracking"
+                        domain="[('tracking_code', '=', False)]"/>
+                <filter name="created_today" string="Today"
+                        domain="[('create_date', '>=', (context_today()).strftime('%Y-%m-%d'))]"/>
+                <filter name="created_last_7_days" string="Last 7 Days"
+                        domain="[('create_date', '>=', (context_today() - datetime.timedelta(days=6)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="group_state" string="Group by State" context="{'group_by': 'state'}"/>
+                <filter name="group_carrier" string="Group by Carrier" context="{'group_by': 'carrier'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pili_goship_shipment" model="ir.actions.act_window">
+        <field name="name">GoShip Shipments</field>
+        <field name="res_model">pili.goship.shipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pili_goship_shipment_search"/>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_pili_goship_shipment"
+              name="GoShip Shipments"
+              parent="stock.menu_stock_root"
+              action="action_pili_goship_shipment"
+              sequence="80"/>
+</odoo>

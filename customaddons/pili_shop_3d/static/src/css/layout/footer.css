@@ -1,0 +1,119 @@
+/* =====================================================================
+   PILI Layout — site footer
+   Markup:  views/layout/header_footer.xml (.pili-footer)
+   Scope:   .pili-footer, .pili-footer-*
+   ===================================================================== */
+
+.pili-footer {
+  background-color: #ffffff !important;
+  color: #1a1e24;
+  font-family: 'Hanken Grotesk', sans-serif;
+  margin-top: 0 !important;
+}
+
+.pili-footer-heading {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-weight: 300;
+  letter-spacing: 1px;
+  font-size: 2rem;
+  color: #1a1e24;
+}
+
+.pili-footer-text {
+  color: #555555 !important;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.pili-footer-border {
+  border-color: #eaeaea !important;
+}
+
+.pili-footer-input {
+  border: 1px solid #cccccc !important;
+  border-right: none !important;
+  color: #1a1e24 !important;
+  background-color: transparent !important;
+}
+
+.pili-footer-input:focus {
+  box-shadow: none !important;
+  border-color: #1a1e24 !important;
+}
+
+.pili-footer-btn {
+  font-weight: 600;
+  letter-spacing: 1px;
+  background-color: #1a1e24 !important;
+  color: #ffffff !important;
+  border: 1px solid #1a1e24 !important;
+  transition: all 0.3s ease;
+}
+
+.pili-footer-btn:hover {
+  background-color: #333333 !important;
+  border-color: #333333 !important;
+  color: #ffffff !important;
+}
+
+.pili-footer-logo {
+  font-family: 'Hanken Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: 4px;
+  font-size: 2.5rem;
+  color: #1a1e24;
+}
+
+.pili-footer-title {
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1a1e24;
+}
+
+.pili-footer-links a {
+  color: #555555 !important;
+  text-decoration: none !important;
+  transition: color 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+}
+
+.pili-footer-links a:hover {
+  color: #1a1e24 !important;
+  transform: translateX(4px);
+}
+
+.pili-footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #f5f5f5;
+  color: #1a1e24 !important;
+  transition: all 0.3s ease;
+}
+
+.pili-footer-social a:hover {
+  background-color: #1a1e24;
+  color: #ffffff !important;
+  transform: translateY(-4px);
+}
+
+.pili-footer-payments i {
+  color: #cccccc;
+  transition: color 0.3s ease;
+}
+
+.pili-footer-payments i:hover {
+  color: #1a1e24;
+}
+
+.pili-footer-bottom {
+  background-color: #f8f9fa;
+}
+
+.o_footer_copyright {
+  display: none !important;
+}

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_shopee_order_list" model="ir.ui.view">
+        <field name="name">shopee.order.list</field>
+        <field name="model">shopee.order</field>
+        <field name="arch" type="xml">
+            <list string="Shopee Orders">
+                <field name="account_id"/>
+                <field name="order_sn"/>
+                <field name="order_status"/>
+                <field name="package_number"/>
+                <field name="tracking_number"/>
+                <field name="shipping_carrier"/>
+                <field name="sale_order_id"/>
+                <field name="synced_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_shopee_order_form" model="ir.ui.view">
+        <field name="name">shopee.order.form</field>
+        <field name="model">shopee.order</field>
+        <field name="arch" type="xml">
+            <form string="Shopee Order">
+                <header>
+                    <button name="action_update_logistics" string="Update Logistics" type="object" class="oe_highlight"/>
+                    <button name="action_ship_order" string="Ship Order" type="object"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="account_id"/>
+                            <field name="order_sn"/>
+                            <field name="order_status"/>
+                        </group>
+                        <group>
+                            <field name="sale_order_id"/>
+                            <field name="synced_at"/>
+                        </group>
+                        <group string="Logistics">
+                            <field name="package_number"/>
+                            <field name="tracking_number"/>
+                            <field name="shipping_carrier"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Raw Data">
+                            <field name="raw_data" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_shopee_order_search" model="ir.ui.view">
+        <field name="name">shopee.order.search</field>
+        <field name="model">shopee.order</field>
+        <field name="arch" type="xml">
+            <search string="Shopee Orders">
+                <field name="account_id"/>
+                <field name="order_sn"/>
+                <field name="package_number"/>
+                <field name="tracking_number"/>
+                <field name="shipping_carrier"/>
+                <field name="sale_order_id"/>
+                <filter name="unpaid" string="Unpaid" domain="[('order_status','=','UNPAID')]"/>
+                <filter name="ready_to_ship" string="Ready To Ship" domain="[('order_status','=','READY_TO_SHIP')]"/>
+                <filter name="processed" string="Processed" domain="[('order_status','=','PROCESSED')]"/>
+                <filter name="shipped" string="Shipped" domain="[('order_status','=','SHIPPED')]"/>
+                <filter name="to_confirm_receive" string="To Confirm Receive" domain="[('order_status','=','TO_CONFIRM_RECEIVE')]"/>
+                <filter name="to_return" string="To Return" domain="[('order_status','=','TO_RETURN')]"/>
+                <filter name="completed" string="Completed" domain="[('order_status','=','COMPLETED')]"/>
+                <filter name="group_account" string="Group by Account" context="{'group_by':'account_id'}"/>
+                <filter name="group_status" string="Group by Status" context="{'group_by':'order_status'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_shopee_order" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="res_model">shopee.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

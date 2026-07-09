@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!--    <function model="product.product" name="action_backfill_product_barcodes"/>-->
+</odoo>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pili_step_wizard" inherit_id="website.step_wizard" name="PILI Checkout Stepper">
+        <xpath expr="//div[hasclass('o_wizard')]" position="replace">
+            <nav class="pili-thread-wizard" aria-label="Tiến trình thanh toán">
+                <ol class="pili-thread-list">
+                    <t t-set="step_counter" t-value="0"/>
+                    <t t-set="not_completed_step" t-value="False"/>
+                    <t t-foreach="wizard_step" t-as="step">
+                        <t t-set="is_current" t-value="step.step_href == current_website_checkout_step_href or (current_website_checkout_step_href == '/shop/address' and step.step_href == '/shop/checkout')"/>
+                        <t t-if="is_current">
+                            <t t-set="not_completed_step" t-value="True"/>
+                        </t>
+                        <t t-set="is_past" t-value="not not_completed_step"/>
+                        <t t-set="is_future" t-value="not_completed_step and not is_current"/>
+                        <t t-set="step_counter" t-value="step_counter + 1"/>
+
+                        <t t-set="step_name" t-value="step.name"/>
+                        <t t-if="step.step_href == '/shop/cart'"><t t-set="step_name">Giỏ hàng</t></t>
+                        <t t-elif="step.step_href == '/shop/checkout'"><t t-set="step_name">Giao hàng</t></t>
+                        <t t-elif="step.step_href == '/shop/payment'"><t t-set="step_name">Thanh toán</t></t>
+
+                        <li t-attf-class="pili-stitch #{'is-current' if is_current else ''} #{'is-past' if is_past else ''} #{'is-future' if is_future else ''}">
+                            <a t-if="is_past"
+                               t-att-href="step.step_href"
+                               class="pili-stitch-link"
+                               t-att-title="step_name"
+                               t-att-aria-label="step_name">
+                                <span class="pili-stitch-dot" aria-hidden="true"/>
+                                <span class="pili-stitch-num pili-stitch-num--done" aria-hidden="true">
+                                    <span class="material-symbols-outlined">check</span>
+                                </span>
+                                <span class="pili-stitch-label"><t t-out="step_name"/></span>
+                            </a>
+                            <span t-else="" class="pili-stitch-static" t-att-aria-current="'step' if is_current else None">
+                                <span class="pili-stitch-dot" aria-hidden="true"/>
+                                <span class="pili-stitch-num"><t t-out="step_counter"/></span>
+                                <span class="pili-stitch-label"><t t-out="step_name"/></span>
+                            </span>
+                        </li>
+                    </t>
+                </ol>
+            </nav>
+        </xpath>
+    </template>
+
+    <!-- Cart: page title in left column; wizard lives in checkout_layout row (synced with delivery) -->
+    <template id="pili_cart_flow_header" inherit_id="website_sale.cart" name="PILI Cart Flow Header" priority="55">
+        <xpath expr="//div[@id='shop_cart']/t[@t-call='website_sale.cart_lines']" position="before">
+            <div class="pili-flow-top pili-flow-top--cart">
+                <t t-call="pili_shop_3d.pili_flow_page_header"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

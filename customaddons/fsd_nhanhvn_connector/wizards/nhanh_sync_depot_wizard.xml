@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_nhanh_sync_depot_wizard_form" model="ir.ui.view">
+        <field name="name">nhanh.sync.depot.wizard.form</field>
+        <field name="model">nhanh.sync.depot.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Nhanh.vn Warehouse Mapping Preview">
+                <p class="alert alert-info" role="alert">
+                    Please review the Nhanh.vn warehouse list below. For depots marked as <strong>'Not Found'</strong>, please manually map them to an appropriate Odoo warehouse before confirming.
+                </p>
+                <field name="line_ids">
+                    <list editable="bottom" create="false" delete="false">
+                        <field name="is_selected" widget="boolean" invisible="not odoo_warehouse_id"/>
+                        <field name="nhanh_depot_id"/>
+                        <field name="nhanh_depot_name"/>
+
+                        <field name="odoo_warehouse_id" placeholder="Select Odoo Warehouse Manually..."/>
+
+                        <field name="status" decoration-danger="status != 'Matched'" decoration-success="status == 'Matched'"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_confirm_sync" string="Save Mapping Config" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

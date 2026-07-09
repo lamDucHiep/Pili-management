@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tiktok_product_binding_list" model="ir.ui.view">
+        <field name="name">tiktok.product.binding.list</field>
+        <field name="model">tiktok.product.binding</field>
+        <field name="arch" type="xml">
+            <list string="TikTok Product Bindings">
+                <field name="name"/>
+                <field name="product_tmpl_id"/>
+                <field name="shop_id"/>
+                <field name="tiktok_category_id"/>
+                <field name="tiktok_product_id"/>
+                <field name="state"/>
+                <field name="sync_status"/>
+                <field name="tiktok_title"/>
+                <field name="import_state"/>
+                <field name="sync_state"/>
+                <field name="tiktok_raw_status"/>
+                <field name="tiktok_audit_status"/>
+                <field name="last_import_at"/>
+                <field name="last_sync_at"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tiktok_product_binding_form" model="ir.ui.view">
+        <field name="name">tiktok.product.binding.form</field>
+        <field name="model">tiktok.product.binding</field>
+        <field name="arch" type="xml">
+            <form string="TikTok Product Binding">
+                <header>
+                    <button name="action_generate_sku_bindings" string="Generate SKU Bindings" type="object"/>
+                    <button name="action_generate_attribute_lines" string="Generate Attribute Lines" type="object"/>
+                    <button name="action_validate_mapping" string="Validate Mapping" type="object" class="oe_highlight"/>
+                    <button name="action_validate_for_export" string="Validate for Export" type="object"/>
+                    <button name="action_prepare_product_images" string="Prepare Images" type="object"/>
+                    <button name="action_upload_product_images" string="Upload Images" type="object"/>
+                    <button name="action_preview_create_payload" string="Preview Create Payload" type="object"/>
+                    <button name="action_export_create_product_draft" string="Export as Draft" type="object" class="oe_highlight" invisible="tiktok_product_id"/>
+                    <button name="action_publish_to_tiktok" string="Publish to TikTok" type="object" class="oe_highlight" invisible="tiktok_product_id and state != 'draft'"/>
+                    <button name="action_update_tiktok_product" string="Update TikTok Product" type="object" invisible="not tiktok_product_id"/>
+                    <button name="action_sync_tiktok_status" string="Sync Status" type="object" invisible="not tiktok_product_id"/>
+                    <button name="action_sync_inventory" string="Sync Inventory" type="object"/>
+                    <button name="action_sync_price" string="Sync Price" type="object"/>
+                    <button name="action_reset_mapping" string="Reset Mapping" type="object"/>
+                    <field name="sync_state" widget="statusbar" statusbar_visible="draft,need_mapping,ready,queued,synced,error"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="shop_id"/>
+                            <field name="product_tmpl_id"/>
+                            <field name="state" readonly="1"/>
+                            <field name="sync_status" readonly="1"/>
+                            <field name="tiktok_category_id"/>
+                            <field name="tiktok_image_attribute_id"/>
+                            <field name="default_tiktok_warehouse_id"/>
+                        </group>
+                        <group>
+                            <field name="tiktok_product_id" readonly="1"/>
+                            <field name="import_state"/>
+                            <field name="last_import_at" readonly="1"/>
+                            <field name="tiktok_status" readonly="1"/>
+                            <field name="audit_status" readonly="1"/>
+                            <field name="tiktok_raw_status" readonly="1"/>
+                            <field name="tiktok_audit_status" readonly="1"/>
+                            <field name="last_sync_at"/>
+                            <field name="tiktok_title"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="tiktok_description"/>
+                        </group>
+                        <group string="Package">
+                            <field name="package_weight" string="Package Weight (kg)"/>
+                            <field name="package_length" string="Package Length (cm)"/>
+                            <field name="package_width" string="Package Width (cm)"/>
+                            <field name="package_height" string="Package Height (cm)"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="last_error" widget="text" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="SKU Bindings">
+                            <field name="sku_binding_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="variant_display_name" readonly="1"/>
+                                    <field name="seller_sku"/>
+                                    <field name="barcode"/>
+                                    <field name="tiktok_sku_id"/>
+                                    <field name="import_state"/>
+                                    <field name="tiktok_warehouse_id"/>
+                                    <field name="current_odoo_qty" readonly="1"/>
+                                    <field name="initial_quantity"/>
+                                    <field name="last_synced_qty" readonly="1"/>
+                                    <field name="inventory_sync_state" readonly="1"/>
+                                    <field name="current_odoo_price" readonly="1"/>
+                                    <field name="initial_price"/>
+                                    <field name="last_synced_price" readonly="1"/>
+                                    <field name="price_sync_state" readonly="1"/>
+                                    <field name="last_inventory_error" readonly="1"/>
+                                    <field name="last_price_error" readonly="1"/>
+                                    <field name="sync_state"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Product Attribute Mapping">
+                            <field name="attribute_line_ids" domain="[('binding_id', '=', id), ('is_sale_attribute', '=', False)]">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="attribute_id" readonly="1"/>
+                                    <field name="is_required" readonly="1"/>
+                                    <field name="mapping_type"/>
+                                    <field name="odoo_field_name"/>
+                                    <field name="odoo_attribute_id"/>
+                                    <field name="tiktok_value_id"/>
+                                    <field name="manual_value"/>
+                                    <field name="fixed_value"/>
+                                    <field name="validation_message" readonly="1"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Sales Attribute Mapping">
+                            <field name="sales_attribute_mapping_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="tiktok_attribute_id"/>
+                                    <field name="attribute_name" readonly="1"/>
+                                    <field name="odoo_attribute_id"/>
+                                    <field name="is_required" readonly="1"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Images">
+                            <field name="image_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="image_scope"/>
+                                    <field name="is_main"/>
+                                    <field name="variant_display_name" readonly="1"/>
+                                    <field name="upload_state"/>
+                                    <field name="tiktok_uri"/>
+                                    <field name="last_error"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Raw / Debug">
+                            <group>
+                                <field name="import_state"/>
+                                <field name="last_import_at" readonly="1"/>
+                                <field name="last_export_at" readonly="1"/>
+                                <field name="last_update_at" readonly="1"/>
+                                <field name="last_status_sync_at" readonly="1"/>
+                                <field name="state" readonly="1"/>
+                                <field name="sync_status" readonly="1"/>
+                                <field name="tiktok_reject_reason" widget="text" readonly="1"/>
+                                <field name="last_import_error" widget="text" readonly="1"/>
+                                <field name="last_error" widget="text" readonly="1"/>
+                                <field name="last_error_message" widget="text" readonly="1"/>
+                                <field name="last_error_code" readonly="1"/>
+                                <field name="tiktok_status" readonly="1"/>
+                                <field name="audit_status" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="last_payload_json" widget="text" readonly="1"/>
+                                <field name="last_response_json" widget="text" readonly="1"/>
+                                <field name="last_create_payload" widget="text" readonly="1"/>
+                                <field name="last_create_response" widget="text" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tiktok_product_binding_search" model="ir.ui.view">
+        <field name="name">tiktok.product.binding.search</field>
+        <field name="model">tiktok.product.binding</field>
+        <field name="arch" type="xml">
+            <search string="TikTok Product Bindings">
+                <field name="name"/>
+                <field name="product_tmpl_id"/>
+                <field name="shop_id"/>
+                <field name="tiktok_category_id"/>
+                <field name="tiktok_product_id"/>
+                <filter name="filter_state_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_state_pending_review" string="Pending Review" domain="[('state', '=', 'pending_review')]"/>
+                <filter name="filter_state_active" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="filter_state_rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <filter name="filter_need_mapping" string="Need Mapping" domain="[('sync_state', '=', 'need_mapping')]"/>
+                <filter name="filter_import_need_mapping" string="Import Need Mapping" domain="[('import_state', '=', 'need_mapping')]"/>
+                <filter name="filter_imported" string="Imported" domain="[('import_state', '=', 'imported')]"/>
+                <filter name="filter_error" string="Error" domain="[('import_state', '=', 'error')]"/>
+                <filter name="filter_has_tiktok_product_id" string="Has TikTok Product ID" domain="[('tiktok_product_id', '!=', False)]"/>
+                <filter name="filter_sync_error" string="Sync Error" domain="[('sync_status', '=', 'error')]"/>
+                <filter name="filter_need_update" string="Need Update" domain="[('sync_status', '=', 'need_update')]"/>
+                <filter name="filter_ready" string="Ready" domain="[('sync_state', '=', 'ready')]"/>
+                <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="filter_inventory_error" string="Inventory Error" domain="[('sku_binding_ids.inventory_sync_state', '=', 'error')]"/>
+                <filter name="filter_price_error" string="Price Error" domain="[('sku_binding_ids.price_sync_state', '=', 'error')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tiktok_product_binding" model="ir.actions.act_window">
+        <field name="name">TikTok Listings</field>
+        <field name="res_model">tiktok.product.binding</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_tiktok_sku_binding_list" model="ir.ui.view">
+        <field name="name">tiktok.sku.binding.list</field>
+        <field name="model">tiktok.sku.binding</field>
+        <field name="arch" type="xml">
+            <list string="TikTok SKU Bindings">
+                <field name="product_binding_id"/>
+                <field name="product_id"/>
+                <field name="variant_display_name"/>
+                <field name="seller_sku"/>
+                <field name="barcode"/>
+                <field name="tiktok_sku_id"/>
+                <field name="import_state"/>
+                <field name="tiktok_warehouse_id"/>
+                <field name="current_odoo_qty"/>
+                <field name="last_synced_qty"/>
+                <field name="inventory_sync_state"/>
+                <field name="current_odoo_price"/>
+                <field name="last_synced_price"/>
+                <field name="price_sync_state"/>
+                <field name="sync_state"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tiktok_sku_binding_form" model="ir.ui.view">
+        <field name="name">tiktok.sku.binding.form</field>
+        <field name="model">tiktok.sku.binding</field>
+        <field name="arch" type="xml">
+            <form string="TikTok SKU Binding">
+                <header>
+                    <button name="action_sync_inventory" string="Sync Inventory" type="object"/>
+                    <button name="action_sync_price" string="Sync Price" type="object"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="product_binding_id"/>
+                            <field name="product_id"/>
+                            <field name="variant_display_name" readonly="1"/>
+                            <field name="seller_sku"/>
+                            <field name="barcode"/>
+                        </group>
+                        <group>
+                            <field name="tiktok_sku_id"/>
+                            <field name="import_state"/>
+                            <field name="tiktok_warehouse_id"/>
+                            <field name="odoo_warehouse_id" readonly="1"/>
+                            <field name="pending_sync_qty"/>
+                            <field name="initial_quantity"/>
+                            <field name="current_odoo_qty" readonly="1"/>
+                            <field name="last_synced_qty" readonly="1"/>
+                            <field name="inventory_sync_state"/>
+                            <field name="last_inventory_sync_at" readonly="1"/>
+                            <field name="pending_sync_price"/>
+                            <field name="initial_price"/>
+                            <field name="current_odoo_price" readonly="1"/>
+                            <field name="last_synced_price" readonly="1"/>
+                            <field name="price_sync_state"/>
+                            <field name="last_price_sync_at" readonly="1"/>
+                            <field name="sync_state"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="last_error" widget="text"/>
+                        <field name="last_import_error" widget="text" readonly="1"/>
+                        <field name="last_inventory_error" widget="text" readonly="1"/>
+                        <field name="last_price_error" widget="text" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tiktok_sku_binding" model="ir.actions.act_window">
+        <field name="name">SKU Bindings</field>
+        <field name="res_model">tiktok.sku.binding</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_tiktok_sku_binding_search" model="ir.ui.view">
+        <field name="name">tiktok.sku.binding.search</field>
+        <field name="model">tiktok.sku.binding</field>
+        <field name="arch" type="xml">
+            <search string="TikTok SKU Bindings">
+                <field name="product_binding_id"/>
+                <field name="product_id"/>
+                <field name="seller_sku"/>
+                <field name="tiktok_sku_id"/>
+                <filter name="filter_missing_odoo_product" string="Missing Odoo Product" domain="[('product_id', '=', False)]"/>
+                <filter name="filter_import_need_mapping" string="Need Mapping" domain="[('import_state', '=', 'need_mapping')]"/>
+                <filter name="filter_imported" string="Imported" domain="[('import_state', '=', 'imported')]"/>
+                <filter name="filter_import_error" string="Error" domain="[('import_state', '=', 'error')]"/>
+                <filter name="filter_inventory_to_sync" string="Inventory To Sync" domain="[('inventory_sync_state', '=', 'to_sync')]"/>
+                <filter name="filter_inventory_error" string="Inventory Error" domain="[('inventory_sync_state', '=', 'error')]"/>
+                <filter name="filter_price_to_sync" string="Price To Sync" domain="[('price_sync_state', '=', 'to_sync')]"/>
+                <filter name="filter_price_error" string="Price Error" domain="[('price_sync_state', '=', 'error')]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

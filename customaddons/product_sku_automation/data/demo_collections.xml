@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- ==================== PRODUCT COLLECTIONS ==================== -->
+        <record id="collection_bst_moi" model="product.collection">
+            <field name="name">BST Mới</field>
+            <field name="code">NEW</field>
+            <field name="description">Bộ sưu tập mới nhất</field>
+        </record>
+        
+        <record id="collection_back_to_school" model="product.collection">
+            <field name="name">Back to School</field>
+            <field name="code">BS</field>
+            <field name="description">Bộ sưu tập Back to School - Tựu trường</field>
+        </record>
+        
+        <record id="collection_spring_style" model="product.collection">
+            <field name="name">Spring Style</field>
+            <field name="code">SS</field>
+            <field name="description">Bộ sưu tập phong cách mùa xuân</field>
+        </record>
+        
+        <record id="collection_retro_splash" model="product.collection">
+            <field name="name">Retro Splash</field>
+            <field name="code">RS</field>
+            <field name="description">Bộ sưu tập Retro Splash - Phong cách cổ điển</field>
+        </record>
+        
+        <record id="collection_giang_sinh" model="product.collection">
+            <field name="name">Giáng Sinh</field>
+            <field name="code">GS</field>
+            <field name="description">Bộ sưu tập Giáng Sinh - Christmas</field>
+        </record>
+        
+        <record id="collection_stamp" model="product.collection">
+            <field name="name">Stamp</field>
+            <field name="code">ST</field>
+            <field name="description">Bộ sưu tập Stamp</field>
+        </record>
+
+        <record id="collection_sale" model="product.collection">
+            <field name="name">Sale</field>
+            <field name="code">SL</field>
+            <field name="description">Sản phẩm đang giảm giá</field>
+        </record>
+    </data>
+</odoo>

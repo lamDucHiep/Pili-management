@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================
+         1. Address Form Fields (website_sale checkout form)
+         Translate labels + hide unused fields + add District/Ward
+         ============================================================ -->
+    <template id="address_form_fields_goship" inherit_id="website_sale.address_form_fields" name="GoShip Address Fields">
+        <!-- GoShip checkout only needs customer contact + Vietnam shipping address. -->
+        <xpath expr="//t[@name='b2b_fields']" position="replace"/>
+
+        <!-- Translate labels to Vietnamese -->
+        <xpath expr="//label[@for='o_name']" position="replace">
+            <label class="col-form-label" for="o_name">Họ và tên</label>
+        </xpath>
+        <xpath expr="//label[@for='o_email']" position="replace">
+            <label class="col-form-label" for="o_email">Địa chỉ email</label>
+        </xpath>
+        <xpath expr="//label[@for='o_phone']" position="replace">
+            <label class="col-form-label" for="o_phone">Số điện thoại</label>
+        </xpath>
+        <xpath expr="//label[@for='o_street']" position="replace">
+            <label class="col-form-label" for="o_street">Địa chỉ cụ thể</label>
+        </xpath>
+        <xpath expr="//label[@for='o_state_id']" position="replace">
+            <label class="col-form-label" for="o_state_id">Tỉnh/Thành phố</label>
+        </xpath>
+        <xpath expr="//input[@id='o_email']" position="attributes">
+            <attribute name="placeholder">vidu@email.com</attribute>
+            <attribute name="required">required</attribute>
+            <attribute name="t-att-value">partner_sudo.email or current_partner.email or request.env.user.email or ''</attribute>
+        </xpath>
+        <xpath expr="//input[@id='o_street']" position="replace">
+            <textarea
+                id="o_street"
+                name="street"
+                class="form-control pili-address-street"
+                rows="3"
+                placeholder="Số nhà, tên đường, tòa nhà..."
+            ><t t-out="partner_sudo.street or ''"/></textarea>
+        </xpath>
+        <xpath expr="//label[@for='o_country_id']" position="replace">
+            <label class="col-form-label" for="o_country_id">Quốc gia</label>
+        </xpath>
+        <!-- Translate State empty option -->
+        <xpath expr="//select[@name='state_id']/option[@value='']" position="replace">
+            <option value="">Chọn Tỉnh/Thành</option>
+        </xpath>
+
+        <!-- Hide fields not used in Vietnam address flow (d-none survives JS autoformat) -->
+        <xpath expr="//div[@id='div_street2']" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='div_city']" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='div_zip']" position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='div_country']" position="replace">
+            <input
+                type="hidden"
+                id="o_country_id"
+                name="country_id"
+                t-att-value="country.id if country else (partner_sudo.country_id.id if partner_sudo and partner_sudo.country_id else '')"
+            />
+        </xpath>
+
+        <!-- Add District and Ward selects after State -->
+        <xpath expr="//div[@id='div_state']" position="after">
+            <div
+                id="div_district"
+                class="col-lg-6 mb-2"
+            >
+                <label class="col-form-label" for="o_district_id">
+                    Quận/Huyện
+                </label>
+                <select
+                    id="o_district_id"
+                    name="district_id"
+                    class="form-select"
+                    required="required"
+                >
+                    <option value="">Quận / Huyện...</option>
+                    <option
+                        t-foreach="district_ids or []"
+                        t-as="d"
+                        t-att-value="d.id"
+                        t-att-selected="d.id == (int(district_id) if district_id else (partner_sudo.district_id.id if partner_sudo and 'district_id' in partner_sudo._fields else False))"
+                        t-out="d.name"
+                    />
+                </select>
+            </div>
+            <div
+                id="div_ward"
+                class="col-lg-6 mb-2"
+            >
+                <label class="col-form-label" for="o_ward_id">
+                    Phường/Xã
+                </label>
+                <select
+                    id="o_ward_id"
+                    name="ward_id"
+                    class="form-select"
+                    required="required"
+                >
+                    <option value="">Phường / Xã...</option>
+                    <option
+                        t-foreach="ward_ids or []"
+                        t-as="w"
+                        t-att-value="w.id"
+                        t-att-selected="w.id == (int(ward_id) if ward_id else (partner_sudo.ward_id.id if partner_sudo and 'ward_id' in partner_sudo._fields else False))"
+                        t-out="w.name"
+                    />
+                </select>
+            </div>
+        </xpath>
+        <xpath expr="//select[@name='state_id']" position="attributes">
+            <attribute name="required">required</attribute>
+        </xpath>
+        <xpath expr="//input[@name='required_fields']" position="replace">
+            <input
+                type="hidden"
+                name="required_fields"
+                t-att-value="'name,email,phone,street,state_id,district_id,ward_id'"
+            />
+        </xpath>
+    </template>
+
+    <!-- ============================================================
+         Full-page Website Builder snippet for /shop/address.
+         The checkout route also renders this snippet so dev/cloud use the
+         same block the editor can drag into the page.
+         ============================================================ -->
+    <template id="s_pili_goship_address_page" name="PILI GoShip Address Page">
+        <t t-set="partner_sudo" t-value="partner_sudo or request.env['res.partner']"/>
+        <t t-set="current_partner" t-value="current_partner or request.env.user.partner_id"/>
+        <t t-set="commercial_partner" t-value="commercial_partner or current_partner.commercial_partner_id"/>
+        <t t-set="country" t-value="country or request.env['res.country'].sudo().search([('code', '=', 'VN')], limit=1)"/>
+        <t t-set="countries" t-value="countries or request.env['res.country'].sudo().search([('code', '=', 'VN')])"/>
+        <t t-set="country_states" t-value="country_states or country.state_ids"/>
+        <t t-set="state_id" t-value="state_id or (partner_sudo.state_id.id if partner_sudo and 'state_id' in partner_sudo._fields else False)"/>
+        <t t-set="district_id" t-value="district_id or (partner_sudo.district_id.id if partner_sudo and 'district_id' in partner_sudo._fields else False)"/>
+        <t t-set="ward_id" t-value="ward_id or (partner_sudo.ward_id.id if partner_sudo and 'ward_id' in partner_sudo._fields else False)"/>
+        <t t-set="district_ids" t-value="district_ids or []"/>
+        <t t-set="ward_ids" t-value="ward_ids or []"/>
+        <t t-set="address_type" t-value="address_type or 'delivery'"/>
+        <t t-set="use_delivery_as_billing" t-value="True"/>
+        <t t-set="zip_before_city" t-value="False"/>
+        <t t-set="display_b2b_fields" t-value="False"/>
+        <t t-set="is_anonymous_cart" t-value="is_anonymous_cart or False"/>
+        <t t-set="is_used_as_billing" t-value="is_used_as_billing or use_delivery_as_billing"/>
+        <t t-set="is_commercial_address" t-value="is_commercial_address or False"/>
+        <t t-set="is_main_address" t-value="is_main_address or False"/>
+        <t t-set="can_edit_country" t-value="True"/>
+        <t t-set="parent_id" t-value="parent_id or False"/>
+        <t t-set="partner_id" t-value="partner_id or partner_sudo.id"/>
+        <t t-set="callback" t-value="callback or ''"/>
+        <t t-set="order_sudo" t-value="website_sale_order if website_sale_order is not None else request.cart"/>
+        <t t-set="is_default_address" t-value="not partner_sudo or not partner_sudo.id or (order_sudo and partner_sudo.id == order_sudo.partner_shipping_id.id)"/>
+        <t t-set="can_delete_address" t-value="partner_sudo and partner_sudo.id and partner_sudo != current_partner and partner_sudo._can_be_edited_by_current_customer()"/>
+        <t t-set="vat_label" t-value="vat_label or request.env._('VAT')"/>
+        <section
+            class="s_pili_goship_address_page o_customer_address_fill pili-flow-address"
+            data-snippet="s_pili_goship_address_page"
+            data-name="PILI GoShip Address"
+            data-od-id="pili-goship-address-page"
+        >
+            <div class="pili-address-flow__main">
+                <div class="pili-address-flow__header">
+                    <a href="/shop/checkout" class="pili-address-flow__back" aria-label="Quay lại" title="Quay lại">
+                        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                    </a>
+                    <h1 class="pili-address-flow__title">
+                        <t t-if="partner_sudo and partner_sudo.id">Cập nhật địa chỉ</t>
+                        <t t-else="">Thêm địa chỉ mới</t>
+                    </h1>
+                </div>
+                <div class="pili-address-flow__card">
+                    <div t-if="pili_address_incomplete_notice"
+                         class="alert alert-warning mb-3"
+                         role="alert"
+                         t-out="pili_address_incomplete_notice"/>
+                    <div id="errors"/>
+                    <form
+                        id="pili_address_form"
+                        action="/shop/address/submit"
+                        method="post"
+                        name="address_form"
+                        class="address_autoformat pili-goship-address-form"
+                        t-att-data-company-country-code="request.env.company.country_id.code"
+                        t-att-data-submit-url="'/shop/address/submit'"
+
+                    >
+                        <div class="row g-3 pili-goship-address-fields">
+                            <t t-call="website_sale.address_form_fields"/>
+                        </div>
+                        <div class="pili-address-flow__default">
+                            <input
+                                type="hidden"
+                                name="set_as_default"
+                                id="pili_set_as_default"
+                                t-att-value="'1' if is_default_address else '0'"
+                            />
+                            <input
+                                class="pili-address-flow__default-input"
+                                id="pili_default_address"
+                                type="checkbox"
+                                t-att-checked="is_default_address and 'checked' or None"
+                            />
+                            <label class="pili-address-flow__default-label" for="pili_default_address">
+                                Đặt làm địa chỉ mặc định
+                            </label>
+                        </div>
+                    </form>
+                    <div class="pili-address-flow__actions">
+                        <a href="/shop/checkout" class="btn pili-address-flow__btn-back" role="button">
+                            Trở lại
+                        </a>
+                        <button
+                            t-if="can_delete_address"
+                            id="delete_address"
+                            type="button"
+                            class="btn pili-address-flow__btn-delete"
+                            t-att-data-partner-id="partner_sudo.id"
+                        >
+                            Xóa địa chỉ
+                        </button>
+                        <button id="pili_save_address" type="button" class="btn btn-primary pili-address-flow__btn-save">
+                            Lưu địa chỉ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="address_page_goship_snippet" inherit_id="website_sale.address" name="GoShip Address Page Snippet">
+        <xpath expr="//div[hasclass('o_customer_address_fill')]" position="replace">
+            <t t-call="pili_goship_connector.s_pili_goship_address_page"/>
+        </xpath>
+    </template>
+
+    <!-- ============================================================
+         2. Checkout page: Delivery address section
+    ============================================================ -->
+    <template id="checkout_delivery_vi" inherit_id="website_sale.delivery_address_list" name="Checkout Delivery Vi">
+        <xpath expr="//div[@id='delivery_address_list']" position="replace">
+            <div id="delivery_address_list" class="pili-delivery-address-block">
+                <h2 name="delivery_address_title" class="pili-flow-section__title">Địa chỉ giao hàng</h2>
+                <t t-call="website_sale.address_list">
+                    <t t-set="addresses" t-value="delivery_addresses"/>
+                    <t t-set="selected_address" t-value="order.partner_shipping_id"/>
+                </t>
+                <a t-if="not order.website_id.is_public_user()"
+                   role="button"
+                   t-att-href="new_address_url"
+                   t-att-data-address-type="address_type"
+                   class="o_address_card_add_new pili-address-card-add"
+                   title="Thêm địa chỉ mới"
+                   aria-label="Thêm địa chỉ mới">
+                    <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                    <span>THÊM ĐỊA CHỈ MỚI</span>
+                </a>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- ============================================================
+         3. Checkout page: hide billing address + Odoo delivery method
+         Add GoShip rates section after delivery address
+         ============================================================ -->
+    <template id="checkout_goship_simplified" inherit_id="website_sale.checkout" name="Checkout GoShip Simplified">
+        <!-- Hide Odoo standard delivery method form (GoShip replaces it) -->
+        <xpath expr="//t[@t-call='website_sale.delivery_form']/.." position="attributes">
+            <attribute name="class" add="d-none" separator=" "/>
+        </xpath>
+
+        <!-- Hide billing address section; billing = delivery is handled server-side.
+             IMPORTANT: We must keep a #billing_container div because Odoo's
+             Checkout.changeAddress JS reads this.billingContainer.dataset
+             (set in setup via this.el.querySelector('#billing_container')).
+             Without it, changeAddress throws:
+               TypeError: Cannot read properties of null (reading 'dataset') -->
+        <xpath expr="//t[@t-call='website_sale.billing_address_list']" position="replace">
+            <div id="billing_container" class="d-none" data-delivery-address-disabled="True">
+                <input
+                    type="checkbox"
+                    id="use_delivery_as_billing"
+                    class="d-none"
+                    checked="checked"
+                />
+            </div>
+        </xpath>
+
+        <!-- GoShip carrier rates (shown after delivery address is selected) -->
+        <xpath expr="//t[@t-call='website_sale.delivery_address_list']/.." position="after">
+            <div id="goship_delivery_method" class="pili-delivery-shipping-block">
+                <h2 class="pili-flow-section__title">Phương thức giao hàng</h2>
+                <div id="goship_rates_container">
+                    <div class="goship-loading">
+                        <i class="fa fa-spinner fa-spin"/>
+                        Đang tải phí vận chuyển...
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- ============================================================
+         4. Address card badges (Main / Delivery / Billing)
+         website_sale.address_card is primary="True" from portal.address_card
+         ============================================================ -->
+    <template id="address_card_badges_vi" inherit_id="website_sale.address_card" name="Address Card Badges Vi">
+        <xpath expr="//span[@t-if='is_user_address']" position="replace">
+            <span
+                t-if="is_user_address"
+                t-att-class="badge_classes"
+            >
+                Địa chỉ chính
+            </span>
+        </xpath>
+        <xpath expr="//span[@t-elif=&quot;contact.type=='delivery'&quot;]" position="replace">
+            <span t-elif="contact.type=='delivery'" t-att-class="badge_classes">
+                Địa chỉ giao hàng
+            </span>
+        </xpath>
+        <xpath expr="//span[@t-elif=&quot;contact.type=='invoice'&quot;]" position="replace">
+            <span t-elif="contact.type=='invoice'" t-att-class="badge_classes">
+                Địa chỉ thanh toán
+            </span>
+        </xpath>
+    </template>
+
+    <!-- ============================================================
+         5. Payment page — translate heading + address badges
+         ============================================================ -->
+
+    <!-- "Payment method" → "Phương thức thanh toán" -->
+    <template id="payment_form_heading_vi" inherit_id="payment.form" name="Payment Form Heading Vi">
+        <!-- Rename token heading -->
+        <xpath expr="//h4[@id='o_payment_tokens_heading']" position="replace">
+            <h4 id="o_payment_tokens_heading">
+                Phương thức đã lưu
+            </h4>
+        </xpath>
+        <!-- Rename payment method heading -->
+        <xpath expr="//p[contains(@t-attf-class,'mb-3')]" position="replace">
+            <p t-attf-class="mb-3 {{collapse_payment_methods and 'h5' or 'h4'}}">
+                <t t-if="not collapse_payment_methods">Phương thức thanh toán</t>
+                <t t-else="">Phương thức khác</t>
+            </p>
+        </xpath>
+        <xpath expr="//t[@t-set='pay_label']" position="replace">
+            <t t-set="pay_label">Thanh toán</t>
+        </xpath>
+        <xpath expr="//t[@t-set='save_label']" position="replace">
+            <t t-set="save_label">Lưu</t>
+        </xpath>
+    </template>
+
+    <template id="payment_method_form_vi" inherit_id="payment.method_form" name="Payment Method Form Vi">
+        <xpath expr="//p[@name='o_payment_secured_by']/span[1]" position="replace">
+            <span><i class="fa fa-lock"/> Bảo mật bởi</span>
+        </xpath>
+        <xpath expr="//small[hasclass('text-600')]" position="replace">
+            <small class="text-600">Lưu thông tin thanh toán</small>
+        </xpath>
+    </template>
+
+    <template id="payment_submit_button_vi" inherit_id="payment.submit_button" name="Payment Submit Button Vi" active="False">
+        <xpath expr="//button[@name='o_payment_submit_button']" position="replace">
+            <button name="o_payment_submit_button"
+                    type="submit"
+                    class="btn btn-primary w-100 w-md-auto ms-auto px-5"
+                    disabled="true">
+                <t t-set="submit_button_label_vi" t-value="submit_button_label"/>
+                <t t-if="submit_button_label in ('Pay', 'Pay Now')" t-set="submit_button_label_vi">Thanh toán</t>
+                <t t-if="submit_button_label == 'Confirm Order'" t-set="submit_button_label_vi">Xác nhận</t>
+                <t t-if="submit_button_label == 'Save'" t-set="submit_button_label_vi">Lưu</t>
+                <t t-out="submit_button_label_vi"/>
+            </button>
+        </xpath>
+    </template>
+
+    <template id="navigation_buttons_vi" inherit_id="website_sale.navigation_buttons" name="Navigation Buttons Vi">
+        <xpath expr="//a[@name='website_sale_main_button']" position="attributes">
+            <attribute name="t-attf-class">btn btn-primary #{not website_sale_order._is_cart_ready() and 'disabled'} #{current_website_checkout_step_href == '/shop/address' and 'd-none'} w-100</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('opacity-75') and hasclass('position-relative')]" position="replace"/>
+        <xpath expr="//t[@t-if='previous_website_checkout_step']" position="replace"/>
+        <xpath expr="//a[@t-att-href=&quot;'/shop'&quot;]" position="replace">
+        </xpath>
+    </template>
+
+    <template id="checkout_layout_summary_condition_fix" inherit_id="website_sale.checkout_layout" name="Checkout Layout Summary Condition Fix">
+        <xpath expr="//div[@t-else and hasclass('d-none') and hasclass('col-lg-5') and hasclass('col-xxl-4')]" position="attributes">
+            <attribute name="t-else"/>
+            <attribute name="t-if">not show_shorter_cart_summary</attribute>
+        </xpath>
+    </template>
+
+    <!-- "Confirm order" → "Xác nhận đơn hàng" (free cart) -->
+    <template id="payment_confirm_vi" inherit_id="website_sale.payment" name="Payment Confirm Vi">
+        <xpath expr="//h4[@t-else]" position="replace">
+            <h4 t-else="" class="mb-3">Xác nhận đơn hàng</h4>
+        </xpath>
+    </template>
+
+    <!-- Address on payment: Delivery &amp; Billing → Vietnamese -->
+    <template id="address_on_checkout_vi" inherit_id="website_sale.address_on_checkout" name="Address On Checkout Vi">
+        <xpath expr="//t[@t-if='order.pickup_location_data']/p[@t-att-class='delivery_title_classes']" position="replace">
+            <p t-att-class="delivery_title_classes">Giao đến điểm nhận hàng</p>
+        </xpath>
+        <xpath expr="//div[@t-if='not use_delivery_as_billing and order._has_deliverable_products()']//t[@t-else]/p[@t-att-class='delivery_title_classes']" position="replace">
+            <p t-att-class="delivery_title_classes">Giao hàng</p>
+        </xpath>
+        <xpath expr="//p[@t-if='use_delivery_as_billing and not only_services']" position="replace">
+            <p t-if="use_delivery_as_billing and not only_services" t-att-class="delivery_title_classes">Giao hàng &amp; Thanh toán</p>
+        </xpath>
+        <xpath expr="//p[@t-else and @t-att-class='delivery_title_classes']" position="replace">
+            <p t-else="" t-att-class="delivery_title_classes">Thanh toán</p>
+        </xpath>
+    </template>
+
+    <!-- Address edit button: "Edit" → "Sửa", "Want an invoice?" → "Cần hoá đơn?" -->
+    <template id="address_edit_button_vi" inherit_id="website_sale.address_edit_button" name="Address Edit Button Vi">
+        <xpath expr="//a[hasclass('no-decoration')][1]" position="replace">
+            <a t-if="order.partner_invoice_id.country_id" class="float-end no-decoration" href="/shop/checkout">
+                <i class="fa fa-pencil me-1"/>Sửa
+            </a>
+        </xpath>
+        <xpath expr="//a[hasclass('no-decoration')][last()]" position="replace">
+            <a
+                t-if="not order.partner_invoice_id.country_id"
+                class="float-end no-decoration"
+                t-attf-href="/shop/address?partner_id={{order.partner_invoice_id.id}}&amp;address_type=billing"
+            >
+                <i class="fa fa-pencil me-1"/>Cần hoá đơn?
+            </a>
+        </xpath>
+    </template>
+
+    <template id="snippets" inherit_id="website.snippets" name="PILI GoShip Snippets">
+        <xpath expr="//t[@snippet-group='custom']" position="inside">
+            <t
+                t-snippet="pili_goship_connector.s_pili_goship_address_page"
+                string="Địa chỉ GoShip (PILI)"
+            />
+        </xpath>
+    </template>
+
+</odoo>

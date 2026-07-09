@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_tiktok_shop" model="ir.module.category">
+        <field name="name">TikTok Shop</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="res_groups_privilege_tiktok_shop" model="res.groups.privilege">
+        <field name="name">TikTok Shop</field>
+        <field name="sequence">30</field>
+        <field name="category_id" ref="module_category_tiktok_shop"/>
+    </record>
+
+    <record id="tiktok_group_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_tiktok_shop"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="tiktok_group_manager" model="res.groups">
+        <field name="name">Manager</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_tiktok_shop"/>
+        <field name="implied_ids" eval="[(4, ref('tiktok_group_user'))]"/>
+    </record>
+
+    <record id="base.group_system" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('tiktok_group_manager'))]"/>
+    </record>
+</odoo>

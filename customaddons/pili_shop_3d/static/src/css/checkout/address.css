@@ -1,0 +1,139 @@
+/* =====================================================================
+   PILI Checkout — address selection & form
+   Scope:   #delivery_address_list, .s_pili_goship_address_page
+   ===================================================================== */
+
+body.o_website_sale_checkout #wrapwrap #delivery_address_list>.d-flex,
+body.o_website_sale_checkout #wrapwrap #billing_address_list>.d-flex {
+    align-items: center !important;
+    margin-bottom: var(--pili-space-5) !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .pili-delivery-address-block {
+    margin-bottom: 0;
+}
+
+body.o_website_sale_checkout #wrapwrap #delivery_address_list .row,
+body.o_website_sale_checkout #wrapwrap #billing_address_list .row {
+    --bs-gutter-x: 0;
+    --bs-gutter-y: var(--pili-space-4);
+}
+
+body.o_website_sale_checkout #wrapwrap #delivery_address_list .row>[class*="col"],
+body.o_website_sale_checkout #wrapwrap #billing_address_list .row>[class*="col"] {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_address_card {
+    color: var(--pili-stone);
+    min-height: 120px;
+    max-width: none !important;
+    width: 100% !important;
+}
+
+body.o_website_sale_checkout #wrapwrap #delivery_address_list,
+body.o_website_sale_checkout #wrapwrap #delivery_address_list .o_address_card,
+body.o_website_sale_checkout #wrapwrap #billing_address_list .card,
+body.o_website_sale_checkout #wrapwrap #billing_address_list .o_address_card,
+body.o_website_sale_checkout #wrapwrap #delivery_address_list a.no-decoration,
+body.o_website_sale_checkout #wrapwrap #billing_address_list a.no-decoration {
+    max-width: none !important;
+    width: 100% !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_address_card.bg-400,
+body.o_website_sale_checkout #wrapwrap .o_address_card.border-primary {
+    background: var(--pili-card) !important;
+    border-color: var(--pili-forest) !important;
+    box-shadow: inset 0 0 0 1px var(--pili-forest) !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_address_card .card-body {
+    padding: var(--pili-space-5) var(--pili-space-6) !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_address_card address,
+body.o_website_sale_checkout #wrapwrap .o_address_card .card-body {
+    font-size: var(--pili-text-base);
+    line-height: 1.55;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_address_card strong,
+body.o_website_sale_checkout #wrapwrap .o_address_card .fw-bold {
+    color: var(--pili-ink);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_address_card .badge,
+body.o_website_sale_checkout #wrapwrap #address_on_payment .badge {
+    background: #EEF2F3 !important;
+    border: 0 !important;
+    border-radius: var(--pili-radius-full) !important;
+    color: var(--pili-stone) !important;
+    font-size: var(--pili-text-xs) !important;
+    font-weight: 700 !important;
+    padding: 6px 12px !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_address_card_add_new {
+    align-items: center;
+    background: transparent !important;
+    border: 1px dashed #AEBABB !important;
+    border-radius: var(--pili-radius-lg) !important;
+    color: var(--pili-forest) !important;
+    display: flex;
+    font-weight: 900 !important;
+    justify-content: center;
+    min-height: 72px;
+    width: 100%;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_address_card_add_new:hover {
+    background: rgba(27, 77, 62, 0.05) !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .js_edit_address,
+body.o_website_sale_checkout #wrapwrap .o_remove_address,
+body.o_website_sale_checkout #wrapwrap .fa-pencil {
+    color: var(--pili-forest) !important;
+}
+
+/* Address form */
+body.o_website_sale_checkout #wrapwrap .s_pili_goship_address_page .pili-goship-address-heading {
+    border-bottom: 1px solid #C8D0D1;
+    margin-bottom: var(--pili-space-6);
+    padding-bottom: var(--pili-space-5);
+}
+
+body.o_website_sale_checkout #wrapwrap .s_pili_goship_address_page .pili-goship-address-kicker {
+    color: var(--pili-forest) !important;
+    font-size: var(--pili-text-xs) !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+body.o_website_sale_checkout #wrapwrap .form-control,
+body.o_website_sale_checkout #wrapwrap .form-select {
+    background: var(--pili-card) !important;
+    border: 1px solid #C8D0D1 !important;
+    border-radius: var(--pili-radius-md) !important;
+    box-shadow: none !important;
+    color: var(--pili-ink) !important;
+    min-height: 52px;
+}
+
+body.o_website_sale_checkout #wrapwrap .form-control:focus,
+body.o_website_sale_checkout #wrapwrap .form-select:focus {
+    border-color: var(--pili-forest) !important;
+    box-shadow: 0 0 0 4px rgba(27, 77, 62, 0.12) !important;
+}
+
+body.o_website_sale_checkout #wrapwrap label,
+body.o_website_sale_checkout #wrapwrap .col-form-label {
+    color: var(--pili-ink-soft);
+    font-weight: 800;
+}

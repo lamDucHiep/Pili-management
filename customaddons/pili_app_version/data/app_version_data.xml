@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="pili_app_version_ios" model="pili.app.version">
+            <field name="name">Pili App - iOS</field>
+            <field name="platform">ios</field>
+            <field name="latest_version">1.0.0</field>
+            <field name="min_supported_version">1.0.0</field>
+            <field name="recommended_version">1.0.0</field>
+            <field name="store_url">https://apps.apple.com/app/id000000000</field>
+            <field name="update_message">A new version of the Pili app is available with performance and UI improvements.</field>
+            <field name="force_update_message">Your current version of Pili is no longer supported. Please update to continue using the app.</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="pili_app_version_android" model="pili.app.version">
+            <field name="name">Pili App - Android</field>
+            <field name="platform">android</field>
+            <field name="latest_version">1.0.0</field>
+            <field name="min_supported_version">1.0.0</field>
+            <field name="recommended_version">1.0.0</field>
+            <field name="store_url">https://play.google.com/store/apps/details?id=com.fusiondream.pili</field>
+            <field name="update_message">A new version of the Pili app is available with performance and UI improvements.</field>
+            <field name="force_update_message">Your current version of Pili is no longer supported. Please update to continue using the app.</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

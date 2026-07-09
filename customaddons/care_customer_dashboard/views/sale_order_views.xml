@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_view_form_inherit_care_customer" model="ir.ui.view">
+        <field name="name">sale.order.view.form.inherit.care.customer</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Customer Care">
+                    <group>
+                        <field name="care_profile_id" readonly="1"/>
+                        <field name="care_coin_balance" readonly="1"/>
+                    </group>
+                    <div class="oe_button_box" name="care_button_box">
+                        <button name="%(care_customer_dashboard.action_care_redeem_wizard)d" type="action" string="Redeem Coins" class="btn-primary" modifiers="{'invisible': [['id','=', False]]}"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

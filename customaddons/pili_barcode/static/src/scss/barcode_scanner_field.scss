@@ -1,0 +1,1115 @@
+/* Premium Barcode Scanner Dashboard SCSS */
+
+.pili_barcode_scanner_dashboard {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+
+/* Premium Flat Dashboard Card Container (High Contrast, Non-Gradient) */
+.pili_scanner_glass_card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1; /* Slate-300 - Clean, solid borders */
+    background: #ffffff; /* Solid high-contrast background */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+        border-color: #94a3b8; /* Slate-400 - Solid hover border transition */
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    &.processing {
+        border-color: #cbd5e1;
+        background: #f8fafc; /* Solid light slate for processing */
+    }
+
+    &.pili_scanner_locked {
+        border-color: #e2e8f0;
+        background: #f1f5f9; /* slate-100 */
+        cursor: not-allowed;
+        box-shadow: none !important;
+        opacity: 0.8;
+        
+        .pili_pulse_dot {
+            background-color: #94a3b8; /* slate-400 */
+            box-shadow: none !important;
+            animation: none !important;
+        }
+        
+        &:hover {
+            border-color: #e2e8f0 !important;
+        }
+    }
+}
+
+/* Header & Status Indicator */
+.pili_scanner_status_header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pili_status_info {
+    display: flex;
+}
+
+.pili_status_subtitle {
+    font-size: 13px; /* Slightly larger for quick reading in warehouses */
+    color: #334155; /* Slate-700 - Highly readable, excellent contrast */
+    font-weight: 600; /* Pronounced bold weight */
+}
+
+/* Pulsing Status Dot */
+.pili_pulse_indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+}
+
+.pili_pulse_dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    transition: all 0.3s ease;
+
+    &.pulsing {
+        background-color: #10b981;
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+        animation: pili_pulse_success 2s infinite;
+    }
+
+    &.processing {
+        background-color: #3b82f6;
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+        animation: pili_pulse_processing 1.5s infinite;
+    }
+}
+
+@keyframes pili_pulse_success {
+    0% {
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    70% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    }
+    100% {
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+@keyframes pili_pulse_processing {
+    0% {
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+    }
+    70% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 8px rgba(59, 130, 246, 0);
+    }
+    100% {
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    }
+}
+
+/* High-Contrast Input Box Wrapper & Field Styles (Non-Gradient) */
+.pili_barcode_input_group {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    align-items: center;
+}
+
+.pili_barcode_submit_btn {
+    height: 44px !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    padding: 0 24px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.15s ease-in-out !important;
+    background-color: #1e293b !important; /* Solid Premium Slate-800 - Deep, professional look */
+    border: 1px solid #1e293b !important;
+    color: #ffffff !important;
+    text-transform: uppercase !important;
+    font-size: 13px !important;
+    letter-spacing: 0.5px !important;
+    flex-shrink: 0 !important;
+
+    &:hover:not(:disabled) {
+        background-color: #0f172a !important; /* Solid Slate-900 on hover */
+        border-color: #0f172a !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 4px 8px rgba(15, 23, 42, 0.15) !important;
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(1px) !important;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1) !important;
+    }
+
+    &:disabled {
+        background-color: #cbd5e1 !important;
+        border-color: #cbd5e1 !important;
+        color: #94a3b8 !important;
+        cursor: not-allowed !important;
+        opacity: 0.7 !important;
+        box-shadow: none !important;
+    }
+}
+
+.pili_barcode_input_wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.pili_barcode_input {
+    width: 100%;
+    height: 44px;
+    padding: 10px 16px 10px 42px;
+    font-size: 14px;
+    font-weight: 600; /* Bold text for high visibility */
+    color: #0f172a; /* Slate-900 - High contrast text color */
+    background: #ffffff; /* Solid white background */
+    border: 1.5px solid #cbd5e1; /* Slate-300 - High contrast border */
+    border-radius: 8px; /* Matching save buttons border-radius */
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+
+    &::placeholder {
+        color: #64748b; /* Slate-500 - Solid readable placeholder */
+        font-weight: 500;
+    }
+
+    &:focus {
+        background: #ffffff;
+        border-color: #10b981; /* Emerald-500 focus border */
+        outline: 0;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12); /* Crisp, solid, light glow */
+    }
+}
+
+.pili_input_icon {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: #475569; /* Slate-600 - High legibility icon color */
+    font-size: 18px;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+}
+
+.pili_barcode_input_wrapper.processing {
+    .pili_barcode_input {
+        border-color: #cbd5e1;
+        background: #f8fafc;
+    }
+}
+
+
+/* High-Contrast Cell-Level Background Glow Flash Animation for Scanned Quantity */
+@keyframes pili_qty_flash {
+    0% {
+        background-color: rgba(16, 185, 129, 0.1) !important;
+    }
+    100% {
+        background-color: transparent !important;
+    }
+}
+
+@keyframes pili_qty_border_flash {
+    0% {
+        text-shadow: 0 0 8px rgba(16, 185, 129, 0.4) !important;
+    }
+    100% {
+        text-shadow: none !important;
+    }
+}
+
+@keyframes pili_split_pill_flash_glow_before {
+    0% {
+        background-color: rgba(16, 185, 129, 0.25) !important;
+        border-color: transparent !important;
+        box-shadow: 0 0 0 1.5px #10b981, 0 0 12px rgba(16, 185, 129, 0.5) !important;
+    }
+    15% {
+        box-shadow: 0 0 0 1.5px #10b981, 0 0 12px rgba(16, 185, 129, 0.5) !important;
+    }
+    100% {
+        background-color: #ecfdf5 !important;
+        border-color: transparent !important;
+        box-shadow: 0 0 0 1.5px #10b981, 0 1px 2px rgba(16, 185, 129, 0.1) !important;
+    }
+}
+
+/* Amber Highlight Animation targeting pseudo-element */
+@keyframes pili_extra_flash_before {
+    0% {
+        background-color: rgba(245, 158, 11, 0.3) !important;
+        border-color: hsl(35, 95%, 52%) !important;
+    }
+    30% {
+        background-color: rgba(245, 158, 11, 0.2) !important;
+        border-color: hsl(35, 95%, 52%) !important;
+    }
+    100% {
+        background-color: rgba(245, 158, 11, 0.1) !important;
+        border-color: rgba(245, 158, 11, 0.3) !important;
+    }
+}
+
+@keyframes pili_qty_text_scale_flash {
+    0% {
+        transform: scale(0.6) !important;
+        opacity: 0.8 !important;
+        color: #047857 !important;
+        text-shadow: 0 0 8px rgba(4, 120, 87, 0.5) !important;
+        font-weight: 800 !important;
+    }
+    15% {
+        transform: scale(1.45) !important;
+        opacity: 1 !important;
+        color: #065f46 !important;
+        text-shadow: 0 0 18px rgba(6, 95, 70, 0.8) !important;
+        font-weight: 900 !important;
+    }
+    35% {
+        transform: scale(0.9) !important;
+        color: #065f46 !important;
+        font-weight: 900 !important;
+    }
+    55% {
+        transform: scale(1.15) !important;
+        text-shadow: 0 0 8px rgba(4, 120, 87, 0.4) !important;
+        font-weight: 800 !important;
+    }
+    75% {
+        transform: scale(0.97) !important;
+    }
+    100% {
+        transform: scale(1.0) !important;
+        color: #047857 !important;
+        text-shadow: none !important;
+        font-weight: 800 !important;
+    }
+}
+
+@keyframes pili_row_flash {
+    0% {
+        background-color: rgba(16, 185, 129, 0.08);
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+
+/* Premium Visual Consolidation: Enable horizontal scroll wrapper for extremely wide product column */
+.o_form_view_custom_barcode {
+    .o_list_renderer {
+        overflow-x: auto !important;
+        max-width: 100% !important;
+        
+        .o_list_table {
+            table-layout: auto !important;
+            min-width: 100% !important;
+        }
+    }
+}
+
+/* Premium Visual Consolidation: Independent Box styling for Demand and Done Quantity */
+.o_form_view_custom_barcode .o_list_table {
+    /* Globally align all headers and body cells to the center by default */
+    th, td {
+        text-align: center !important;
+        vertical-align: middle !important;
+        
+        /* Force Odoo header flex container wrapper to center align */
+        .d-flex, div {
+            justify-content: center !important;
+            align-items: center !important;
+            text-align: center !important;
+            width: 100% !important;
+            margin: 0 auto !important;
+        }
+
+        .o_column_title {
+            text-align: center !important;
+            width: 100% !important;
+            justify-content: center !important;
+        }
+    }
+
+    /* Target specific numeric headers with extremely high specificity to override Odoo right-alignment */
+    &.table th {
+        &.o_list_number_header,
+        &.o_list_number_th,
+        &.o_column_sortable,
+        &[data-name='product_uom_qty'],
+        &[data-name='quantity'],
+        &[data-name='quantity_done'] {
+            text-align: center !important;
+
+            // Target nested div, flex containers, links and buttons with highest specificity
+            > div,
+            .d-flex,
+            div,
+            span,
+            a {
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+                text-align: center !important;
+                width: 100% !important;
+                margin: 0 auto !important;
+            }
+
+            .o_column_title {
+                text-align: center !important;
+                justify-content: center !important;
+                display: inline-flex !important;
+                width: auto !important;
+            }
+        }
+    }
+
+    /* Left align Product and Lot/Serial columns (both headers and cells) for perfect visual logic */
+    th[data-name='product_id'],
+    th[name='product_id'],
+    th.o_column_product_id,
+    td[data-name='product_id'],
+    td[name='product_id'],
+    td.o_column_product_id,
+    th[data-name='lot_ids'],
+    th[name='lot_ids'],
+    th.o_column_lot_ids,
+    th[data-name='lot_id'],
+    th[name='lot_id'],
+    th.o_column_lot_id,
+    td[data-name='lot_ids'],
+    td[name='lot_ids'],
+    td.o_column_lot_ids,
+    td[data-name='lot_id'],
+    td[name='lot_id'],
+    td.o_column_lot_id {
+        text-align: left !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+
+        .d-flex, div {
+            justify-content: flex-start !important;
+            text-align: left !important;
+            margin: 0 !important;
+        }
+
+        .o_column_title {
+            text-align: left !important;
+            justify-content: flex-start !important;
+        }
+    }
+
+    th[data-name='product_id'],
+    th[name='product_id'],
+    th.o_column_product_id,
+    td[data-name='product_id'],
+    td[name='product_id'],
+    td.o_column_product_id {
+        min-width: 350px !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+        overflow-wrap: anywhere !important;
+        
+        span, div, a {
+            white-space: normal !important;
+            word-break: break-word !important;
+            overflow-wrap: anywhere !important;
+            text-overflow: unset !important;
+            overflow: visible !important;
+            display: inline-block !important;
+            max-width: 100% !important;
+        }
+    }
+
+    /* Ensure matching width constraint for the entire column in the table layout */
+    th[data-name='product_uom_qty'],
+    th[name='product_uom_qty'],
+    th.o_column_product_uom_qty,
+    td[data-name='product_uom_qty'],
+    td[name='product_uom_qty'],
+    td.o_column_product_uom_qty {
+        width: 120px !important;
+        min-width: 120px !important;
+        max-width: 120px !important;
+    }
+
+    th[data-name='quantity'],
+    th[name='quantity'],
+    th.o_column_quantity,
+    th[data-name='quantity_done'],
+    th[name='quantity_done'],
+    th.o_column_quantity_done,
+    td[data-name='quantity'],
+    td[name='quantity'],
+    td.o_column_quantity,
+    td[data-name='quantity_done'],
+    td[name='quantity_done'],
+    td.o_column_quantity_done {
+        width: 85px !important;
+        min-width: 85px !important;
+        max-width: 85px !important;
+    }
+
+    /* Reduce the width of the Barcode column to leave more space for the Product column */
+    th[data-name='barcode'],
+    th[name='barcode'],
+    th.o_column_barcode,
+    td[data-name='barcode'],
+    td[name='barcode'],
+    td.o_column_barcode {
+        width: 100px !important;
+        min-width: 100px !important;
+        max-width: 100px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        text-align: center !important;
+        
+        .d-flex, div, span {
+            justify-content: center !important;
+            text-align: center !important;
+            margin: 0 auto !important;
+        }
+    }
+
+    .o_data_row {
+        /* Style Demand (Left side - Independent Box) */
+        td[data-name='product_uom_qty'],
+        td[name='product_uom_qty'],
+        td.o_column_product_uom_qty,
+        td.o_list_number[data-name='product_uom_qty'],
+        td.o_list_number[name='product_uom_qty'] {
+            padding: 8px 12px !important;
+            vertical-align: middle !important;
+            text-align: center !important;
+            display: table-cell !important; /* Force standard table cell layout */
+            position: relative !important;
+            z-index: 1 !important;
+            color: #475569 !important; /* Slate-600 */
+            font-weight: 700 !important;
+            font-size: 13px !important;
+            line-height: 28px !important;
+
+            &::before {
+                content: "" !important;
+                position: absolute !important;
+                top: 50% !important;
+                left: 50% !important;
+                transform: translate(-50%, -50%) !important;
+                background-color: #f1f5f9 !important; /* Slate-100 */
+                border: 1.5px solid #cbd5e1 !important; /* Slate-300 */
+                border-radius: 6px !important;
+                width: 95px !important;
+                height: 28px !important;
+                z-index: -1 !important;
+                box-shadow: inset 0 1px 1px rgba(0,0,0,0.03) !important;
+            }
+
+            // Clear any inner wrappers from double-boxing and ensure perfect center alignment
+            span, div, .badge {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                color: inherit !important;
+                font-weight: inherit !important;
+                font-size: inherit !important;
+                padding: 0 !important;
+                margin: 0 auto !important;
+                width: 100% !important;
+                height: 28px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                text-align: center !important;
+                line-height: 28px !important;
+            }
+
+            // Edit mode input handling
+            input, .o_input {
+                position: relative !important;
+                z-index: 2 !important;
+                background-color: #ffffff !important;
+                border: 1.5px solid #cbd5e1 !important;
+                border-radius: 6px !important;
+                width: 95px !important;
+                height: 28px !important;
+                text-align: center !important;
+                font-weight: 700 !important;
+                color: #475569 !important; /* Slate-600 */
+                font-size: 13px !important;
+                padding: 0 !important;
+                margin: 0 auto !important;
+                display: block !important;
+                box-shadow: inset 0 1px 2px rgba(0,0,0,0.05) !important;
+
+                &:focus {
+                    border-color: #10b981 !important;
+                    outline: 0 !important;
+                    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12) !important;
+                }
+            }
+
+            // When the cell is in edit mode (has an input inside), hide the ::before box and clear text alignment conflicts
+            &:has(input, .o_input) {
+                color: transparent !important;
+
+                // Hide any read-only spans, divs or badges when in edit mode to prevent overlap
+                span, div:not(:has(input, .o_input)), .badge {
+                    color: transparent !important;
+                    display: none !important;
+                }
+
+                &::before {
+                    display: none !important;
+                }
+            }
+
+            // Handle extra barcode demand dynamically
+            &.pili_extra_barcode_qty {
+                color: hsl(35, 95%, 52%) !important;
+                font-weight: 700 !important;
+
+                &::before {
+                    animation: pili_extra_flash_before 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+                }
+            }
+        }
+
+        /* Style Done Quantity (Right side - Independent Box) */
+        td[data-name='quantity'],
+        td[name='quantity'],
+        td.o_column_quantity,
+        td[data-name='quantity_done'],
+        td[name='quantity_done'],
+        td.o_column_quantity_done,
+        td.o_list_number[data-name='quantity'],
+        td.o_list_number[name='quantity'],
+        td.o_list_number[data-name='quantity_done'],
+        td.o_list_number[name='quantity_done'] {
+            padding: 8px 12px !important;
+            vertical-align: middle !important;
+            text-align: center !important;
+            display: table-cell !important; /* Force standard table cell layout */
+            position: relative !important;
+            z-index: 1 !important;
+            color: #0f172a !important; /* Slate-900 */
+            font-weight: 700 !important;
+            font-size: 13px !important;
+            line-height: 28px !important;
+
+            &::before {
+                content: "" !important;
+                position: absolute !important;
+                top: 50% !important;
+                left: 50% !important;
+                transform: translate(-50%, -50%) !important;
+                background-color: #ffffff !important; /* White box */
+                border: 1.5px solid #cbd5e1 !important; /* Slate-300 */
+                border-radius: 6px !important;
+                width: 75px !important;
+                height: 28px !important;
+                z-index: -1 !important;
+                box-shadow: inset 0 1px 2px rgba(0,0,0,0.05) !important;
+                transition: all 0.2s ease !important;
+            }
+
+            // Clear any inner wrappers from double-boxing and ensure perfect center alignment
+            span, div, .badge {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                color: inherit !important;
+                font-weight: inherit !important;
+                font-size: inherit !important;
+                padding: 0 !important;
+                margin: 0 auto !important;
+                width: 100% !important;
+                height: 28px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                text-align: center !important;
+                line-height: 28px !important;
+            }
+
+            /* Edit mode input handling */
+            input, .o_input {
+                position: relative !important;
+                z-index: 2 !important;
+                background-color: #ffffff !important;
+                border: 1.5px solid #cbd5e1 !important;
+                border-radius: 6px !important;
+                width: 75px !important;
+                height: 28px !important;
+                text-align: center !important;
+                font-weight: 700 !important;
+                color: #0f172a !important; /* Slate-900 */
+                font-size: 13px !important;
+                padding: 0 !important;
+                margin: 0 auto !important;
+                display: block !important;
+                box-shadow: inset 0 1px 2px rgba(0,0,0,0.05) !important;
+
+                &:focus {
+                    border-color: #10b981 !important;
+                    outline: 0 !important;
+                    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12) !important;
+                }
+            }
+
+            /* Handle Odoo native badge color decorations / css decoration classes & dynamic real-time status classes */
+            &.pili_qty_status_success,
+            &.text-success, &.bg-success-light, &.bg-success, &.text-bg-success,
+            &:has(.text-success), &:has(.text-bg-success) {
+                color: #047857 !important; /* Emerald-700 */
+                &::before {
+                    background-color: #ecfdf5 !important; /* Mint Green */
+                    border-color: transparent !important;
+                    box-shadow: 0 0 0 1.5px #10b981 !important; /* Sharp outer Emerald border */
+                }
+
+                input, .o_input {
+                    background-color: #ecfdf5 !important;
+                    color: #047857 !important;
+                    border-color: #10b981 !important;
+                    box-shadow: inset 0 1px 2px rgba(0,0,0,0.03) !important;
+
+                    &:focus {
+                        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
+                    }
+                }
+            }
+
+            &.pili_qty_status_danger,
+            &.text-danger, &.bg-danger-light, &.bg-danger, &.text-bg-danger,
+            &:has(.text-danger), &:has(.text-bg-danger) {
+                color: #b91c1c !important; /* Rose-700 */
+                &::before {
+                    background-color: #fef2f2 !important; /* Rose-50 */
+                    border-color: transparent !important;
+                    box-shadow: 0 0 0 1.5px #ef4444 !important; /* Sharp outer Red border */
+                }
+
+                input, .o_input {
+                    background-color: #fef2f2 !important;
+                    color: #b91c1c !important;
+                    border-color: #ef4444 !important;
+                    box-shadow: inset 0 1px 2px rgba(0,0,0,0.03) !important;
+
+                    &:focus {
+                        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25) !important;
+                    }
+                }
+            }
+
+            &.pili_qty_status_warning,
+            &.text-warning, &.bg-warning-light, &.bg-warning, &.text-bg-warning,
+            &:has(.text-warning), &:has(.text-bg-warning) {
+                color: #b45309 !important; /* Amber-700 */
+                &::before {
+                    background-color: #fffbeb !important; /* Amber-50 */
+                    border-color: transparent !important;
+                    box-shadow: 0 0 0 1.5px #f59e0b !important; /* Sharp outer Amber border */
+                }
+
+                input, .o_input {
+                    background-color: #fffbeb !important;
+                    color: #b45309 !important;
+                    border-color: #f59e0b !important;
+                    box-shadow: inset 0 1px 2px rgba(0,0,0,0.03) !important;
+
+                    &:focus {
+                        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25) !important;
+                    }
+                }
+            }
+
+            &.pili_scanned_qty {
+                color: #047857 !important;
+                &::before {
+                    background-color: #ecfdf5 !important;
+                    border-color: transparent !important;
+                    box-shadow: 0 0 0 1.5px #10b981, 0 1px 2px rgba(16, 185, 129, 0.1) !important;
+                }
+            }
+
+            /* Flash animation state */
+            &.pili_qty_flash_active {
+                color: #047857 !important;
+                &::before {
+                    animation: pili_split_pill_flash_glow_before 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+                }
+            }
+
+            // When the cell is in edit mode (has an input inside), hide the ::before box and clear text alignment conflicts
+            // Placing this at the end of the td block ensures its color: transparent !important takes priority over other status color rules
+            &:has(input, .o_input) {
+                color: transparent !important;
+
+                // Hide any read-only spans, divs or badges when in edit mode to prevent overlap
+                span, div:not(:has(input, .o_input)), .badge {
+                    color: transparent !important;
+                    display: none !important;
+                }
+
+                &::before {
+                    display: none !important;
+                }
+            }
+        }
+    }
+
+    tr.o_data_row.pili_row_flash_active {
+        animation: pili_row_flash 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+    }
+}
+
+/* Split Pill Flash Animation */
+@keyframes pili_split_pill_flash_glow {
+    0% {
+        background-color: rgba(16, 185, 129, 0.25);
+        border-color: #10b981;
+        color: #047857;
+        transform: scale(1.1);
+        box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+        z-index: 10; /* Ensure active scale sits above adjacent cells */
+    }
+    15% {
+        transform: scale(1.1);
+        box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+        z-index: 10;
+    }
+    100% {
+        background-color: #ecfdf5;
+        border-color: #10b981;
+        color: #047857;
+        transform: scale(1);
+        box-shadow: 0 1px 2px rgba(16, 185, 129, 0.1);
+        z-index: 1;
+    }
+}
+
+
+
+
+
+/* GPU-accelerated visual success/error glow animations for barcode input field */
+@keyframes pili_input_success_glow {
+    0% {
+        border-color: #10b981;
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.4), inset 0 2px 4px rgba(12, 59, 86, 0.03);
+    }
+    50% {
+        border-color: #10b981;
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.6), inset 0 2px 4px rgba(12, 59, 86, 0.03);
+    }
+    100% {
+        border-color: rgba(200, 215, 225, 0.7);
+        box-shadow: inset 0 2px 4px rgba(12, 59, 86, 0.03);
+    }
+}
+
+@keyframes pili_input_error_glow {
+    0% {
+        border-color: #ef4444;
+        box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.4), inset 0 2px 4px rgba(12, 59, 86, 0.03);
+    }
+    50% {
+        border-color: #ef4444;
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.6), inset 0 2px 4px rgba(12, 59, 86, 0.03);
+    }
+    100% {
+        border-color: rgba(200, 215, 225, 0.7);
+        box-shadow: inset 0 2px 4px rgba(12, 59, 86, 0.03);
+    }
+}
+
+.pili_input_success_flash {
+    animation: pili_input_success_glow 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.pili_input_error_flash {
+    animation: pili_input_error_glow 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Premium Full-Form view success/error border pulse animations on the form sheet */
+@keyframes pili_form_success_glow {
+    0% {
+        box-shadow: 0 0 0 0px rgba(16, 185, 129, 0), 0 5px 20px rgba(0, 0, 0, 0.05);
+        border-color: #cbd5e1;
+    }
+    15% {
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2), 0 0 40px 18px rgba(16, 185, 129, 0.95), 0 5px 25px rgba(0, 0, 0, 0.1);
+        border-color: #10b981 !important;
+    }
+    100% {
+        box-shadow: 0 0 0 0px rgba(16, 185, 129, 0), 0 5px 20px rgba(0, 0, 0, 0.05);
+        border-color: #cbd5e1;
+    }
+}
+
+@keyframes pili_form_error_glow {
+    0% {
+        box-shadow: 0 0 0 0px rgba(239, 68, 68, 0), 0 5px 20px rgba(0, 0, 0, 0.05);
+        border-color: #cbd5e1;
+    }
+    15% {
+        box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2), 0 0 40px 18px rgba(239, 68, 68, 0.95), 0 5px 25px rgba(0, 0, 0, 0.1);
+        border-color: #ef4444 !important;
+    }
+    100% {
+        box-shadow: 0 0 0 0px rgba(239, 68, 68, 0), 0 5px 20px rgba(0, 0, 0, 0.05);
+        border-color: #cbd5e1;
+    }
+}
+
+
+
+/* Custom robust full-width expansion for the barcode scanner card container */
+.o_form_view_custom_barcode,
+.o_form_view {
+    /* Apply success/error glowing borders directly to the visible white Odoo Form Sheet element */
+    .o_form_sheet {
+        transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1) !important;
+        border: 1.5px solid #cbd5e1 !important; /* Ensure sheet border is clearly defined */
+    }
+    
+    &.pili_form_scan_success {
+        .o_form_sheet,
+        .pili_scanner_glass_card {
+            animation: pili_form_success_glow 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+        }
+    }
+    
+    &.pili_form_scan_error {
+        .o_form_sheet,
+        .pili_scanner_glass_card {
+            animation: pili_form_error_glow 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+        }
+    }
+
+    /* Stretch the scanner box container across the full grid sheet width */
+    .pili_barcode_scanner_container {
+        grid-column: 1 / -1 !important; /* Forces Odoo Grid/Flex to stretch it 100% */
+        width: 100% !important;
+        max-width: 100% !important;
+        display: block !important;
+        clear: both !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+
+        /* Force Odoo's field wrapper widget element inside to stretch 100% */
+        .o_field_widget,
+        > .o_field_widget {
+            width: 100% !important;
+            max-width: 100% !important;
+            display: block !important;
+        }
+    }
+
+    /* Premium custom Save buttons styling (High Contrast, Flat Solid colors) */
+    .pili_btn_save_large {
+        font-weight: 600 !important; /* Perfect visual weight matching Odoo bold buttons */
+        text-transform: none !important; /* Elegant lowercase display "Save" instead of bold uppercase "SAVE" */
+        letter-spacing: normal !important;
+        border-radius: 4px !important; /* Clean, standard Odoo button border radius */
+        padding: 6px 16px !important; /* Perfect Odoo size and height alignment */
+        font-size: 14px !important; /* Standard Odoo button font-size */
+        line-height: 1.5 !important; /* Aligns height perfectly with neighboring buttons */
+        box-shadow: 0 1px 2px rgba(5, 150, 105, 0.1) !important;
+        transition: all 0.15s ease-in-out !important;
+        border: 1px solid #059669 !important; /* Premium flat Emerald Green - extremely recognizable */
+        background-color: #059669 !important; 
+        color: #ffffff !important; /* Highly readable white text */
+
+        &:hover {
+            transform: translateY(-1px) !important;
+            box-shadow: 0 3px 6px rgba(5, 150, 105, 0.2) !important;
+            background-color: #047857 !important; /* Slightly darker premium emerald */
+            border-color: #047857 !important;
+        }
+
+        &:active {
+            transform: translateY(1px) !important;
+            box-shadow: 0 1px 1px rgba(5, 150, 105, 0.1) !important;
+        }
+
+        i {
+            margin-right: 6px !important; /* Elegant spacing between icon and text */
+            font-size: 14px !important;
+            vertical-align: middle !important;
+            position: relative !important;
+            top: -1px !important; /* Visual optical alignment */
+        }
+    }
+
+    .pili_btn_save_large_bottom {
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+        border-radius: 8px !important; /* Larger bo góc for full-width bottom CTA */
+        padding: 10px 24px !important;
+        height: 48px !important;
+        i {
+            margin-right: 8px !important;
+            font-size: 16px !important;
+            vertical-align: middle !important;
+        }
+        font-size: 16px !important;
+        box-shadow: 0 1px 3px rgba(0, 130, 138, 0.1) !important;
+        transition: all 0.15s ease-in-out !important;
+        border: 1px solid #00828a !important;
+        background-color: #00828a !important;
+        color: #ffffff !important;
+
+        &:hover {
+            transform: translateY(-1px) !important;
+            box-shadow: 0 4px 8px rgba(0, 130, 138, 0.2) !important;
+            background-color: #006d73 !important;
+            border-color: #006d73 !important;
+        }
+
+        &:active {
+            transform: translateY(1px) !important;
+            box-shadow: 0 1px 2px rgba(0, 130, 138, 0.1) !important;
+        }
+    }
+}
+
+/* Premium Amber Highlight for Demand of extra products */
+.o_form_view_custom_barcode .o_list_table tr.o_data_row.pili_optimistic_row {
+    background-color: rgba(245, 158, 11, 0.04) !important;
+}
+
+/* Premium Glassmorphic Unsaved Scans Badge */
+.pili_unsaved_badge {
+    background-color: rgba(245, 158, 11, 0.15) !important; /* Light marigold amber */
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+    color: hsl(35, 95%, 52%) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    padding: 2px 8px !important;
+    border-radius: 20px !important;
+    margin-left: 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    vertical-align: middle !important;
+    box-shadow: 0 1px 6px rgba(245, 158, 11, 0.1) !important;
+    animation: pili_badge_pulse 2s infinite ease-in-out !important;
+}
+
+@keyframes pili_badge_pulse {
+    0%, 100% {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.03);
+    }
+}
+
+/* Premium Extra Scans Panel (Glassmorphism & High-Contrast Amber Alert) */
+.pili_extra_scans_panel {
+    border-radius: 8px;
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+    background-color: rgba(245, 158, 11, 0.03) !important;
+    padding: 14px !important;
+    width: 100% !important;
+}
+
+.pili_extra_scans_header {
+    margin-bottom: 8px !important;
+}
+
+.pili_extra_scans_title {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: hsl(35, 95%, 52%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    text-transform: uppercase !important;
+}
+
+.pili_extra_scans_list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+.pili_extra_scan_item {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 8px 12px !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important; /* Solid Slate-300 */
+    border-radius: 6px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+}
+
+.pili_extra_scan_details {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+.pili_extra_scan_barcode {
+    color: #475569 !important; /* Slate-600 */
+    font-family: monospace !important;
+    background-color: #f1f5f9 !important; /* Solid Slate-100 */
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+}
+
+.pili_extra_scan_name {
+    color: #0f172a !important; /* Slate-900 */
+}
+
+.pili_extra_scan_qty_badge {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: hsl(35, 95%, 52%) !important;
+    background-color: rgba(245, 158, 11, 0.1) !important;
+    border: 1px solid rgba(245, 158, 11, 0.2) !important;
+    padding: 2px 8px !important;
+    border-radius: 12px !important;
+}
+
+
+
+

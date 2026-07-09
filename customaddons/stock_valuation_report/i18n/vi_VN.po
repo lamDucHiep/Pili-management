@@ -1,0 +1,746 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* stock_valuation_report
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-23 11:00+0000\n"
+"PO-Revision-Date: 2026-05-23 11:00+0000\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+"Language: vi_VN\n"
+
+#. module: stock_valuation_report
+#: model:ir.model,name:stock_valuation_report.model_sh_stock_valuation_report_wizard
+msgid "Stock Valuation Report Wizard"
+msgstr "Trình tạo Báo Cáo Định Giá Tồn Kho"
+
+#. module: stock_valuation_report
+#: model:ir.model,name:stock_valuation_report.model_sh_stock_valuation_report_line
+msgid "Stock Valuation Report Line"
+msgstr "Dòng Báo Cáo Định Giá Tồn Kho"
+
+#. module: stock_valuation_report
+#: model:ir.actions.act_window,name:stock_valuation_report.action_sh_stock_valuation_report_wizard
+#: model:ir.actions.report,name:stock_valuation_report.action_report_stock_valuation_pdf
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Stock Valuation Report"
+msgstr "Báo Cáo Định Giá Tồn Kho"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Filter Data"
+msgstr "Lọc Dữ Liệu"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Preview PDF"
+msgstr "Xem trước PDF"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Export Excel"
+msgstr "Xuất Excel"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Report Data"
+msgstr "Dữ liệu báo cáo"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Product Code"
+msgstr "Mã SP"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__product_id
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_line_search_view
+msgid "Product"
+msgstr "Sản phẩm"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__category_id
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_line_search_view
+msgid "Category"
+msgstr "Danh mục"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Opening Qty"
+msgstr "Tồn đầu"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Total Opening Qty"
+msgstr "Tổng tồn đầu"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Opening Cost"
+msgstr "Giá vốn đầu"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Opening Value"
+msgstr "Giá trị đầu"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Total Opening Value"
+msgstr "Tổng giá trị đầu"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Inward Qty"
+msgstr "SL Nhập"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Total Inward Qty"
+msgstr "Tổng nhập"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Inward Cost"
+msgstr "Giá nhập"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Inward Value"
+msgstr "Giá trị nhập"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Total Inward Value"
+msgstr "Tổng GT nhập"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Outward Qty"
+msgstr "SL Xuất"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Total Outward Qty"
+msgstr "Tổng xuất"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Outward Cost"
+msgstr "Giá xuất"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Outward Value"
+msgstr "Giá trị xuất"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Total Outward Value"
+msgstr "Tổng GT xuất"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Closing Qty"
+msgstr "Tồn cuối"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Total Closing Qty"
+msgstr "Tổng tồn cuối"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Closing Cost"
+msgstr "Giá vốn cuối"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Closing Value"
+msgstr "Giá trị cuối"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Total Closing Value"
+msgstr "Tổng GT cuối"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_wizard__start_date
+msgid "Start Date"
+msgstr "Từ ngày"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_wizard__end_date
+msgid "End Date"
+msgstr "Đến ngày"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_wizard__company_id
+msgid "Company"
+msgstr "Công ty"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_wizard__warehouse_id
+msgid "Warehouse"
+msgstr "Kho hàng"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_wizard__group_by
+msgid "Group By Product - Category"
+msgstr "Gộp theo Sản phẩm - Danh mục"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_wizard__product_ids
+msgid "Products"
+msgstr "Các sản phẩm"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_line_search_view
+msgid "Has Stock"
+msgstr "Còn hàng"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_line_search_view
+msgid "Negative Stock"
+msgstr "Tồn âm"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_line_search_view
+msgid "Has Movement"
+msgstr "Có phát sinh"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_wizard__line_ids
+msgid "Report Lines"
+msgstr "Dòng báo cáo"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_wizard__name
+msgid "Stock Valuation Report"
+msgstr "Báo Cáo Định Giá Tồn Kho"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_wizard__currency_id
+msgid "Currency"
+msgstr "Tiền tệ"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__wizard_id
+msgid "Wizard"
+msgstr "Trình tạo"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__default_code
+msgid "Default Code"
+msgstr "Mã SP"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__product_uom_id
+msgid "UoM"
+msgstr "ĐVT"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__beginning_qty
+msgid "Opening Stock - Qty"
+msgstr "Tồn đầu - SL"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__beginning_price
+msgid "Opening Stock - Cost"
+msgstr "Tồn đầu - Giá vốn"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__beginning_value
+msgid "Opening Stock - Value"
+msgstr "Tồn đầu - Giá trị"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__in_qty
+msgid "Inward - Qty"
+msgstr "Nhập - SL"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__in_price
+msgid "Inward - Cost"
+msgstr "Nhập - Giá vốn"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__in_value
+msgid "Inward - Value"
+msgstr "Nhập - Giá trị"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__out_qty
+msgid "Outward - Qty"
+msgstr "Xuất - SL"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__out_price
+msgid "Outward - Cost"
+msgstr "Xuất - Giá vốn"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__out_value
+msgid "Outward - Value"
+msgstr "Xuất - Giá trị"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__ending_qty
+msgid "Closing Stock - Qty"
+msgstr "Tồn cuối - SL"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__average_cost
+msgid "Closing Stock - Cost"
+msgstr "Tồn cuối - Giá vốn"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__ending_value
+msgid "Closing Stock - Value"
+msgstr "Tồn cuối - Giá trị"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_line__currency_id
+msgid "Currency"
+msgstr "Tiền tệ"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_wizard__group_by__product
+msgid "Product"
+msgstr "Sản phẩm"
+
+#. module: stock_valuation_report
+#: model:ir.model.fields,field_description:stock_valuation_report.field_sh_stock_valuation_report_wizard__group_by__category
+msgid "Category"
+msgstr "Danh mục"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Start Date cannot be greater than End Date."
+msgstr "Ngày bắt đầu không được lớn hơn ngày kết thúc."
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Product Name"
+msgstr "Tên sản phẩm"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Grand Total"
+msgstr "Tổng cộng"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Page"
+msgstr "Trang"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.portal_stock_valuation_page
+msgid "Preview - Stock Valuation"
+msgstr "Xem trước - Định Giá Tồn Kho"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.portal_stock_valuation_page
+msgid "This is a preview of the report."
+msgstr "Đây là bản xem trước của báo cáo."
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.portal_stock_valuation_page
+msgid "→ Back to edit mode"
+msgstr "→ Quay lại chế độ chỉnh sửa"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.portal_stock_valuation_page
+msgid "Reports"
+msgstr "Báo cáo"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.portal_stock_valuation_page
+msgid "Stock Valuation"
+msgstr "Định Giá Tồn Kho"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.portal_stock_valuation_page
+msgid "Download PDF"
+msgstr "Tải PDF"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.portal_stock_valuation_page
+msgid "Administrator"
+msgstr "Quản trị viên"
+
+#. module: stock_valuation_report
+#: model:ir.ui.menu,name:stock_valuation_report.menu_stock_valuation_report
+msgid "Stock Valuation Report"
+msgstr "Báo Cáo Định Giá Tồn Kho"
+
+#. module: stock_valuation_report
+#: model:report.paperformat,name:stock_valuation_report.paperformat_stock_valuation_landscape
+msgid "Stock Valuation Landscape"
+msgstr "Định Giá Tồn Kho Ngang"
+
+#. module: stock_valuation_report
+#: model:ir.model,name:stock_valuation_report.model_report_stock_valuation_report_report_stock_valuation
+msgid "Stock Valuation PDF Report"
+msgstr "Báo Cáo Định Giá Tồn Kho PDF"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.portal_stock_valuation_page
+msgid "Stock Valuation Portal Preview"
+msgstr "Xem trước Cổng Định Giá Tồn Kho"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.sh_stock_valuation_report_wizard_form_view
+msgid "Export PDF"
+msgstr "Xuất PDF"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "All Warehouses"
+msgstr "Tất cả kho hàng"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "STOCK VALUATION REPORT"
+msgstr "BÁO CÁO ĐỊNH GIÁ TỒN KHO"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Period: %(start)s to %(end)s"
+msgstr "Kỳ: %(start)s đến %(end)s"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Company: %(company)s | Warehouse: %(warehouse)s"
+msgstr "Công ty: %(company)s | Kho hàng: %(warehouse)s"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "TOTAL"
+msgstr "TỔNG CỘNG"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Stock Valuation Report"
+msgstr "Báo Cáo Định Giá Tồn Kho"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Start Date"
+msgstr "Từ ngày"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "End Date"
+msgstr "Đến ngày"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Company"
+msgstr "Công ty"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Warehouse"
+msgstr "Kho hàng"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Default Code"
+msgstr "Mã SP"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Product Name"
+msgstr "Tên sản phẩm"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Category"
+msgstr "Danh mục"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Opening Qty"
+msgstr "Tồn đầu"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Opening Cost"
+msgstr "Giá vốn đầu"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Opening Value"
+msgstr "Giá trị đầu"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Inward Qty"
+msgstr "SL Nhập"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Inward Cost"
+msgstr "Giá nhập"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Inward Value"
+msgstr "Giá trị nhập"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Outward Qty"
+msgstr "SL Xuất"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Outward Cost"
+msgstr "Giá xuất"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Outward Value"
+msgstr "Giá trị xuất"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Closing Qty"
+msgstr "Tồn cuối"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Closing Cost"
+msgstr "Giá vốn cuối"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Closing Value"
+msgstr "Giá trị cuối"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Grand Total"
+msgstr "Tổng cộng"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Page"
+msgstr "Trang"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Opening Stock - Qty"
+msgstr "Tồn đầu - SL"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Opening Stock - Cost"
+msgstr "Tồn đầu - Giá vốn"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Opening Stock - Value"
+msgstr "Tồn đầu - Giá trị"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Inward - Qty"
+msgstr "Nhập - SL"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Inward - Cost"
+msgstr "Nhập - Giá vốn"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Inward - Value"
+msgstr "Nhập - Giá trị"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Outward - Qty"
+msgstr "Xuất - SL"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Outward - Cost"
+msgstr "Xuất - Giá vốn"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Outward - Value"
+msgstr "Xuất - Giá trị"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Closing Stock - Qty"
+msgstr "Tồn cuối - SL"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Closing Stock - Cost"
+msgstr "Tồn cuối - Giá vốn"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "Closing Stock - Value"
+msgstr "Tồn cuối - Giá trị"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/wizards/stock_valuation_report_wizard.py:0
+#, python-format
+msgid "All Warehouses"
+msgstr "Tất cả kho hàng"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Stock Valuation Report"
+msgstr "Báo Cáo Định Giá Tồn Kho"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Start Date"
+msgstr "Từ ngày"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "End Date"
+msgstr "Đến ngày"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Company"
+msgstr "Công ty"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Warehouse"
+msgstr "Kho hàng"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Default Code"
+msgstr "Mã SP"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Category"
+msgstr "Danh mục"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Opening Qty"
+msgstr "Tồn đầu"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Opening Cost"
+msgstr "Giá vốn đầu"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Opening Value"
+msgstr "Giá trị đầu"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Inward Qty"
+msgstr "SL Nhập"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Inward Cost"
+msgstr "Giá nhập"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Inward Value"
+msgstr "Giá trị nhập"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Outward Qty"
+msgstr "SL Xuất"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Outward Cost"
+msgstr "Giá xuất"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Outward Value"
+msgstr "Giá trị xuất"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Closing Qty"
+msgstr "Tồn cuối"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Closing Cost"
+msgstr "Giá vốn cuối"
+
+#. module: stock_valuation_report
+#: model_terms:ir.ui.view,arch_db:stock_valuation_report.report_stock_valuation_document
+msgid "Closing Value"
+msgstr "Giá trị cuối"
+
+#. module: stock_valuation_report
+#: code:addons/stock_valuation_report/reports/stock_valuation_report_pdf.py:0
+#, python-format
+msgid "Uncategorized"
+msgstr "Chưa phân loại"
+

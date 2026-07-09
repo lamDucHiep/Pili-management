@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="cron_cleanup_signup_sessions" model="ir.cron">
+            <field name="name">Pili: Cleanup Expired Signup Sessions</field>
+            <field name="model_id" ref="model_pili_signup_session"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_cleanup_expired()</field>
+            <field name="interval_number">10</field>
+            <field name="interval_type">minutes</field>
+        </record>
+        <record id="cron_sync_dvhcvn" model="ir.cron">
+            <field name="name">Pili: Sync DVHCVN Address Data</field>
+            <field name="model_id" ref="model_res_district"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_sync_dvhcvn()</field>
+            <field name="interval_number">30</field>
+            <field name="interval_type">days</field>
+        </record>
+    </data>
+</odoo>

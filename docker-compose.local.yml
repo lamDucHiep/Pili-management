@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:16
+    container_name: pili-mgt-db-local
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    ports:
+      - "5433:5432"
+    volumes:
+      - pili-mgt-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo:
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+    image: pili-mgt-local:latest
+    container_name: pili-mgt-odoo-local
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      PORT: 5432
+      USER: odoo
+      PASSWORD: odoo
+    ports:
+      - "9069:8069"
+      - "9072:8072"
+    volumes:
+      - ./setup:/etc/odoo:ro
+      - ./customaddons:/mnt/extra-addons:rw
+      - pili-mgt-odoo-data:/var/lib/odoo
+    command:
+      - odoo
+      - -d
+      - pili_mgt_dev
+      - --init=base
+      - --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+
+volumes:
+  pili-mgt-db-data:
+  pili-mgt-odoo-data:

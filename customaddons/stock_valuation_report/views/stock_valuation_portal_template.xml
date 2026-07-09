@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_stock_valuation_page" name="Stock Valuation Portal Preview">
+        <t t-call="portal.portal_layout">
+            <t t-set="title">Preview - Stock Valuation</t>
+            <div id="wrap" class="o_portal_wrap" style="background-color: #f8f9fa;">
+                <div class="container-fluid py-4">
+                    <!-- Banner -->
+                    <div class="alert alert-info text-center shadow-sm" role="alert" style="background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; border-radius: 4px; padding: 12px; margin-bottom: 30px;">
+                        This is a preview of the report. <a t-attf-href="/web#id=#{report_wizard.id}&amp;model=sh.stock.valuation.report.wizard&amp;view_type=form" style="color: #0c5460; text-decoration: underline;"><strong>&#8594; Back to edit mode</strong></a>
+                    </div>
+                    
+                    <div class="row">
+                        <!-- Sidebar -->
+                        <div class="col-12 col-lg-3 px-4">
+                            <ol class="breadcrumb" style="background: transparent; padding-left: 0;">
+                                <li class="breadcrumb-item"><a href="/web"><i class="fa fa-home"/></a></li>
+                                <li class="breadcrumb-item">Reports</li>
+                                <li class="breadcrumb-item active">Stock Valuation</li>
+                            </ol>
+                            
+                            <h3 class="my-3">
+                                Stock Valuation
+                            </h3>
+                            
+                            <div class="mt-4 mb-4">
+                                <a class="btn btn-secondary btn-block" t-att-href="pdf_url" title="Download" style="width: 100%; display: block;">
+                                    <i class="fa fa-download"/> Download PDF
+                                </a>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <p class="text-muted mb-1" style="font-size: 12px;">Administrator</p>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-info text-white rounded d-flex align-items-center justify-content-center me-2 mr-2" style="width: 32px; height: 32px; font-weight: bold;">
+                                        A
+                                    </div>
+                                    <div>
+                                        <strong class="d-block" style="font-size: 13px;">Administrator</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Main Content (Report Iframe) -->
+                        <div class="col-12 col-lg-9">
+                            <div class="card shadow" style="height: 1000px; padding: 0; border-radius: 8px; overflow: hidden; border: none;">
+                                <iframe t-att-src="pdf_url" style="width: 100%; height: 100%; border: none; background: white;"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

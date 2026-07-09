@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="art_page_template" name="Art Style Landing Page">
+        <t t-call="website.layout">
+            <t t-set="pageName" t-value="'art_page'"/>
+            <link rel="preconnect" href="https://fonts.googleapis.com"/>
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+            <link href="https://fonts.googleapis.com/css2?family=Italiana&amp;family=Cormorant+Garamond:ital,wght@0,300;1,300&amp;family=Inter:wght@300;400&amp;display=swap" rel="stylesheet"/>
+            <div id="wrap" class="pili_art_page">
+                <!-- Custom Header -->
+                <header class="art-custom-header" role="banner">
+                    <div class="art-header-left">
+                        <button class="art-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+                            <span class="art-menu-icon" aria-hidden="true"></span>
+                            <span class="art-menu-icon" aria-hidden="true"></span>
+                        </button>
+                        <nav class="art-nav-links" aria-label="Main Navigation">
+                            <a href="/shop">SẢN PHẨM <span class="dropdown-arrow" aria-hidden="true">▾</span></a>
+                            <a href="/shop">BỘ SƯU TẬP</a>
+                            <a href="/aboutus">VỀ PILI <span class="dropdown-arrow" aria-hidden="true">▾</span></a>
+                        </nav>
+                    </div>
+                    
+                    <div class="art-header-center">
+                        <a href="/" class="art-logo" aria-label="Trang chủ PILI">PILI</a>
+                    </div>
+                    
+                    <div class="art-header-right">
+                        <div class="art-selectors">
+                            <a href="#">Tiếng Việt <span class="dropdown-arrow" aria-hidden="true">▾</span></a>
+                            <a href="#">VND ₫ <span class="dropdown-arrow" aria-hidden="true">▾</span></a>
+                        </div>
+                        <div class="art-icons">
+                            <a href="#" class="art-icon-btn" aria-label="Tìm kiếm"><i class="fa fa-search" aria-hidden="true"></i></a>
+                            <a href="#" class="art-icon-btn" aria-label="Tài khoản cá nhân"><i class="fa fa-user" aria-hidden="true"></i></a>
+                            <a href="/shop/cart" class="art-cart-btn" aria-label="Giỏ hàng">GIỎ HÀNG <span class="art-cart-count">0</span></a>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Hero Section -->
+                <section class="art-hero">
+                    <!-- Background Image -->
+                    <div class="art-hero-bg">
+                        <img src="/pili_home_3d/static/src/img/anh2.png" alt="PILI Sportswear"/>
+                    </div>
+                    <div class="art-hero-content-split">
+                        <div class="art-hero-left">
+                            <h1 class="art-hero-text-container">
+                                <span class="art-line-1 shiny-text">THỂ THAO</span>
+                                <span class="art-line-2 shiny-text">NĂNG ĐỘNG</span>
+                            </h1>
+                        </div>
+                        <div class="art-hero-right">
+                            <h1 class="art-hero-text-container">
+                                <span class="art-line-1 shiny-text">PHONG CÁCH</span>
+                                <span class="art-line-2 shiny-text">CÁ TÍNH</span>
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Overlapping Carousel for Featured Collections -->
+                    <div class="art-hero-carousel-wrapper">
+                        <div class="carousel-custom-cursor">
+                            <span class="cursor-inner">&lt; &gt;</span>
+                        </div>
+                        <div class="art-hero-carousel">
+                            <t t-foreach="['1541961017774-22349e4a1262', '1513364776144-60967b0f800f', '1501472312651-726afe119ff1', '1550684848-fac1c5b4e853', '1579546929518-9e396f3cc809', '1541961017774-22349e4a1262']" t-as="img_id">
+                                <a href="#" class="art-carousel-card">
+                                    <div class="card-inner-canvas">
+                                        <img t-attf-src="https://images.unsplash.com/photo-{{img_id}}?w=400&amp;q=80&amp;fit=crop" loading="lazy" alt="Abstract Art"/>
+                                    </div>
+                                </a>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Court Exhibition Section -->
+                <section class="art-ex-section">
+                    <div class="art-ex-frame">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&amp;w=2000&amp;auto=format&amp;fit=crop" loading="lazy" class="art-ex-main-img" alt="Sport Technology"/>
+                        
+                        <div class="art-ex-overlay"></div>
+                        
+                        <div class="art-ex-tag-wrap art-anim-up delay-1">
+                            <span class="art-ex-tag">Bộ Sưu Tập / 01</span>
+                        </div>
+                        <div class="art-ex-heading-wrap">
+                            <h2 class="art-ex-heading art-anim-up delay-2">Công Nghệ Thể Thao</h2>
+                        </div>
+                        
+                        <!-- Hotspot 1 (Visor) -->
+                        <div class="ex-hotspot art-anim-pop delay-3" style="top: 21%; left: 46%;">
+                            <div class="ex-dot"></div>
+                            <div class="ex-detail-card pos-left">
+                                <span class="ex-line"></span>
+                                <div class="ex-content">
+                                    <div class="ex-crop-wrapper">
+                                        <img src="https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?q=80&amp;w=200&amp;auto=format&amp;fit=crop" loading="lazy" alt="Visor Texture" class="ex-crop-img"/>
+                                    </div>
+                                    <div class="ex-text">
+                                        <span class="ex-num">01</span>
+                                        <h4 class="ex-name">Siêu Nhẹ</h4>
+                                        <p class="ex-desc">Chất liệu tối ưu, giải phóng mọi chuyển động</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hotspot 2 (Sweatshirt) -->
+                        <div class="ex-hotspot art-anim-pop delay-4" style="top: 46%; left: 43%;">
+                            <div class="ex-dot"></div>
+                            <div class="ex-detail-card pos-left">
+                                <span class="ex-line"></span>
+                                <div class="ex-content">
+                                    <div class="ex-crop-wrapper">
+                                        <img src="https://images.unsplash.com/photo-1583316174775-bd6dc0e9f298?q=80&amp;w=200&amp;auto=format&amp;fit=crop" loading="lazy" alt="Sweatshirt Texture" class="ex-crop-img"/>
+                                    </div>
+                                    <div class="ex-text">
+                                        <span class="ex-num">02</span>
+                                        <h4 class="ex-name">Đàn Hồi Cao</h4>
+                                        <p class="ex-desc">Co giãn đa chiều, ôm sát cơ thể một cách thoải mái</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hotspot 3 (Skirt) -->
+                        <div class="ex-hotspot art-anim-pop delay-5" style="top: 64%; left: 45%;">
+                            <div class="ex-dot"></div>
+                            <div class="ex-detail-card pos-right">
+                                <span class="ex-line"></span>
+                                <div class="ex-content">
+                                    <div class="ex-crop-wrapper">
+                                        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&amp;w=200&amp;auto=format&amp;fit=crop" loading="lazy" alt="Skirt Texture" class="ex-crop-img"/>
+                                    </div>
+                                    <div class="ex-text">
+                                        <span class="ex-num">03</span>
+                                        <h4 class="ex-name">Thoáng Khí</h4>
+                                        <p class="ex-desc">Cấu trúc dệt thông minh, điều hoà thân nhiệt tức thì</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Hotspot 4 (Shoes) -->
+                        <div class="ex-hotspot art-anim-pop delay-6" style="top: 86%; left: 77%;">
+                            <div class="ex-dot"></div>
+                            <div class="ex-detail-card pos-right">
+                                <span class="ex-line"></span>
+                                <div class="ex-content">
+                                    <div class="ex-crop-wrapper">
+                                        <img src="https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?q=80&amp;w=200&amp;auto=format&amp;fit=crop" loading="lazy" alt="Shoes Texture" class="ex-crop-img"/>
+                                    </div>
+                                    <div class="ex-text">
+                                        <span class="ex-num">04</span>
+                                        <h4 class="ex-name">Bền Bỉ</h4>
+                                        <p class="ex-desc">Kháng khuẩn, bảo vệ tối đa cho những bài tập cường độ cao</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+                
+                <!-- Editorial Storytelling Section -->
+                <section class="art-editorial-section">
+                    <div class="editorial-container">
+                        <div class="editorial-image-wrapper art-anim-fade">
+                            <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" loading="lazy" alt="Editorial Fashion" class="editorial-img"/>
+                        </div>
+                        <div class="editorial-typography art-anim-up delay-2">
+                            <h2 class="editorial-title">
+                                <span class="t-line1">BỨT PHÁ</span>
+                                <span class="t-line2">GIỚI HẠN</span>
+                            </h2>
+                            <p class="editorial-desc">
+                                Chinh phục mọi thử thách với thiết kế thể thao đột phá. Sự kết hợp hoàn hảo giữa công nghệ vải tiên tiến và phom dáng tối ưu cho từng chuyển động.
+                            </p>
+                            <a href="/shop" class="editorial-link">KHÁM PHÁ <span class="arr">→</span></a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Oil & Acrylic Section -->
+                <section class="art-oil-acrylic-section">
+                    <div class="art-oa-title-container art-anim-up">
+                        <h2 class="art-oa-title">MẠNH MẼ &amp; NĂNG ĐỘNG <sup class="art-oa-count">2024</sup></h2>
+                    </div>
+                </section>
+
+                <!-- Infinite Marquee Section -->
+                <section class="art-marquee-section">
+                    <div class="art-marquee">
+                        <div class="art-marquee-content">
+                            <span>THỂ THAO ĐỈNH CAO</span>
+                            <span class="dot">•</span>
+                            <span>CÔNG NGHỆ TIÊN TIẾN</span>
+                            <span class="dot">•</span>
+                            <span>THIẾT KẾ ĐỘT PHÁ</span>
+                            <span class="dot">•</span>
+                            <span>VƯỢT MỌI GIỚI HẠN</span>
+                            <span class="dot">•</span>
+                            <span>THỂ THAO ĐỈNH CAO</span>
+                            <span class="dot">•</span>
+                            <span>CÔNG NGHỆ TIÊN TIẾN</span>
+                            <span class="dot">•</span>
+                            <span>THIẾT KẾ ĐỘT PHÁ</span>
+                            <span class="dot">•</span>
+                            <span>VƯỢT MỌI GIỚI HẠN</span>
+                            <span class="dot">•</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Product Gallery -->
+                <section id="art-gallery" class="art-gallery-section">
+                    <div class="container-fluid px-5">
+                        <div class="gallery-header art-anim-up">
+                            <h2 class="art-section-title">Tuyển Tập</h2>
+                            <p class="art-section-subtitle">Sự chọn lọc khắt khe từ những thiết kế tinh tế nhất của PILI.</p>
+                        </div>
+                        
+                        <div class="art-masonry-grid">
+                            <t t-foreach="products" t-as="product">
+                                <div class="art-product-card art-anim-up">
+                                    <a t-attf-href="/shop/{{ slug(product) }}" class="art-product-link">
+                                        <div class="art-product-image">
+                                            <img t-att-src="image_data_uri(product.image_512) if product.image_512 else '/web/static/img/placeholder.png'" loading="lazy"
+                                                 t-att-alt="product.name"/>
+                                            <div class="art-hover-overlay">
+                                                <span class="art-hover-text">XEM CHI TIẾT</span>
+                                            </div>
+                                        </div>
+                                        <div class="art-product-info">
+                                            <div class="art-product-meta">PHIÊN BẢN GIỚI HẠN</div>
+                                            <h3 class="art-product-name"><t t-esc="product.name"/></h3>
+                                            <span class="art-product-price">
+                                                <t t-esc="product.list_price" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                                            </span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <script>
+                (function() {
+                    const wrapper = document.querySelector('.art-hero-carousel-wrapper');
+                    const carousel = document.querySelector('.art-hero-carousel');
+                    const customCursor = document.querySelector('.carousel-custom-cursor');
+                    
+                    if (wrapper &amp;&amp; customCursor &amp;&amp; carousel) {
+                        const initCarousel = () => {
+                            if (carousel.scrollWidth &lt; 500) {
+                                setTimeout(initCarousel, 200);
+                                return;
+                            }
+                            const items = Array.from(carousel.children);
+                            if (items.length &lt;= 6) {
+                                items.forEach(item => carousel.appendChild(item.cloneNode(true)));
+                                items.forEach(item => carousel.appendChild(item.cloneNode(true)));
+                            }
+                            carousel.scrollLeft = carousel.scrollWidth / 3;
+                        };
+                        initCarousel();
+
+                        let scrollTimeout;
+                        carousel.addEventListener('scroll', () => {
+                            window.clearTimeout(scrollTimeout);
+                            scrollTimeout = setTimeout(() => {
+                                const setWidth = carousel.scrollWidth / 3;
+                                if (carousel.scrollLeft >= setWidth * 2 - 50) {
+                                    carousel.scrollLeft -= setWidth;
+                                } else if (carousel.scrollLeft &lt;= 50) {
+                                    carousel.scrollLeft += setWidth;
+                                }
+                            }, 150);
+                        });
+                        
+                        wrapper.addEventListener('mousemove', (e) => {
+                            const rect = wrapper.getBoundingClientRect();
+                            const x = e.clientX - rect.left;
+                            const y = e.clientY - rect.top;
+                            customCursor.style.opacity = '1';
+                            customCursor.style.setProperty('--cx', `${x - 32}px`);
+                            customCursor.style.setProperty('--cy', `${y - 32}px`);
+                        });
+                        
+                        wrapper.addEventListener('mouseleave', () => {
+                            customCursor.style.opacity = '0';
+                        });
+                        
+                        wrapper.addEventListener('click', (e) => {
+                            e.preventDefault(); 
+                            const rect = wrapper.getBoundingClientRect();
+                            const firstItem = carousel.children[0];
+                            const style = window.getComputedStyle(carousel);
+                            const gap = parseFloat(style.gap) || 0;
+                            const scrollAmount = firstItem.offsetWidth + gap;
+                            const setWidth = carousel.scrollWidth / 3;
+                            
+                            if (e.clientX > rect.left + rect.width / 2) {
+                                if (carousel.scrollLeft >= setWidth * 2 - scrollAmount) {
+                                    carousel.scrollLeft -= setWidth;
+                                }
+                                carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+                            } else {
+                                if (carousel.scrollLeft &lt;= scrollAmount) {
+                                    carousel.scrollLeft += setWidth;
+                                }
+                                carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+                            }
+                        });
+                    }
+
+                    // Intersection Observer for Scroll Animations
+                    const observerOptions = {
+                        root: null,
+                        rootMargin: '0px',
+                        threshold: 0.15
+                    };
+
+                    const observer = new IntersectionObserver((entries, observer) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('in-view');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, observerOptions);
+
+                    document.querySelectorAll('.art-anim-up, .art-anim-pop, .art-anim-scale, .art-anim-fade').forEach(el => {
+
+                        observer.observe(el);
+                    });
+
+                })();
+            </script>
+        </t>
+    </template>
+</odoo>

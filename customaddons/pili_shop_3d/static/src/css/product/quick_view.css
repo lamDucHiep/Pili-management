@@ -1,0 +1,390 @@
+/* =====================================================================
+   PILI Product — quick view modal
+   Markup:  views/shop/hero.xml (#psQuickViewModal, #psQuickViewContent)
+   JS:      static/src/js/shop/quick_view.js
+   Scope:   .ps-quick-view-modal, #psQuickViewContent
+   ===================================================================== */
+
+.ps-qv-close-btn {
+    position: absolute !important;
+    top: 24px !important;
+    right: 24px !important;
+    z-index: 1055 !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+.ps-qv-close-btn:hover {
+    opacity: 1 !important;
+}
+
+/* Typography */
+.ps-quick-view-modal .ps-qv-title,
+#product_details .ps-qv-title {
+    font-family: 'Libre Caslon Text', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: #1A1E24;
+}
+
+#product_details .o_wsale_product_details_content_section_title h1.ps-qv-title {
+    font-family: 'Hanken Grotesk', sans-serif !important;
+    font-size: 2.2rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.25 !important;
+    color: #1A1E24 !important;
+    margin-top: 5px !important;
+    margin-bottom: 12px !important;
+}
+
+.ps-quick-view-modal .ps-qv-category {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #888;
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.ps-quick-view-modal .ps-qv-description-block {
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.ps-quick-view-modal .ps-qv-desc {
+    color: #4b5563;
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+#psQuickViewContent #product_details > .o_product_name,
+#psQuickViewContent #product_details .o_shop_description {
+    display: none !important;
+}
+
+.ps-quick-view-modal .ps-qv-read-more {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #1A1E24;
+    text-decoration: none;
+    border-bottom: 1px solid #1A1E24;
+    padding-bottom: 2px;
+    transition: all 0.2s ease;
+}
+
+.ps-quick-view-modal .ps-qv-read-more:hover {
+    color: #666;
+    border-bottom-color: #666;
+}
+
+/* Variant labels */
+.ps-quick-view-modal .variant_attribute .attribute_name,
+.ps-quick-view-modal .js_product .col-form-label {
+    font-size: 0.8rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    font-weight: 600 !important;
+    margin-bottom: 0.5rem !important;
+    color: #333 !important;
+}
+
+.ps-quick-view-modal .o_variant_pills label.radio_input_value {
+    font-size: 0.85rem !important;
+    padding: 0.25rem 0.75rem !important;
+}
+
+.ps-quick-view-modal .css_attribute_color {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+}
+
+/* Image gallery — thumb rail layout */
+#psQuickViewContent .ps-qv-images-col {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: #f7f7f7 !important;
+}
+
+.ps-quick-view-modal .ps-qv-images-col {
+    background-color: #f5f5f5;
+    overflow: hidden;
+}
+
+#psQuickViewContent .ps-qv-gallery {
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: min(85vh, 720px) !important;
+    min-height: 520px !important;
+    background-color: #f7f7f7 !important;
+}
+
+#psQuickViewContent .ps-qv-thumb-rail {
+    width: 76px !important;
+    flex: 0 0 76px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 12px !important;
+    overflow-y: auto !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+#psQuickViewContent .ps-qv-thumb-rail::-webkit-scrollbar {
+    display: none !important;
+}
+
+#psQuickViewContent .ps-qv-thumb {
+    width: 52px !important;
+    height: 68px !important;
+    flex: 0 0 68px !important;
+    border: 1px solid transparent !important;
+    background-color: #ffffff !important;
+    padding: 0 !important;
+    opacity: 0.55 !important;
+    overflow: hidden !important;
+    transition: border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease !important;
+}
+
+#psQuickViewContent .ps-qv-thumb:hover,
+#psQuickViewContent .ps-qv-thumb.active {
+    border-color: #1A1E24 !important;
+    opacity: 1 !important;
+}
+
+#psQuickViewContent .ps-qv-thumb.active {
+    transform: translateX(2px) !important;
+}
+
+#psQuickViewContent .ps-qv-thumb img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+}
+
+#psQuickViewContent .ps-qv-images-wrapper,
+.ps-quick-view-modal .ps-qv-images-wrapper {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    max-height: 85vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    transition: opacity 0.25s ease;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#psQuickViewContent .ps-qv-images-wrapper {
+    min-height: min(85vh, 720px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.ps-quick-view-modal .ps-qv-images-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+#psQuickViewContent .ps-qv-images-wrapper img {
+    object-fit: contain !important;
+    object-position: center center !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+}
+
+#psQuickViewContent .ps-qv-inner-images,
+.ps-qv-inner-images {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: min(85vh, 720px);
+    min-height: 520px;
+    aspect-ratio: auto;
+    background-color: #f7f7f7;
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.ps-qv-inner-images {
+    aspect-ratio: 3/4;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+}
+
+#psQuickViewContent .ps-qv-single-image-slide,
+.ps-qv-single-image-slide {
+    align-items: center !important;
+    justify-content: center !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease;
+}
+
+#psQuickViewContent .ps-qv-single-image-slide img,
+.ps-qv-single-image-slide img {
+    object-fit: contain !important;
+    object-position: center center !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+}
+
+@media (max-width: 767.98px) {
+    #psQuickViewContent .ps-qv-images-wrapper {
+        min-height: 60vh !important;
+    }
+
+    #psQuickViewContent .ps-qv-gallery {
+        height: 60vh !important;
+        min-height: 360px !important;
+    }
+
+    #psQuickViewContent .ps-qv-thumb-rail {
+        width: 64px !important;
+        flex-basis: 64px !important;
+        padding: 8px !important;
+    }
+
+    #psQuickViewContent .ps-qv-thumb {
+        width: 48px !important;
+        height: 60px !important;
+        flex-basis: 60px !important;
+    }
+
+    #psQuickViewContent .ps-qv-inner-images {
+        height: 60vh;
+        min-height: 360px;
+    }
+}
+
+/* Modal layout tweaks */
+#psQuickViewContent .col-md-6.p-4 {
+    padding: 2rem !important;
+}
+
+#psQuickViewContent > .col-md-6 {
+    min-height: auto !important;
+}
+
+#psQuickViewContent .accordion {
+    display: none !important;
+}
+
+/* Color swatches in Quick View */
+#psQuickViewContent #product_details .variant_attribute[data-attribute-display-type="color"] .o_wsale_product_attribute {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+#psQuickViewContent #product_details .variant_attribute[data-attribute-display-type="color"] .o_wsale_product_attribute > li {
+    display: block !important;
+    margin: 0 !important;
+}
+
+#psQuickViewContent #product_details .variant_attribute[data-attribute-display-type="color"] .css_attribute_color {
+    margin: 0 8px 0 0 !important;
+}
+
+/* Size / radio variant pills */
+.ps-quick-view-modal .js_attribute_value .form-check {
+    padding-left: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.ps-quick-view-modal .js_attribute_value .form-check-input {
+    display: none !important;
+}
+
+.ps-quick-view-modal .js_attribute_value .form-check-label {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #6c757d;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 48px;
+    text-align: center;
+}
+
+.ps-quick-view-modal .js_attribute_value .form-check-input:checked + .form-check-label {
+    border-color: #066B5A;
+    background-color: #066B5A;
+    color: #fff;
+    font-weight: 600;
+}
+
+.ps-quick-view-modal .js_attribute_value .form-check-label:hover {
+    border-color: #066B5A;
+    color: #066B5A;
+}
+
+/* Image slide animations */
+.slide-out-up {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+.slide-in-up {
+    transform: translateY(100%);
+    opacity: 0;
+}
+
+.slide-out-down {
+    transform: translateY(100%);
+    opacity: 0;
+}
+
+.slide-in-down {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+.slide-active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.ps-quick-view-modal .o_variant_pills.active,
+.ps-quick-view-modal .o_variant_pills.active label {
+    background-color: #066B5A !important;
+    color: #ffffff !important;
+    border-color: #066B5A !important;
+}

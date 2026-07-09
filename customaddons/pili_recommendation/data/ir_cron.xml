@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Intentionally empty: cron entries were removed.
+         This file is preserved to satisfy historical ir_model_data
+         references in upgraded databases. -->
+</odoo>

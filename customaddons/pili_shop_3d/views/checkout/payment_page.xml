@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- /shop/payment — PILI SPORT payment step -->
+    <template id="pili_checkout_payment_flow" inherit_id="website_sale.payment" name="PILI Checkout Payment Flow" priority="55">
+        <xpath expr="//t[@t-call='website_sale.checkout_layout']" position="before">
+            <t t-set="pili_checkout_payment_page" t-value="True"/>
+        </xpath>
+        <xpath expr="//div[@t-if='errors']" position="attributes">
+            <attribute name="class" add="pili-payment-flow__errors" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='oe_structure_website_sale_payment_1']" position="replace"/>
+        <xpath expr="//div[@name='website_sale_non_free_cart']" position="attributes">
+            <attribute name="class" add="pili-payment-flow__section" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='payment_method']/t[@t-call='payment.form']" position="before">
+            <h1 class="pili-payment-flow__title">Phương thức thanh toán</h1>
+        </xpath>
+        <xpath expr="//div[@id='payment_method']" position="attributes">
+            <attribute name="class" remove="mb-3" separator=" "/>
+            <attribute name="class" add="pili-payment-flow__methods" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='payment_method']/t[@t-call='payment.form']" position="replace">
+            <t t-call="payment.form">
+                <t t-set="display_submit_button" t-value="False"/>
+            </t>
+        </xpath>
+        <xpath expr="//h4[@t-else='']" position="replace">
+            <h4 t-else="" class="pili-payment-flow__title pili-payment-flow__title--confirm">Xác nhận đơn hàng</h4>
+        </xpath>
+        <xpath expr="//div[@id='address_on_payment']" position="replace">
+            <div id="address_on_payment" class="pili-payment-shipping-wrap">
+                <t t-call="pili_shop_3d.pili_payment_shipping_card"/>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="pili_payment_shipping_card" name="PILI Payment Shipping Card">
+        <t t-set="ship" t-value="website_sale_order.partner_shipping_id"/>
+        <div class="pili-payment-shipping-card">
+            <div class="pili-payment-shipping-card__head">
+                <h2 class="pili-payment-shipping-card__title">Thông tin giao hàng</h2>
+                <a class="pili-payment-shipping-card__change" href="/shop/checkout">Thay đổi</a>
+            </div>
+            <div class="pili-payment-shipping-card__body" t-if="ship">
+                <p class="pili-payment-shipping-card__name" t-out="ship.name"/>
+                <p t-if="ship.phone" t-out="ship.phone"/>
+                <p class="pili-payment-shipping-card__address">
+                    <t t-if="ship.street" t-out="ship.street"/>
+                    <t t-if="ship.street and ('ward_id' in ship._fields and ship.ward_id or 'district_id' in ship._fields and ship.district_id or ship.city or ship.state_id)">, </t>
+                    <t t-if="'ward_id' in ship._fields and ship.ward_id" t-out="ship.ward_id.name"/>
+                    <t t-if="'ward_id' in ship._fields and ship.ward_id and 'district_id' in ship._fields and ship.district_id">, </t>
+                    <t t-if="'district_id' in ship._fields and ship.district_id" t-out="ship.district_id.name"/>
+                    <t t-if="('district_id' in ship._fields and ship.district_id or 'ward_id' in ship._fields and ship.ward_id) and (ship.city or ship.state_id)">, </t>
+                    <t t-if="ship.city" t-out="ship.city"/>
+                    <t t-if="ship.state_id">
+                        <t t-if="ship.city">, </t>
+                        <t t-out="ship.state_id.name"/>
+                    </t>
+                </p>
+            </div>
+        </div>
+    </template>
+
+    <!-- Sidebar CTA: Đặt hàng -->
+    <template id="pili_payment_submit_button" inherit_id="payment.submit_button" name="PILI Payment Submit Button" priority="70">
+        <xpath expr="//button[@name='o_payment_submit_button']" position="replace">
+            <button name="o_payment_submit_button"
+                    type="submit"
+                    class="btn btn-primary pili-payment-flow__place-order w-100"
+                    disabled="true">
+                Đặt hàng
+            </button>
+        </xpath>
+    </template>
+
+    <!-- Hide payment form heading — page title replaces it -->
+    <template id="pili_payment_form_compact" inherit_id="payment.form" name="PILI Payment Form Compact" priority="60">
+        <xpath expr="//p[contains(@t-attf-class,'mb-3')]" position="replace"/>
+        <xpath expr="//h4[@id='o_payment_tokens_heading']" position="attributes">
+            <attribute name="class" add="pili-payment-flow__saved-heading" separator=" "/>
+        </xpath>
+    </template>
+</odoo>

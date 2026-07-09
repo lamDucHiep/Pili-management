@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_shopee_root" name="Shopee" sequence="60"/>
+    <menuitem id="menu_shopee_accounts" name="Accounts" parent="menu_shopee_root" action="action_shopee_account" sequence="10"/>
+    <menuitem id="menu_shopee_order" name="Orders" parent="menu_shopee_root" action="action_shopee_order" sequence="20"/>
+    <menuitem id="menu_shopee_product_mapping" name="Product Mapping" parent="menu_shopee_root" action="action_shopee_product_mapping" sequence="30"/>
+    <menuitem id="menu_shopee_category" name="Categories" parent="menu_shopee_root" action="action_shopee_category" sequence="40"/>
+    <menuitem id="menu_shopee_logs" name="Sync Logs" parent="menu_shopee_root" action="action_shopee_sync_log" sequence="50"/>
+</odoo>

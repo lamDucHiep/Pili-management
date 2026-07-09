@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="product_label_layout_form_pili_inherit" model="ir.ui.view">
+        <field name="name">product.label.layout.form.pili.inherit</field>
+        <field name="model">product.label.layout</field>
+        <field name="inherit_id" ref="product.product_label_layout_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='print_format']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='print_format']" position="after">
+                <label for="print_format" string="Print format"/>
+                <div class="o_row">
+                    <span style="font-weight: bold;">Mẫu giấy cuộn 2 nhãn 70x22 mm</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

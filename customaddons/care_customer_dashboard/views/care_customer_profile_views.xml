@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_care_customer_profile_tree" model="ir.ui.view">
+        <field name="name">care.customer.profile.tree</field>
+        <field name="model">care.customer.profile</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="partner_id"/>
+                <field name="tier_id"/>
+                <field name="points"/>
+                <field name="coin_balance"/>
+                <field name="auto_upgrade"/>
+                <field name="last_upgrade_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_care_customer_profile_form" model="ir.ui.view">
+        <field name="name">care.customer.profile.form</field>
+        <field name="model">care.customer.profile</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_apply_tier" type="object" string="Apply Tier" class="btn-primary"/>
+                    <button name="action_open_coin_wizard" type="object" string="Update Coins" class="btn-secondary"/>
+                    <button name="action_open_tracking_wizard" type="object" string="Tracking Customer" class="btn-secondary"/>
+                    <button name="action_open_care_wizard" type="object" string="Care Action" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="partner_id"/>
+                        <field name="points"/>
+                        <field name="tier_id"/>
+                        <field name="next_tier_id" readonly="1"/>
+                        <field name="amount_to_next_tier" readonly="1"/>
+                        <field name="points_to_next_tier" readonly="1"/>
+                        <field name="lifetime_spent" readonly="1"/>
+                        <field name="coin_balance" readonly="1"/>
+                        <field name="auto_upgrade"/>
+                        <field name="last_upgrade_date" readonly="1"/>
+                        <field name="last_purchase_date" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Tracking Customer">
+                            <field name="event_ids" readonly="1">
+                                <list>
+                                    <field name="event_time"/>
+                                    <field name="event_group"/>
+                                    <field name="event_type"/>
+                                    <field name="product_id"/>
+                                    <field name="url"/>
+                                    <field name="interest_score"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Loyalty History">
+                            <field name="loyalty_snapshot_ids" readonly="1">
+                                <list>
+                                    <field name="snapshot_date"/>
+                                    <field name="tier_id"/>
+                                    <field name="points"/>
+                                    <field name="coin_balance"/>
+                                    <field name="lifetime_spent"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Coin Transactions">
+                            <field name="coin_tx_ids" readonly="1">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="tx_type"/>
+                                    <field name="amount"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Loyalty Transactions">
+                            <field name="point_tx_ids" readonly="1">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="point_type"/>
+                                    <field name="amount"/>
+                                    <field name="balance_after"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_care_customer_profiles" model="ir.actions.act_window">
+        <field name="name">Customer Profiles</field>
+        <field name="res_model">care.customer.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

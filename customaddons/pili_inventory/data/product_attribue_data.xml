@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="pa_color" model="product.attribute">
+            <field name="name">Color</field>
+            <field name="display_type">color</field>
+            <field name="create_variant">always</field>
+        </record>
+
+        <record id="pa_size" model="product.attribute">
+            <field name="name">Size</field>
+            <field name="display_type">radio</field>
+            <field name="create_variant">always</field>
+        </record>
+    </data>
+</odoo>

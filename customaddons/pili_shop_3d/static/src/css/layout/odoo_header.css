@@ -1,0 +1,926 @@
+/* =====================================================================
+   PILI Layout — Odoo stock header#top (shop / checkout / portal)
+   Markup:  Odoo website.layout header#top (NOT replaced)
+   Scope:   #wrapwrap header#top — excludes .topbar inside .pili-home-page
+   Home:    hidden via :has(.pili-home-page) + website.page header_visible
+   ===================================================================== */
+
+/* 0. Pili 3D home uses a custom <header class="topbar"> that must NOT
+   inherit the Mio gallery sticky / frosted styles. The 3D page's header
+   lives inside #wrapwrap, so the generic `#wrapwrap header` rule would
+   otherwise paint it with our opaque white, override position: fixed,
+   and z-index: 1000 — breaking the glass-morphism effect.
+
+   We exclude `.topbar` from the generic header selector so the 3D page
+   keeps its translucent bar above the hero.
+
+   The `html body .pili-home-page #wrapwrap header#top { display: none }`
+   override that hides Odoo's stock header on the 3D page lives at the
+   very bottom of this file (after the "Final header reset" block) so
+   it has both higher specificity AND later cascade position, which
+   beats the `display: block !important` reset.                            */
+
+#wrapwrap header:not(.topbar) {
+    display: block !important;
+    /* Force display header if hidden by Odoo */
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    height: auto !important;
+    min-height: 80px !important;
+    /* background-color: #ffffff !important; */
+    /* border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important; */
+    box-shadow: none !important;
+    transition: background-color 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease !important;
+}
+
+/* Sticky header frosted glass state for both affix and affixed classes */
+html body #wrapwrap header#top.o_header_affix,
+html body #wrapwrap header#top.o_header_affixed,
+html body #wrapwrap #top.o_header_affix,
+html body #wrapwrap #top.o_header_affixed,
+#wrapwrap header.o_header_affix,
+#wrapwrap header.o_header_affixed {
+    display: block !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    background-color: rgba(255, 255, 255, 0.82) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03) !important;
+    min-height: 56px !important;
+    height: auto !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Navbar wrapper and padding */
+#wrapwrap header .navbar {
+    background-color: #ffffff !important;
+    /* Force white background */
+    padding: 16px 40px !important;
+    min-height: 80px !important;
+    transition: padding 0.3s ease !important;
+}
+
+/* Navbar inside sticky header */
+html body #wrapwrap header#top.o_header_affix .navbar,
+html body #wrapwrap header#top.o_header_affixed .navbar,
+html body #wrapwrap #top.o_header_affix .navbar,
+html body #wrapwrap #top.o_header_affixed .navbar,
+#wrapwrap header.o_header_affix .navbar,
+#wrapwrap header.o_header_affixed .navbar {
+    padding: 8px 40px !important;
+    min-height: 56px !important;
+    background-color: transparent !important;
+    /* Let parent handle frosted glass */
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Nav links styling inside sticky header - smaller font and closer padding */
+html body #wrapwrap header#top.o_header_affix .nav-link,
+html body #wrapwrap header#top.o_header_affixed .nav-link,
+#wrapwrap header.o_header_affix .nav-link,
+#wrapwrap header.o_header_affixed .nav-link {
+    font-size: 13px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+}
+
+/* Left Brand Logo Alignment */
+#wrapwrap header .navbar-brand {
+    margin-right: 0 !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    font-family: 'Libre Caslon Text', serif !important;
+    font-size: 24px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    color: #1A1E24 !important;
+}
+
+/* Center Menu Links Override */
+#wrapwrap header #o_main_nav {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+/* Right Side Actions / Icons */
+#wrapwrap header ul.navbar-nav.align-items-center {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 20px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+/* Reset buttons and links style for right actions */
+#wrapwrap header ul.navbar-nav.align-items-center .nav-link,
+#wrapwrap header ul.navbar-nav.align-items-center .btn,
+#wrapwrap header ul.navbar-nav.align-items-center a {
+    color: #1A1E24 !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 6px !important;
+    font-size: 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    font-weight: normal !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Hide text for User Sign In/Profile to keep it icon-only */
+#wrapwrap header a[href*="/web/login"],
+#wrapwrap header .o_nav_link_btn {
+    font-size: 0 !important;
+    /* Hides text */
+}
+
+#wrapwrap header a[href*="/web/login"]::before {
+    content: "person" !important;
+    font-family: 'Material Symbols Outlined' !important;
+    font-size: 22px !important;
+    line-height: 1 !important;
+    font-weight: 300 !important;
+}
+
+/* Replace default FontAwesome/Odoo search with Material Symbols search */
+#wrapwrap header .fa-search::before {
+    content: "search" !important;
+    font-family: 'Material Symbols Outlined' !important;
+    font-size: 22px !important;
+    line-height: 1 !important;
+    font-weight: 300 !important;
+}
+
+/* Replace default cart icon with Material Symbols shopping_bag */
+#wrapwrap header .fa-shopping-cart::before {
+    content: "shopping_bag" !important;
+    font-family: 'Material Symbols Outlined' !important;
+    font-size: 22px !important;
+    line-height: 1 !important;
+    font-weight: 300 !important;
+}
+
+#wrapwrap header .o_wsale_my_cart,
+#wrapwrap header .o_wsale_my_cart a,
+#wrapwrap header .o_wsale_my_cart .nav-link {
+    overflow: visible !important;
+}
+
+/* Cart badge styling */
+#wrapwrap header .my_cart_quantity {
+    background-color: #1A1E24 !important;
+    color: #ffffff !important;
+    font-size: 9px !important;
+    font-family: 'Hanken Grotesk', sans-serif !important;
+    font-weight: 600 !important;
+    min-width: 16px !important;
+    height: 16px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: absolute !important;
+    top: 10px !important;
+    right: -4px !important;
+    border: 1px solid #ffffff !important;
+    overflow: visible !important;
+}
+
+/* Hide unnecessary header elements like social icons, text elements, or CTA buttons if they exist */
+#wrapwrap header .o_header_social_links,
+#wrapwrap header .o_header_text_element,
+#wrapwrap header .btn-primary {
+    display: none !important;
+}
+
+/* Final header/menu layout override */
+html body #wrapwrap header#top {
+    min-height: 72px !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-bottom: 1px solid rgba(26, 30, 36, 0.08) !important;
+    box-shadow: 0 8px 28px rgba(26, 30, 36, 0.04) !important;
+    backdrop-filter: blur(18px) !important;
+    -webkit-backdrop-filter: blur(18px) !important;
+}
+
+html body #wrapwrap header#top .navbar {
+    min-height: 72px !important;
+    padding: 0 clamp(18px, 3vw, 56px) !important;
+    background: transparent !important;
+}
+
+html body #wrapwrap header#top #o_main_nav {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 72px !important;
+    gap: 24px !important;
+}
+
+html body #wrapwrap header#top .navbar-brand {
+    grid-column: 2 !important;
+    position: static !important;
+    transform: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 1000 !important;
+}
+
+html body #wrapwrap header#top .navbar-brand img {
+    max-height: 42px !important;
+    width: auto !important;
+    object-fit: contain !important;
+}
+
+
+
+
+
+
+
+html body #wrapwrap header#top ul.navbar-nav.align-items-center {
+    grid-column: 3 !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 16px !important;
+    margin: 0 0 0 auto !important;
+    flex-wrap: nowrap !important;
+}
+
+html body #wrapwrap header#top ul.navbar-nav.align-items-center .nav-link,
+html body #wrapwrap header:not(#o_wsale_products_header) ul.navbar-nav.align-items-center .nav-link,
+html body #wrapwrap header#top ul.navbar-nav.align-items-center a {
+    min-height: 72px !important;
+    padding: 0 4px !important;
+    color: #1A1E24 !important;
+    font-family: 'Hanken Grotesk', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+}
+
+html body #wrapwrap header#top .navbar-toggler {
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    color: #1A1E24 !important;
+    box-shadow: none !important;
+}
+
+html body #wrapwrap header#top .navbar-toggler-icon {
+    width: 24px !important;
+    height: 2px !important;
+    background-image: none !important;
+    background-color: #1A1E24 !important;
+    position: relative !important;
+}
+
+html body #wrapwrap header#top .navbar-toggler-icon::before,
+html body #wrapwrap header#top .navbar-toggler-icon::after,
+html body #wrapwrap header:not(#o_wsale_products_header) .navbar-toggler-icon::before,
+html body #wrapwrap header:not(#o_wsale_products_header) .navbar-toggler-icon::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    width: 24px !important;
+    height: 2px !important;
+    background-color: #1A1E24 !important;
+}
+
+html body #wrapwrap header#top .navbar-toggler-icon::before {
+    top: -8px !important;
+}
+
+html body #wrapwrap header#top .navbar-toggler-icon::after {
+    top: 8px !important;
+}
+
+@media (min-width: 992px) {
+    html body #wrapwrap header#top .navbar-toggler {
+        display: none !important;
+    }
+
+    display: flex !important;
+}
+
+@media (max-width: 991.98px) {
+    html body #wrapwrap header#top #o_main_nav {
+        display: grid !important;
+        grid-template-columns: 1fr auto 1fr !important;
+        align-items: center !important;
+        width: 100% !important;
+        min-height: 72px !important;
+        gap: 24px !important;
+    }
+
+    html body #wrapwrap header#top .navbar-brand {
+        grid-column: 2 !important;
+        position: static !important;
+        transform: none !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        z-index: 1000 !important;
+    }
+
+    html body #wrapwrap header#top ul.navbar-nav.align-items-center {
+        grid-column: 3 !important;
+        display: flex !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+        gap: 16px !important;
+        margin: 0 0 0 auto !important;
+        flex-wrap: nowrap !important;
+    }
+
+    grid-column: 1 !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+
+
+
+/* PILI fixed header composition: brand | menu | account/actions */
+html body #wrapwrap header#top #o_main_nav {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 72px !important;
+    gap: 24px !important;
+}
+
+html body #wrapwrap header#top .navbar-brand {
+    grid-column: 2 !important;
+    position: static !important;
+    transform: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 1000 !important;
+}
+
+html body #wrapwrap header#top .navbar-brand img {
+    max-height: 38px !important;
+}
+
+html body #wrapwrap header#top #top_menu_collapse,
+html body #wrapwrap header#top ul#top_menu {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: clamp(24px, 3vw, 56px) !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+}
+
+html body #wrapwrap header#top ul#top_menu a.nav-link {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 72px !important;
+    color: #1A1E24 !important;
+    font-family: 'Hanken Grotesk', sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: color 0.2s ease !important;
+}
+
+html body #wrapwrap header#top ul#top_menu a.nav-link:hover,
+html body #wrapwrap header#top ul#top_menu a.nav-link.active {
+    color: #066B5A !important;
+}
+
+
+html body #wrapwrap header#top ul.navbar-nav.align-items-center,
+html body #wrapwrap header:not(#o_wsale_products_header) ul.navbar-nav.align-items-center,
+html body #wrapwrap header#top .o_header_hamburger_right_col {
+    order: 3 !important;
+    grid-column: auto !important;
+    justify-self: auto !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 16px !important;
+    margin-left: 0 !important;
+}
+
+@media (max-width: 991.98px) {
+    html body #wrapwrap header#top #o_main_nav {
+        display: grid !important;
+        grid-template-columns: 1fr auto 1fr !important;
+        align-items: center !important;
+        width: 100% !important;
+        min-height: 72px !important;
+        gap: 24px !important;
+    }
+
+    html body #wrapwrap header#top ul#top_menu {
+        order: 4 !important;
+        flex: 1 0 100% !important;
+        justify-content: flex-start !important;
+        gap: 20px !important;
+        overflow-x: auto !important;
+        padding: 0 0 10px !important;
+        scrollbar-width: none !important;
+    }
+
+    html body #wrapwrap header#top ul#top_menu::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    html body #wrapwrap header#top ul#top_menu .nav-link {
+        min-height: 36px !important;
+        font-size: 11px !important;
+    }
+}
+
+
+
+
+
+/* =========================================================================
+   PILI HERO BANNER REDESIGN - Mio Gallery Layout & Ken Burns Effect
+   ========================================================================= */
+
+/* Ken Burns Zoom Animation */
+@keyframes kenburns {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.ps-hero-mio-slider {
+    position: relative;
+    height: 80vh;
+    min-height: 550px;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.ps-hero-mio-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.ps-hero-mio-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    animation: kenburns 25s ease-in-out infinite;
+}
+
+.ps-hero-mio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%) !important;
+    z-index: 2;
+}
+
+@media (max-width: 767.98px) {
+    .ps-hero-mio-overlay {
+        background: rgba(255, 255, 255, 0.7) !important;
+    }
+
+    .ps-hero-mio-slider {
+        height: 70vh;
+    }
+}
+
+.ps-slider-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.ps-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.ps-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+/* Ken Burns Zoom & Slow Pan Effect on Image */
+.ps-slide .ps-hero-mio-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.ps-slide .ps-hero-mio-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transform: scale(1.0) translate(0, 0);
+    transition: transform 7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.ps-slide.active .ps-hero-mio-bg img {
+    transform: scale(1.03) translate(-2%, 0);
+}
+
+/* Staggered Text Entrance Animations */
+.ps-slide .ps-animate-slide-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ps-slide.active .ps-animate-slide-up {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered delays */
+.ps-slide.active .ps-animate-slide-up:nth-child(1) {
+    transition-delay: 0.15s;
+}
+
+.ps-slide.active .ps-animate-slide-up:nth-child(2) {
+    transition-delay: 0.3s;
+}
+
+.ps-slide.active .ps-animate-slide-up:nth-child(3) {
+    transition-delay: 0.45s;
+}
+
+.ps-slide.active .ps-animate-slide-up:nth-child(4) {
+    transition-delay: 0.6s;
+}
+
+/* Pill-shaped Dots & Progress Bar */
+.ps-slider-dots {
+    align-items: center;
+}
+
+.ps-dot-wrapper {
+    width: 48px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.ps-dot-track {
+    width: 100%;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.25);
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5px;
+    transition: background-color 0.3s;
+}
+
+.ps-dot-wrapper:hover .ps-dot-track {
+    background-color: rgba(255, 255, 255, 0.45);
+}
+
+.ps-dot-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background-color: #ffffff;
+}
+
+.ps-dot-wrapper.active .ps-dot-progress {
+    animation: psDotFill 5s linear forwards;
+}
+
+@keyframes psDotFill {
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+/* Final header reset: keep the website header as one compact row. */
+html body #wrapwrap header#top,
+html body #wrapwrap #top,
+html body #top,
+header#top,
+#top {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    height: 72px !important;
+    min-height: 72px !important;
+    max-height: 72px !important;
+    overflow: visible !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(26, 30, 36, 0.08) !important;
+    box-shadow: none !important;
+}
+
+html body #wrapwrap header#top>nav,
+html body #wrapwrap header#top .navbar,
+html body #wrapwrap #top>nav,
+html body #wrapwrap #top .navbar {
+    height: 72px !important;
+    min-height: 72px !important;
+    max-height: 72px !important;
+    overflow: visible !important;
+    padding: 0 clamp(18px, 3vw, 48px) !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+
+html body #wrapwrap header#top #o_main_nav,
+html body #wrapwrap #top #o_main_nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    height: 72px !important;
+    min-height: 72px !important;
+    max-height: 72px !important;
+    gap: 24px !important;
+    overflow: visible !important;
+}
+
+html body #wrapwrap header#top .navbar-brand,
+html body #wrapwrap #top .navbar-brand {
+    order: 1 !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-width: 70px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+}
+
+html body #wrapwrap header#top .navbar-brand img,
+html body #wrapwrap #top .navbar-brand img {
+    display: block !important;
+    max-height: 42px !important;
+    width: auto !important;
+    object-fit: contain !important;
+}
+
+
+
+
+html body #wrapwrap header#top ul.navbar-nav.align-items-center,
+html body #wrapwrap #top ul.navbar-nav.align-items-center,
+html body #wrapwrap header#top .o_header_hamburger_right_col,
+html body #wrapwrap #top .o_header_hamburger_right_col {
+    order: 3 !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 16px !important;
+    height: 72px !important;
+    max-height: 72px !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html body #wrapwrap header#top ul.navbar-nav.align-items-center .nav-link,
+html body #wrapwrap #top ul.navbar-nav.align-items-center .nav-link,
+html body #wrapwrap header#top ul.navbar-nav.align-items-center a,
+html body #wrapwrap #top ul.navbar-nav.align-items-center a {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 72px !important;
+    padding: 0 4px !important;
+    white-space: nowrap !important;
+}
+
+html body #wrapwrap header#top .ps-header-menu,
+html body #wrapwrap #top .ps-header-menu {
+    display: none !important;
+}
+
+@media (max-width: 991.98px) {
+
+    html body #wrapwrap header#top,
+    html body #wrapwrap #top,
+    html body #top,
+    header#top,
+    #top {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 64px !important;
+    }
+
+    html body #wrapwrap header#top>nav,
+    html body #wrapwrap header#top .navbar,
+    html body #wrapwrap #top>nav,
+    html body #wrapwrap #top .navbar {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 64px !important;
+        padding: 0 18px !important;
+    }
+
+    html body #wrapwrap header#top #o_main_nav,
+    html body #wrapwrap #top #o_main_nav {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 64px !important;
+        flex-wrap: wrap !important;
+        gap: 10px 16px !important;
+    }
+
+    display: none !important;
+}
+
+@media (min-width: 992px) {
+
+    html body #wrapwrap header#top .navbar-toggler,
+    html body #wrapwrap #top .navbar-toggler,
+    html body #wrapwrap header#top .navbar-toggler-icon,
+    html body #wrapwrap #top .navbar-toggler-icon,
+    html body #wrapwrap header#top .btn-close,
+    html body #wrapwrap #top .btn-close {
+        display: none !important;
+
+
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        max-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+    }
+}
+
+
+
+/* Adjust Main spacing if header is sticky */
+html {
+    scroll-padding-top: 88px !important;
+}
+
+html body #wrapwrap main {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+html body #wrapwrap #o_wsale_container,
+html body #wrapwrap #products_grid,
+html body #wrapwrap #products_grid_before,
+html body #wrapwrap #oe_structure_website_sale_products_1,
+html body #wrapwrap .oe_structure,
+html body #wrapwrap .ps-hero-mio-slider {
+    scroll-margin-top: 88px !important;
+}
+
+@media (max-width: 991.98px) {
+    html {
+        scroll-padding-top: 76px !important;
+    }
+
+    html body #wrapwrap #o_wsale_container,
+    html body #wrapwrap #products_grid,
+    html body #wrapwrap #products_grid_before,
+    html body #wrapwrap #oe_structure_website_sale_products_1,
+    html body #wrapwrap .oe_structure,
+    html body #wrapwrap .ps-hero-mio-slider {
+        scroll-margin-top: 76px !important;
+    }
+}
+
+/* Button style hover */
+.ps-btn-mio:hover {
+    background-color: #1A1E24 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Visual Slider controls */
+.slider-arrow-btn {
+    outline: none !important;
+    cursor: pointer;
+    box-shadow: none !important;
+}
+
+.slider-arrow-btn:hover {
+    color: #1A1E24 !important;
+    background-color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+/* =========================================================================
+   FINAL: Hide Odoo's stock <header id="top"> on the 3D home page.
+
+   DOM structure: #wrapwrap > header#top + #wrap.pili-home-page
+   header#top and #wrap are SIBLINGS inside #wrapwrap.
+   We use :has() to detect .pili-home-page inside #wrapwrap and hide
+   the sibling header#top. This overrides the "Final header reset"
+   block above that forces `display: block !important`.                   */
+
+html body #wrapwrap:has(.pili-home-page)>header#top,
+html body #wrapwrap:has(.pili-home-page)>header,
+html body #wrapwrap:has(.pili-home-page) header#top {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+}
+
+/* Same treatment for the navbar inside the stock header.                 */
+html body #wrapwrap:has(.pili-home-page)>header#top>nav,
+html body #wrapwrap:has(.pili-home-page) header#top .navbar {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}

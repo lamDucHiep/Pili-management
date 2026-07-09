@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates xml:space="preserve">
+    <t t-name="fsd_hide_menu.HierarchyList">
+        <div class="o_form_view">
+            <table class="table table-sm table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Menu</th>
+                        <th>Hidden</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="state.menus"
+                       t-as="menu"
+                       t-key="menu.id">
+                        <tr t-if="isVisible(menu)">
+                            <td>
+                                <div t-att-style="'padding-left:' + (menu.level * 24) + 'px'">
+                                    <span class="me-2"
+                                        t-if="menu.has_children"
+                                        t-on-click="toggle.bind(this, menu.id)"
+                                        style="cursor:pointer">
+                                        <t t-if="state.expanded[menu.id]">
+                                            <i class="fa fa-caret-down"/>
+                                        </t>
+                                        <t t-else="">
+                                            <i class="fa fa-caret-right"/>
+                                        </t>
+                                    </span>
+                                    <span t-if="!menu.has_children">
+
+                                    </span>
+                                    <span t-esc="menu.name"/>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-check form-switch cursor-pointer m-0 d-inline-block align-middle">
+                                    <input
+                                        type="checkbox"
+                                        class="form-check-input cursor-pointer"
+                                        id="t-attf-switch-{{menu.id}}"
+                                        t-att-checked="menu.hidden"
+                                        t-on-change="toggleHidden.bind(this, menu)"
+                                        style="width: 2.5em; height: 1.25em;"
+                                    />
+                                    <label class="form-check-label cursor-pointer" t-attf-for="switch-{{menu.id}}"></label>
+                                </div>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+    </t>
+</templates>

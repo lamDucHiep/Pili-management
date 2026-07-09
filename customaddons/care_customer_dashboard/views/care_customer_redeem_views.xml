@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_care_customer_redeem_wizard_form" model="ir.ui.view">
+        <field name="name">care.customer.redeem.wizard.form</field>
+        <field name="model">care.customer.redeem.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Redeem Coins">
+                <sheet>
+                    <group>
+                        <field name="order_id" readonly="1"/>
+                        <field name="profile_id" readonly="1"/>
+                        <field name="available_coins" readonly="1"/>
+                        <field name="coin_to_use"/>
+                        <field name="coin_value_company" readonly="1"/>
+                        <field name="coin_value_order" readonly="1"/>
+                        <field name="max_percent" readonly="1"/>
+                        <field name="max_coins" readonly="1"/>
+                        <field name="amount_discount" readonly="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Apply" type="object" name="action_apply" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_care_redeem_wizard" model="ir.actions.act_window">
+        <field name="name">Redeem Coins</field>
+        <field name="res_model">care.customer.redeem.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_care_customer_redeem_wizard_form"/>
+        <field name="target">new</field>
+        <field name="context">{"default_order_id": active_id}</field>
+    </record>
+</odoo>

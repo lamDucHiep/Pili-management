@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_nhanh_sync_quant_wizard_form" model="ir.ui.view">
+        <field name="name">nhanh.sync.quant.wizard.form</field>
+        <field name="model">nhanh.sync.quant.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Nhanh.vn Inventory Preview">
+                <p class="alert alert-info" role="alert">
+                    Please check the product list below carefully. The system has automatically deselected products that are not found or have not been configured for warehouse mapping in Odoo.
+                </p>
+                <field name="line_ids">
+                    <list editable="bottom" create="false" delete="false">
+                        <field name="nhanh_depot_id" column_invisible="True"/>
+                        <field name="odoo_product_id" column_invisible="True"/>
+                        <field name="odoo_warehouse_id" column_invisible="True"/>
+
+                        <field name="is_selected" widget="boolean" invisible="not odoo_product_id or not odoo_warehouse_id"/>
+                        <field name="barcode" readonly="1"/>
+                        <field name="nhanh_product_name" readonly="1"/>
+                        <field name="nhanh_depot_name" readonly="1"/>
+                        <field name="remain_qty_cur" readonly="1"/>
+                        <field name="remain_qty" readonly="1"/>
+                        <field name="status" readonly="1" decoration-danger="status != 'OK'" decoration-success="status == 'OK'"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_confirm_sync" string="Confirm Stock Update" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

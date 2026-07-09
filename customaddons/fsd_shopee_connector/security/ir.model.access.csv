@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_shopee_account_user,shopee.account.user,model_shopee_account,base.group_user,1,1,1,1
+access_shopee_order_user,shopee.order.user,model_shopee_order,base.group_user,1,1,1,1
+access_shopee_category_user,shopee.category.user,model_shopee_category,base.group_user,1,0,0,0
+access_shopee_product_mapping_user,shopee.product.mapping.user,model_shopee_product_mapping,base.group_user,1,1,1,1
+access_shopee_sync_log_user,shopee.sync.log.user,model_shopee_sync_log,base.group_user,1,0,0,0
+access_shopee_push_product_wizard_user,shopee.push.product.wizard.user,model_shopee_push_product_wizard,base.group_user,1,1,1,1
+access_shopee_ship_order_wizard_user,shopee.ship.order.wizard.user,model_shopee_ship_order_wizard,base.group_user,1,1,1,1
+access_shopee_ship_order_option_user,shopee.ship.order.option.user,model_shopee_ship_order_option,base.group_user,1,1,1,1
+access_shopee_category_attribute_user,shopee.category.attribute.user,model_shopee_category_attribute,base.group_user,1,0,0,0
+access_shopee_category_attribute_value_user,shopee.category.attribute.value.user,model_shopee_category_attribute_value,base.group_user,1,0,0,0
+access_shopee_category_brand_user,shopee.category.brand.user,model_shopee_category_brand,base.group_user,1,0,0,0
+access_shopee_category_size_chart_template_user,shopee.category.size.chart.template.user,model_shopee_category_size_chart_template,base.group_user,1,0,0,0
+access_shopee_logistics_channel_user,shopee.logistics.channel.user,model_shopee_logistics_channel,base.group_user,1,0,0,0
+access_shopee_logistics_channel_size_user,shopee.logistics.channel.size.user,model_shopee_logistics_channel_size,base.group_user,1,0,0,0
+access_shopee_push_product_attribute_line_user,shopee.push.product.attribute.line.user,model_shopee_push_product_attribute_line,base.group_user,1,1,1,1
+access_shopee_push_product_logistic_line_user,shopee.push.product.logistic.line.user,model_shopee_push_product_logistic_line,base.group_user,1,1,1,1

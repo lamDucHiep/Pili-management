@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_nhanh_config_category"
+              name="Nhanh API"
+              parent="stock.menu_stock_root"
+              sequence="100"/>
+
+    <menuitem id="menu_nhanh_setting_config"
+              name="Configuration"
+              parent="menu_nhanh_config_category"
+              action="action_setting_config"
+              sequence="10"/>
+
+    <menuitem id="menu_nhanh_warehouse_mapping"
+              name="Warehouse Sync"
+              parent="menu_nhanh_config_category"
+              action="action_nhanh_warehouse_mapping"
+              sequence="20"/>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu item for Stock Valuation Report -->
+    <menuitem id="menu_stock_valuation_report"
+        name="Stock Valuation Report"
+        action="action_sh_stock_valuation_report_wizard"
+        parent="stock.menu_warehouse_report"
+        sequence="100"/>
+</odoo>

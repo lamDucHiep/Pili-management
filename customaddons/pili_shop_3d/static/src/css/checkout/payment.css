@@ -1,0 +1,52 @@
+/* =====================================================================
+   PILI Checkout — payment methods
+   Scope:   #payment_method, .o_payment_option
+   ===================================================================== */
+
+body.o_website_sale_checkout #wrapwrap #payment_method {
+    margin-bottom: var(--pili-space-6);
+}
+
+body.o_website_sale_checkout #wrapwrap #payment_method .list-group {
+    border-radius: 0;
+    gap: var(--pili-space-3);
+}
+
+/* Legacy Odoo list items only — PILI cards use payment_flow.css */
+body.o_website_sale_checkout #wrapwrap #payment_method .list-group-item:not(.pili-payment-option),
+body.o_website_sale_checkout #wrapwrap #payment_method li[name="o_payment_option"]:not(.pili-payment-option) {
+    background: var(--pili-card) !important;
+    border: 1px solid #C8D0D1 !important;
+    border-radius: var(--pili-radius-lg) !important;
+    color: var(--pili-ink);
+    padding: var(--pili-space-5) var(--pili-space-6) !important;
+}
+
+body.o_website_sale_checkout #wrapwrap #payment_method .list-group-item:not(.pili-payment-option):has(input:checked),
+body.o_website_sale_checkout #wrapwrap #payment_method li[name="o_payment_option"]:not(.pili-payment-option):has(input:checked) {
+    background: rgba(27, 77, 62, 0.04) !important;
+    border-color: var(--pili-forest) !important;
+    box-shadow: inset 0 0 0 1px var(--pili-forest) !important;
+}
+
+body.o_website_sale_checkout #wrapwrap #payment_method li.pili-payment-option {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+body.o_website_sale_checkout #wrapwrap #payment_method .o_payment_option_label,
+body.o_website_sale_checkout #wrapwrap #payment_method label {
+    color: var(--pili-ink) !important;
+    font-size: 20px;
+    font-weight: 900;
+}
+
+body.o_website_sale_checkout #wrapwrap #payment_method .fa-eye-slash,
+body.o_website_sale_checkout #wrapwrap #payment_method .fa-exclamation-triangle,
+body.o_website_sale_checkout #wrapwrap a[href="#payment_availability_report"],
+body.o_website_sale_checkout #wrapwrap #payment_availability_report {
+    display: none !important;
+}
+

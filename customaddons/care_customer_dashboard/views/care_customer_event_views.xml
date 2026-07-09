@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_care_customer_event_tree" model="ir.ui.view">
+        <field name="name">care.customer.event.tree</field>
+        <field name="model">care.customer.event</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="event_time"/>
+                <field name="partner_id"/>
+                <field name="profile_id"/>
+                <field name="event_group"/>
+                <field name="event_type"/>
+                <field name="product_id"/>
+                <field name="url"/>
+                <field name="source"/>
+                <field name="interest_score"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_care_customer_event_form" model="ir.ui.view">
+        <field name="name">care.customer.event.form</field>
+        <field name="model">care.customer.event</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="event_time"/>
+                        <field name="event_group"/>
+                        <field name="event_type"/>
+                        <field name="partner_id"/>
+                        <field name="profile_id"/>
+                        <field name="product_id"/>
+                        <field name="url"/>
+                        <field name="referrer"/>
+                        <field name="source"/>
+                        <field name="session_id"/>
+                        <field name="interest_score"/>
+                    </group>
+                    <group>
+                        <field name="meta_json" widget="text"/>
+                        <field name="raw_payload" widget="text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_care_customer_events" model="ir.actions.act_window">
+        <field name="name">Tracking Customer</field>
+        <field name="res_model">care.customer.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

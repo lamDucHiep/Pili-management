@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="email_template_replenishment_warning_pili" model="mail.template">
+            <field name="name">Replenishment Warning Email (Pili ERP)</field>
+            <field name="model_id" ref="stock.model_stock_warehouse_orderpoint"/>
+            <field name="subject">[PILI ERP] Thông báo bổ sung tồn kho hàng loạt</field>
+            <field name="body_html" type="html">
+                <div style="font-family: Arial, sans-serif; font-size: 14px;">
+                    <p>Chào bộ phận Quản lý kho,</p>
+                    <p>Hệ thống <strong>Pili ERP</strong> ghi nhận các mặt hàng sau đã chạm mức tồn kho tối thiểu:
+                    </p>
+                    <table border="1" style="border-collapse: collapse; width: 100%; margin-top: 15px;">
+                        <thead>
+                            <tr style="background-color: #714B67; color: white; text-align: left;">
+                                <th style="padding: 10px;">Sản Phẩm</th>
+                                <th style="padding: 10px;">Số Lượng Hiện Có</th>
+                                <th style="padding: 10px;">Cần Bổ Sung</th>
+                                <th style="padding: 10px;">Kho</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="all_critical_orderpoints"
+                               t-value="env['stock.warehouse.orderpoint'].sudo().search(['&amp;', '&amp;', '&amp;', ('trigger', '=', 'manual'), ('active', '!=', False), ('qty_to_order', '>', 0), ('write_date', '>=', env.context.get('previous_run') ) ], order='write_date desc, id desc')"/>
+                            <t t-if="all_critical_orderpoints">
+                                <t t-foreach="all_critical_orderpoints" t-as="op">
+                                    <tr>
+                                        <td style="padding: 10px;">
+                                            <t t-esc="op.product_id.display_name"/>
+                                        </td>
+                                        <td style="padding: 10px;">
+                                            <t t-esc="op.product_id.qty_available"/>
+                                            <t t-esc="op.product_uom.name"/>
+                                        </td>
+                                        <td style="padding: 10px; color: red;">
+                                            <strong>
+                                                <t t-esc="op.qty_to_order"/>
+                                            </strong>
+                                        </td>
+                                        <td style="padding: 10px;">
+                                            <t t-esc="op.warehouse_id.name"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                            <t t-else="">
+                                <tr>
+                                    <td colspan="4" style="padding: 10px; text-align: center; color: #555;">Hiện tại
+                                        không có mặt hàng nào cần bổ sung.
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 40px; color: #888888;">--<br/>Hệ thống thông báo tự động Pili ERP Management
+                    </p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+
+        <record id="pili_replenishment_warning_automation_rule" model="base.automation">
+            <field name="name">Pili replenishment Warning</field>
+            <field name="model_id" ref="stock.model_stock_warehouse_orderpoint"/>
+            <field name="trigger">on_time</field>
+            <field name="trg_date_id" ref="stock.field_stock_warehouse_orderpoint__write_date"/>
+            <field name="trg_date_range_mode">after</field>
+            <field name="trg_date_range_type">hour</field>
+            <field name="filter_domain">["&amp;", "&amp;", ("trigger", "=", "manual"), ("active", "!=", False), ("qty_to_order", ">", 0)]</field>
+            <field name="action_server_ids" eval="[(5, 0, 0), (0, 0, {
+                    'name': 'Publish Warning Action',
+                    'usage': 'ir_actions_server',
+                    'model_id': ref('stock.model_stock_warehouse_orderpoint'),
+                    'state': 'code',
+                    'code': '''previous_run = env.ref('pili_inventory.pili_replenishment_warning_automation_rule', raise_if_not_found=False).last_run \n_logger.info(previous_run) \nlast_updated = env['stock.warehouse.orderpoint'].search(['&amp;', '&amp;', '&amp;', ('active', '!=', False), ('trigger', '=', 'manual'), ('qty_to_order', '>', 0), ('write_date', '>=', previous_run)], order='write_date desc, id desc', limit=1) \nif (last_updated and last_updated.id == record.id): \n     ctx = env.context.copy() \n     ctx['previous_run'] = previous_run \n     env.ref('pili_inventory.email_template_replenishment_warning_pili', raise_if_not_found=False).with_context(ctx).send_mail(record.id, force_send=True) \n'''
+            })]"/>
+            <field name="last_run" eval="datetime.now()"/>
+        </record>
+
+    </data>
+</odoo>

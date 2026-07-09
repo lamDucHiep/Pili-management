@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Product Variant Form View with Image URLs -->
+    <record id="product_product_form_view_sku" model="ir.ui.view">
+        <field name="name">product.product.form.sku</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <notebook position="inside">
+                    <page string="Link hình ảnh" name="image_urls">
+                        <group>
+                            <group string="Hình ảnh từ URL">
+                                <field name="image_url" placeholder="https://example.com/image.jpg"/>
+                                <button name="action_download_image_from_url" 
+                                        type="object" 
+                                        string="📥 Tải hình từ URL" 
+                                        class="btn-primary"/>
+                            </group>
+                            <group string="Hình ảnh bổ sung">
+                                <field name="image_url_2" placeholder="Link hình 2"/>
+                                <field name="image_url_3" placeholder="Link hình 3"/>
+                                <field name="image_url_4" placeholder="Link hình 4"/>
+                                <field name="image_url_5" placeholder="Link hình 5"/>
+                            </group>
+                        </group>
+                        <div class="alert alert-info" role="alert">
+                            <strong>Hướng dẫn:</strong><br/>
+                            1. Dán link hình ảnh vào ô "Link hình ảnh chính"<br/>
+                            2. Nhấn nút "Tải hình từ URL" để tải về<br/>
+                            3. Hình ảnh sẽ tự động hiển thị trên sản phẩm
+                        </div>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Product Variant List View with Image URL column -->
+    <record id="product_product_list_view_sku" model="ir.ui.view">
+        <field name="name">product.product.list.sku</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="image_url" optional="hide" string="Link hình"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

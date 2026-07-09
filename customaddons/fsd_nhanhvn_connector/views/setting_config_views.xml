@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_setting_config_form" model="ir.ui.view">
+            <field name="name">setting.config.form</field>
+            <field name="model">setting.config</field>
+            <field name="arch" type="xml">
+                <form string="Nhanh.vn Connection Configuration">
+                    <header>
+                        <button name="action_test_fetch_products_v3"
+                                string="Test Connection"
+                                type="object"
+                                class="oe_highlight"/>
+
+                        <button name="action_sync_nhanh_depots"
+                                string="Sync Warehouses"
+                                type="object"
+                                class="oe_highlight"/>
+
+                        <button name="action_update_odoo_quant_from_nhanh"
+                                string="Sync Product Quantities"
+                                type="object"
+                                class="oe_highlight"/>
+
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,failed"/>
+                    </header>
+
+                    <sheet>
+                        <widget name="web_ribbon" title="Active" bg_color="bg-success" invisible="not active"/>
+                        <widget name="web_ribbon" title="Inactive" bg_color="bg-danger" invisible="active"/>
+
+                        <div class="oe_title">
+                            <label for="name" string="Configuration Name"/>
+                            <h1>
+                                <field name="name" placeholder="Example: Nhanh v3 Port Configuration..."/>
+                            </h1>
+                        </div>
+
+                        <group>
+                            <group string="Connection Information">
+                                <field name="api_url_base"/>
+                                <field name="app_id"/>
+                                <field name="secret_key" password="True"/>
+                                <field name="business_id"/>
+                                <field name="active"/>
+                            </group>
+
+                            <group string="Authentication (Token)">
+                                <field name="access_token" placeholder="Paste Access Token v3 here..." password="True"/>
+                                <field name="access_token_expired"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="API Test Result" name="api_response_tab">
+                                <field name="api_test_response"
+                                       placeholder="Response from Nhanh.vn (JSON/Error) will display here after you click the 'Test Connection' button..."
+                                       style="font-family: monospace; white-space: pre; background-color: #f8f9fa; color: #212529; min-height: 200px;"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_setting_config_list" model="ir.ui.view">
+            <field name="name">setting.config.list</field>
+            <field name="model">setting.config</field>
+            <field name="arch" type="xml">
+                <list string="Nhanh Configuration List">
+                    <field name="name"/>
+                    <field name="app_id"/>
+                    <field name="business_id"/>
+                    <field name="access_token_expired"/>
+                    <field name="state" widget="badge"
+                           decoration-success="state == 'confirmed'"
+                           decoration-info="state == 'draft'"
+                           decoration-danger="state == 'failed'"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_setting_config" model="ir.actions.act_window">
+            <field name="name">Nhanh Configuration</field>
+            <field name="res_model">setting.config</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

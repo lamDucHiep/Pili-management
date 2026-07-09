@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pili_barcode.BarcodeScannerField" owl="1">
+        <div class="pili_barcode_scanner_dashboard">
+            <!-- Premium High-Contrast Status Control Card -->
+            <div class="pili_scanner_glass_card" t-att-class="{ 'processing': state.processing, 'pili_scanner_locked': isScannerDisabled }">
+                <div class="pili_scanner_status_header">
+                    <div class="pili_pulse_indicator">
+                        <span class="pili_pulse_dot" t-att-class="{ 'pulsing': !state.processing &amp;&amp; !isScannerDisabled, 'processing': state.processing }"></span>
+                    </div>
+                    <div class="pili_status_info">
+                        <span class="pili_status_subtitle" t-out="scannerStatusSubtitle"/>
+                    </div>
+                </div>
+
+                <!-- High-Contrast Input Group with Manual Scan Button -->
+                <div class="pili_barcode_input_group">
+                    <div class="pili_barcode_input_wrapper" t-att-class="{ 'processing': state.processing }">
+                        <input 
+                            type="text" 
+                            class="pili_barcode_input form-control" 
+                            t-ref="barcodeInput"
+                            t-on-keydown="onKeyDown"
+                            t-att-placeholder="scannerPlaceholder"
+                            t-att-disabled="isScannerDisabled || state.processing"
+                        />
+                        <span class="pili_input_icon">
+                            <t t-if="state.processing">
+                                <i class="fa fa-spinner fa-spin text-primary"/>
+                            </t>
+                            <t t-elif="isScannerDisabled">
+                                <i class="fa fa-lock text-muted"/>
+                            </t>
+                            <t t-else="">
+                                <i class="fa fa-barcode text-success"/>
+                            </t>
+                        </span>
+                    </div>
+                    <button 
+                        type="button" 
+                        class="pili_barcode_submit_btn btn btn-success" 
+                        t-on-click="onClickSubmit"
+                        t-att-disabled="isScannerDisabled || state.processing"
+                    >
+                        <i class="fa fa-arrow-right"/> SCAN
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </t>
+</templates>

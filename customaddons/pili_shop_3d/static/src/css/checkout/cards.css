@@ -1,0 +1,21 @@
+/* =====================================================================
+   PILI Checkout — section card shells
+   Scope:   .o_address_card, #goship_delivery_method, #payment_method
+   ===================================================================== */
+
+body.o_website_sale_checkout #wrapwrap .o_address_card,
+body.o_website_sale_checkout #wrapwrap #goship_delivery_method,
+body.o_website_sale_checkout #wrapwrap #payment_method,
+body.o_website_sale_checkout #wrapwrap .s_pili_goship_address_page .pili-goship-address-main {
+    background: var(--pili-card) !important;
+    border: 1px solid #C8D0D1 !important;
+    border-radius: var(--pili-radius-lg) !important;
+    box-shadow: none !important;
+}
+
+body.o_website_sale_checkout #wrapwrap #goship_delivery_method,
+body.o_website_sale_checkout #wrapwrap #payment_method,
+body.o_website_sale_checkout #wrapwrap .s_pili_goship_address_page .pili-goship-address-main {
+    padding: var(--pili-space-6) !important;
+}
+

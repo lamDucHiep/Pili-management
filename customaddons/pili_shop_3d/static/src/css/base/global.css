@@ -1,0 +1,186 @@
+/* =====================================================================
+   PILI Base — global Bootstrap / Odoo overrides
+   Scope:   #wrapwrap buttons, forms, pagination, badges
+   ===================================================================== */
+
+:root,
+body,
+#wrapwrap {
+    --primary: #066B5A;
+    --bs-primary: #066B5A;
+    --bs-primary-rgb: 6, 107, 90;
+    --secondary: #1C2523;
+    --bs-secondary: #1C2523;
+    --bs-secondary-rgb: 28, 37, 35;
+    --accent: #C82127;
+    --bs-font-sans-serif: 'Hanken Grotesk', sans-serif;
+    --bs-body-font-family: 'Hanken Grotesk', sans-serif;
+    --o-wsale-card-border-width: 0;
+    --o-wsale-card-border-color: transparent;
+    --o-wsale-card-border-radius: 0;
+    --o-wsale-card-thumb-border-radius: 0;
+    --o-wsale-opt-border-radius: 0;
+    --bs-card-border-width: 0;
+    --bs-card-border-color: transparent;
+    --bs-card-border-radius: 0;
+    --bs-card-bg: transparent;
+}
+
+/* 1b. Force Pili green on Bootstrap utility classes.
+   Odoo's web.assets_frontend bundle declares `--bs-primary: #71639e`
+   (muted purple) and that bundle loads AFTER this file, so any selector
+   lower in the cascade wins. We re-declare the value with !important
+   on a body-rooted selector that beats Odoo's `:root` rule.
+
+   Without this, every .btn-outline-primary, .text-primary,
+   .form-check-input accent, .btn-primary, etc. renders in Odoo's
+   purple instead of Pili green.                                          */
+body {
+    --bs-primary: #066B5A !important;
+    --bs-primary-rgb: 6, 107, 90 !important;
+}
+
+/* Base Body Styles */
+body {
+    font-family: 'Hanken Grotesk', sans-serif;
+    color: #1C2523;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Libre Caslon Text', serif;
+    color: #1A1E24;
+}
+
+/* Header & Logo */
+#wrapwrap .o_header_standard .navbar-brand img,
+#wrapwrap .navbar-brand img,
+#wrapwrap .o_header_standard .o_header_logo img {
+    max-height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* 2. Buttons */
+#wrapwrap .btn-primary {
+    background-color: #066B5A;
+    border-color: #066B5A;
+    color: #ffffff;
+    border-radius: 0;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+#wrapwrap .btn-primary:hover {
+    background-color: #044A3E;
+    border-color: #044A3E;
+}
+
+/* 2b. Outline-primary button (used by "Thêm địa chỉ" on /shop/checkout).
+   Bootstrap's btn-outline-primary inherits from --bs-primary which Odoo
+   overrides to purple #71639e. We must pin the colors explicitly.        */
+#wrapwrap .btn-outline-primary,
+#wrapwrap .btn-outline-primary:link,
+#wrapwrap .btn-outline-primary:visited {
+    background-color: transparent !important;
+    border: 1.5px solid #066B5A !important;
+    border-radius: 0 !important;
+    color: #066B5A !important;
+    -webkit-text-fill-color: #066B5A !important;
+    padding: 0.55rem 1.1rem !important;
+    text-transform: uppercase !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-decoration: none !important;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+#wrapwrap .btn-outline-primary:hover,
+#wrapwrap .btn-outline-primary:focus,
+#wrapwrap .btn-outline-primary:active {
+    background-color: #066B5A !important;
+    border-color: #066B5A !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* 2c. text-primary used by loyalty card gift icon — must be Pili green,
+   not Bootstrap's link purple.                                          */
+#wrapwrap .text-primary,
+#wrapwrap .fa-gift.text-primary,
+.oe_website_sale .text-primary {
+    color: #066B5A !important;
+    -webkit-text-fill-color: #066B5A !important;
+}
+
+/* 2d. text-info used by "Care Xu" balance text — repaint as ink so the
+   checkout page does not mix teal with our warm palette.                */
+#wrapwrap .text-info,
+.oe_website_sale .text-info,
+.care-loyalty-card .text-info {
+    color: #1A1E24 !important;
+    -webkit-text-fill-color: #1A1E24 !important;
+}
+
+#wrapwrap .btn-secondary {
+    background-color: #1C2523;
+    border-color: #1C2523;
+    color: #ffffff;
+    border-radius: 0;
+}
+
+#wrapwrap .btn-secondary:hover {
+    background-color: #0F1413;
+    border-color: #0F1413;
+}
+
+/* Product grid overrides live in shop/products.css */
+
+/* 4. Badges (Sale, Out of Stock, etc.) */
+#wrapwrap .badge.text-bg-danger {
+    background-color: #C82127;
+    /* accent / sale color */
+    border-radius: 0;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    padding: 0.4em 0.8em;
+}
+
+/* 5. Pagination & Filters */
+#wrapwrap .pagination .page-item .page-link {
+    color: #1C2523;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    font-weight: 500;
+}
+
+#wrapwrap .pagination .page-item.active .page-link {
+    background-color: #066B5A;
+    color: #ffffff;
+}
+
+/* Form Inputs / Selects */
+#wrapwrap .form-select,
+#wrapwrap .form-control {
+    border-radius: 0;
+    border-color: #CCCFD7;
+}
+
+#wrapwrap .form-select:focus,
+#wrapwrap .form-control:focus {
+    border-color: #066B5A;
+    box-shadow: none;
+}
+

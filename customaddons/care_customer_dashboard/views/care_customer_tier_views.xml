@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_care_customer_tier_tree" model="ir.ui.view">
+        <field name="name">care.customer.tier.tree</field>
+        <field name="model">care.customer.tier</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="min_points"/>
+                <field name="min_spend"/>
+                <field name="default_discount_pct"/>
+                <field name="point_multiplier"/>
+                <field name="sequence"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_care_customer_tier_form" model="ir.ui.view">
+        <field name="name">care.customer.tier.form</field>
+        <field name="model">care.customer.tier</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="min_points"/>
+                        <field name="min_spend"/>
+                        <field name="default_discount_pct"/>
+                        <field name="point_multiplier"/>
+                        <field name="birthday_reward_points"/>
+                        <field name="sequence"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_care_customer_tiers" model="ir.actions.act_window">
+        <field name="name">Customer Tiers</field>
+        <field name="res_model">care.customer.tier</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

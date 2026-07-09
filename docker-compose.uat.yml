@@ -1,0 +1,37 @@
+# MAINTAINER Tuan Nguyen <tuanan@hdbankamc.com.vn>
+
+services:
+  pili-mgt-uat:
+    env_file:
+      - /home/gitlab-runner/apps/pili-mgt-uat/.pili-mgt-uat-env
+    build: .
+    restart: always
+    networks:
+      - pili-mgt-net
+    ports:
+      - "10.10.13.35:10069:8069"
+      - "10.10.13.35:10072:8072"
+    container_name: pili-mgt-uat
+    environment:
+      - USER=$DB_USER
+      - PASSWORD=$DB_PASS
+      - HOST=$DB_HOST
+      - PORT=$DB_PORT
+    volumes:
+      - "./setup:/etc/odoo:ro"
+      - "./customaddons:/mnt/extra-addons:ro"
+      - "/home/gitlab-runner/apps/pili-mgt-uat/data/filestore:/var/lib/odoo/filestore:rw"
+      - type: volume
+        source: pg18-socket
+        target: /var/run/postgresql
+        read_only: false
+    command: ["odoo", "-d", "pili_mgt_uat_20260527_2008", "--no-database-list"]
+#    command: ["odoo", "-d", "pili_mgt_uat_1", "-i", "base,cst_hide_links_on_pages,muk_web_theme,rowno_in_tree", "--load-language", "en_US,vi_VN", "--no-database-list"]
+
+networks:
+  pili-mgt-net:
+    external: true
+
+volumes:
+  pg18-socket:
+    external: true

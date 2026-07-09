@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Product Template Form View -->
+    <record id="pili_product_template_form_view_recommendations" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.recommendations</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Recommendations" name="pili_recommendations" groups="pili_recommendation.group_pili_recommendation_user">
+                    <group>
+                        <group string="Recommendation Attributes">
+                            <field name="pili_style_tag_ids" widget="many2many_tags" placeholder="Select style tags..."/>
+                            <field name="pili_color_family"/>
+                            <field name="pili_material_tag"/>
+                            <field name="pili_fit_type"/>
+                            <field name="pili_season_tag"/>
+                        </group>
+                        <group string="System Settings">
+                            <field name="pili_recommendation_priority"/>
+                            <field name="pili_exclude_from_recommendation"/>
+                            <field name="pili_embedding_dirty" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Product Style Tags Views -->
+    <record id="view_pili_product_style_tree" model="ir.ui.view">
+        <field name="name">pili.product.style.list</field>
+        <field name="model">pili.product.style</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pili_product_style" model="ir.actions.act_window">
+        <field name="name">Product Styles</field>
+        <field name="res_model">pili.product.style</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Outfit Rules Views -->
+    <record id="view_pili_outfit_rule_tree" model="ir.ui.view">
+        <field name="name">pili.outfit.rule.list</field>
+        <field name="model">pili.outfit.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="priority"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pili_outfit_rule_form" model="ir.ui.view">
+        <field name="name">pili.outfit.rule.form</field>
+        <field name="model">pili.outfit.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="e.g. Summer Casual Outfit Match"/></h1>
+                    </div>
+                    <group>
+                        <group string="General">
+                            <field name="priority"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Base Criteria (Trigger)">
+                            <group>
+                                <field name="base_category_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                <field name="base_style_ids" widget="many2many_tags"/>
+                                <field name="base_color_family"/>
+                            </group>
+                        </page>
+                        <page string="Recommended Criteria (Results)">
+                            <group>
+                                <field name="recommended_category_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                <field name="recommended_style_ids" widget="many2many_tags"/>
+                                <field name="recommended_color_family"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pili_outfit_rule" model="ir.actions.act_window">
+        <field name="name">Outfit Rules</field>
+        <field name="res_model">pili.outfit.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Recommendation Events Views -->
+    <record id="view_pili_recommendation_event_tree" model="ir.ui.view">
+        <field name="name">pili.recommendation.event.list</field>
+        <field name="model">pili.recommendation.event</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false">
+                <field name="timestamp"/>
+                <field name="partner_id"/>
+                <field name="session_key"/>
+                <field name="product_tmpl_id"/>
+                <field name="event_type"/>
+                <field name="source_screen"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pili_recommendation_event_search" model="ir.ui.view">
+        <field name="name">pili.recommendation.event.search</field>
+        <field name="model">pili.recommendation.event</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="session_key"/>
+                <field name="product_tmpl_id"/>
+                <field name="event_type"/>
+                <filter string="Views" name="filter_view" domain="[('event_type', '=', 'view')]"/>
+                <filter string="Add To Cart" name="filter_cart" domain="[('event_type', '=', 'add_to_cart')]"/>
+                <filter string="Purchases" name="filter_purchase" domain="[('event_type', '=', 'purchase')]"/>
+                <filter string="Clicks" name="filter_click" domain="[('event_type', '=', 'recommendation_click')]"/>
+                <separator/>
+                <filter string="Customer" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                <filter string="Product" name="group_product" context="{'group_by': 'product_tmpl_id'}"/>
+                <filter string="Event Type" name="group_event_type" context="{'group_by': 'event_type'}"/>
+                <filter string="Date" name="group_date" context="{'group_by': 'timestamp:day'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pili_recommendation_event" model="ir.actions.act_window">
+        <field name="name">Interaction Events</field>
+        <field name="res_model">pili.recommendation.event</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="view_pili_recommendation_event_search"/>
+    </record>
+
+    <!-- Recommendation Feedback Views -->
+    <record id="view_pili_recommendation_feedback_tree" model="ir.ui.view">
+        <field name="name">pili.recommendation.feedback.list</field>
+        <field name="model">pili.recommendation.feedback</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false">
+                <field name="timestamp"/>
+                <field name="partner_id"/>
+                <field name="session_key"/>
+                <field name="product_tmpl_id"/>
+                <field name="feedback_type"/>
+                <field name="context"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_pili_recommendation_feedback" model="ir.actions.act_window">
+        <field name="name">Recommendation Feedback</field>
+        <field name="res_model">pili.recommendation.feedback</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Menus: dùng record syntax để group_ids được ghi đè khi upgrade -->
+
+    <!-- Root: chỉ user group (manager kế thừa user) -->
+    <menuitem id="menu_pili_recommendation_root"
+              name="Recommendations"
+              groups="pili_recommendation.group_pili_recommendation_user"
+              web_icon="pili_recommendation,static/description/icon.svg"
+              sequence="55"/>
+
+    <!-- Dashboard, Events, Feedback: chỉ user group -->
+    <record id="menu_pili_recommendation_dashboard" model="ir.ui.menu">
+        <field name="name">Dashboard</field>
+        <field name="parent_id" ref="menu_pili_recommendation_root"/>
+        <field name="sequence">5</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_pili_recommendation_user')])]"/>
+    </record>
+
+    <record id="menu_pili_recommendation_events" model="ir.ui.menu">
+        <field name="name">Interaction Events</field>
+        <field name="parent_id" ref="menu_pili_recommendation_root"/>
+        <field name="action" ref="action_pili_recommendation_event"/>
+        <field name="sequence">10</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_pili_recommendation_user')])]"/>
+    </record>
+
+    <record id="menu_pili_recommendation_feedback" model="ir.ui.menu">
+        <field name="name">User Feedback</field>
+        <field name="parent_id" ref="menu_pili_recommendation_root"/>
+        <field name="action" ref="action_pili_recommendation_feedback"/>
+        <field name="sequence">15</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_pili_recommendation_user')])]"/>
+    </record>
+
+    <!-- Configuration: chỉ manager -->
+    <record id="menu_pili_recommendation_config" model="ir.ui.menu">
+        <field name="name">Configuration</field>
+        <field name="parent_id" ref="menu_pili_recommendation_root"/>
+        <field name="sequence">100</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_pili_recommendation_manager')])]"/>
+    </record>
+
+    <!-- Product Styles, Outfit Rules: chỉ manager -->
+    <record id="menu_pili_recommendation_styles" model="ir.ui.menu">
+        <field name="name">Product Styles</field>
+        <field name="parent_id" ref="menu_pili_recommendation_config"/>
+        <field name="action" ref="action_pili_product_style"/>
+        <field name="sequence">5</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_pili_recommendation_manager')])]"/>
+    </record>
+
+    <record id="menu_pili_recommendation_outfit_rules" model="ir.ui.menu">
+        <field name="name">Outfit Rules</field>
+        <field name="parent_id" ref="menu_pili_recommendation_config"/>
+        <field name="action" ref="action_pili_outfit_rule"/>
+        <field name="sequence">10</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_pili_recommendation_manager')])]"/>
+    </record>
+</odoo>

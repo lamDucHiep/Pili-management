@@ -1,0 +1,175 @@
+/* Cache-busting checkout address overrides for the GoShip page. */
+.s_pili_goship_address_page {
+    color: var(--pili-ink, #0F1414);
+    padding: 0 !important;
+    width: 100%;
+}
+
+.s_pili_goship_address_page .pili-goship-address-main {
+    background: var(--pili-card, #FFFFFF);
+    border: 1px solid var(--pili-border, #E8E2D5);
+    border-radius: var(--pili-radius-md, 4px);
+    padding: clamp(20px, 3vw, 32px);
+    width: 100%;
+}
+
+.s_pili_goship_address_page .pili-goship-address-heading {
+    border-bottom: 1px solid var(--pili-border, #E8E2D5);
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+}
+
+.s_pili_goship_address_page .pili-goship-address-kicker {
+    color: var(--pili-forest, #1B4D3E);
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif);
+    font-size: var(--pili-text-xs, 12px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+}
+
+.s_pili_goship_address_page .pili-goship-address-main h1 {
+    color: var(--pili-ink, #0F1414);
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif);
+    font-size: clamp(24px, 2.2vw, 32px);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.18;
+    margin: 0;
+}
+
+.s_pili_goship_address_page .pili-goship-address-form {
+    margin: 0;
+}
+
+.s_pili_goship_address_page .pili-goship-address-fields > .w-100,
+.s_pili_goship_address_page #company_name_div,
+.s_pili_goship_address_page #div_vat,
+.s_pili_goship_address_page #div_country,
+.s_pili_goship_address_page #div_city,
+.s_pili_goship_address_page #div_zip,
+.s_pili_goship_address_page #div_street2,
+.s_pili_goship_address_page .pili-goship-address-side,
+.s_pili_goship_address_page .pili-goship-address-note {
+    display: none !important;
+}
+
+.s_pili_goship_address_page .pili-goship-address-shell {
+    display: block !important;
+}
+
+.s_pili_goship_address_page #div_name { order: 1; }
+.s_pili_goship_address_page #div_phone { order: 2; }
+.s_pili_goship_address_page #div_email { order: 3; }
+.s_pili_goship_address_page #div_state { order: 4; }
+.s_pili_goship_address_page #div_district { order: 5; }
+.s_pili_goship_address_page #div_ward { order: 6; }
+.s_pili_goship_address_page #div_street { order: 7; }
+
+.s_pili_goship_address_page #div_street,
+.s_pili_goship_address_page #div_name {
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+.s_pili_goship_address_page #div_email,
+.s_pili_goship_address_page #div_phone {
+    flex: 0 0 auto;
+    width: 50%;
+}
+
+.s_pili_goship_address_page #div_state,
+.s_pili_goship_address_page #div_district,
+.s_pili_goship_address_page #div_ward {
+    flex: 0 0 auto;
+    width: 33.333333%;
+}
+
+.s_pili_goship_address_page .col-form-label {
+    color: var(--pili-ink-soft, #2A2E2C);
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif);
+    font-size: var(--pili-text-sm, 14px);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.s_pili_goship_address_page .form-control,
+.s_pili_goship_address_page .form-select {
+    background-color: #FFFFFF;
+    border: 1px solid var(--pili-border, #D9D4CA);
+    border-radius: var(--pili-radius-sm, 2px);
+    color: var(--pili-ink, #0F1414);
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif);
+    font-size: var(--pili-text-md, 15px);
+    min-height: 48px;
+}
+
+.s_pili_goship_address_page .form-control:focus,
+.s_pili_goship_address_page .form-select:focus {
+    border-color: var(--pili-forest, #1B4D3E);
+    box-shadow: 0 0 0 3px rgba(27, 77, 62, 0.12);
+}
+
+.s_pili_goship_address_page .pili-goship-address-actions {
+    align-items: center;
+    border-top: 1px solid var(--pili-border, #E8E2D5);
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 28px;
+    padding-top: 22px;
+}
+
+.s_pili_goship_address_page .pili-goship-address-actions .btn {
+    border-radius: var(--pili-radius-sm, 2px);
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif);
+    font-size: var(--pili-text-sm, 14px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    min-height: 46px;
+    padding: 0 22px;
+    text-transform: uppercase;
+}
+
+.s_pili_goship_address_page .pili-goship-address-actions .btn-primary {
+    background-color: var(--pili-forest, #1B4D3E);
+    border-color: var(--pili-forest, #1B4D3E);
+}
+
+.s_pili_goship_address_page .pili-goship-address-actions .btn-outline-secondary {
+    background-color: transparent;
+    border-color: var(--pili-border, #D9D4CA);
+    color: var(--pili-stone, #6B6660);
+}
+
+@media (max-width: 991.98px) {
+    .s_pili_goship_address_page #div_state,
+    .s_pili_goship_address_page #div_district,
+    .s_pili_goship_address_page #div_ward {
+        width: 100%;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .s_pili_goship_address_page .pili-goship-address-main {
+        padding: 18px 14px;
+    }
+
+    .s_pili_goship_address_page #div_email,
+    .s_pili_goship_address_page #div_phone,
+    .s_pili_goship_address_page #div_state,
+    .s_pili_goship_address_page #div_district,
+    .s_pili_goship_address_page #div_ward {
+        width: 100%;
+    }
+
+    .s_pili_goship_address_page .pili-goship-address-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .s_pili_goship_address_page .pili-goship-address-actions .btn {
+        width: 100%;
+    }
+}

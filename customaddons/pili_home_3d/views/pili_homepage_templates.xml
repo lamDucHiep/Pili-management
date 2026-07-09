@@ -1,0 +1,597 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pili_homepage_assets" inherit_id="website.layout" name="PILI homepage assets">
+        <xpath expr="//head" position="inside">
+            <t t-if="main_object and main_object._name == 'website.page' and main_object.url == '/'">
+                <t t-call-assets="pili_home_3d.assets_homepage"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="pili_homepage" inherit_id="website.homepage" name="Trang chủ PILI 3D" active="False">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="pili-home-page">
+<div class="loader" aria-hidden="true">
+      <div class="loader-inner">
+        <div class="loader-word">PILI<br />bộ sưu tập mới</div>
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+
+    <section class="door-intro" aria-hidden="true">
+      <div class="door-track">
+        <div class="door-panel door-panel-left">
+          <span class="door-handle"></span>
+        </div>
+        <div class="door-panel door-panel-right">
+          <span class="door-handle"></span>
+        </div>
+      </div>
+      <div class="door-seam"></div>
+      <div class="door-logo">
+        <img class="door-logo-mark" src="/pili_home_3d/static/src/img/pili-fashion.png" alt="" />
+        <span class="door-logo-word">PILI</span>
+      </div>
+      <div class="door-hint">Cuộn để khám phá</div>
+    </section>
+
+    <div class="depth-veil" aria-hidden="true"></div>
+    <div class="noise"></div>
+
+    <header class="topbar">
+      <a class="brand-mark" href="#hero" aria-label="Trang chủ PILI">
+        <img class="brand-orbit" src="/pili_home_3d/static/src/img/pili-fashion.png" alt="" />
+        <span>PILI</span>
+      </a>
+      <nav class="nav-pill" aria-label="Điều hướng chính">
+        <a href="#collection">Bộ sưu tập</a>
+        <a href="#story">Câu chuyện</a>
+        <a href="#highlight">Lookbook</a>
+        <a href="#cta">Nhận tin</a>
+        <a class="nav-shop" href="/shop">Mua sắm</a>
+      </nav>
+    </header>
+
+    <div class="progress" aria-hidden="true">
+      <span>00</span>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <span>100</span>
+    </div>
+
+    <div class="section-rail" aria-hidden="true">
+      <div class="section-rail-track">
+        <div class="section-rail-fill"></div>
+      </div>
+      <span class="section-rail-tick" style="--tick: 0.08"></span>
+      <span class="section-rail-tick" style="--tick: 0.24"></span>
+      <span class="section-rail-tick" style="--tick: 0.42"></span>
+      <span class="section-rail-tick" style="--tick: 0.6"></span>
+      <span class="section-rail-tick" style="--tick: 0.78"></span>
+      <div class="section-rail-marker">
+        <span class="section-rail-label">Ra mắt</span>
+      </div>
+    </div>
+
+    <div class="shell">
+      <main>
+        <section class="section hero" id="hero">
+          <div class="hero-photo-stack" aria-hidden="true">
+            <img
+              class="hero-photo hero-photo-a"
+              src="/pili_home_3d/static/src/img/anh1.png"
+              alt=""
+            />
+            <img
+              class="hero-photo hero-photo-b"
+              src="/pili_home_3d/static/src/img/anh2.png"
+              alt=""
+            />
+          </div>
+          <div class="hero-layers" aria-hidden="true">
+            <div class="float-label label-a" data-depth="22">
+              <b>Áo thun boxy</b> Dáng rộng vừa đủ, mặc riêng hay phối lớp đều gọn.
+            </div>
+            <div class="float-label label-b" data-depth="-18">
+              <b>Quần ống rộng</b> Thoải mái khi di chuyển, vẫn giữ dáng chỉn chu.
+            </div>
+            <div class="float-label label-c" data-depth="12">
+              <b>Bản phối pickleball</b> Nhẹ nhàng, năng động, hợp cả trên sân lẫn xuống phố.
+            </div>
+          </div>
+          <div class="hero-atmosphere" aria-hidden="true">
+            <span>COURT TO STREET</span>
+            <i></i>
+          </div>
+          <div class="hero-copy">
+            <span class="eyebrow reveal"
+              ><span class="pulse-dot"></span> Mới từ PILI</span
+            >
+            <h1 class="reveal">Bền cho vận động, chất cho cuộc sống!</h1>
+            <p class="hero-sub reveal">
+              Những thiết kế dễ mặc, dễ phối và đủ nổi bật để theo bạn từ buổi học,
+              buổi làm đến một cuộc hẹn bất chợt.
+            </p>
+            <div class="hero-actions reveal">
+              <a class="btn btn-primary" href="/shop"
+                ><strong>Mua sắm ngay</strong></a
+              >
+              <a class="btn btn-secondary" href="#story"
+                ><strong>Xem cách phối</strong></a
+              >
+            </div>
+          </div>
+          <div class="scroll-cue" aria-hidden="true">
+            <span>Cuộn</span>
+            <span class="scroll-line"></span>
+          </div>
+        </section>
+
+        <section class="section collection" id="collection">
+          <div>
+            <span class="section-kicker reveal">Bộ sưu tập nổi bật</span>
+            <h2 class="reveal">Dễ mặc, dễ phối, vẫn có điểm nhấn.</h2>
+            <p class="lead reveal">
+              Áo khoác nhẹ, basic tôn dáng và phụ kiện nổi màu được chọn để bạn phối
+              nhanh mỗi ngày mà tổng thể vẫn có gu.
+            </p>
+          </div>
+          <div class="ops-slider reveal" data-active="0" aria-label="Thanh trượt sản phẩm parallax">
+            <div class="ops-stage" tabindex="0" aria-live="polite">
+              <div class="ops-bg-orbit"></div>
+              <article class="ops-slide is-active" data-ops-slide="0">
+                <div class="ops-object-wrap">
+                  <img class="ops-object" src="/pili_home_3d/static/src/img/OPS1.png" alt="Sản phẩm thời trang Orbital Shell" />
+                </div>
+                <div class="ops-copy">
+                  <small>Áo khoác</small>
+                  <h3>Orbital Shell</h3>
+                  <p>Nhẹ, form gọn, thêm điểm nhấn cho set đồ thường ngày.</p>
+                </div>
+              </article>
+              <article class="ops-slide is-next" data-ops-slide="1">
+                <div class="ops-object-wrap">
+                  <img class="ops-object" src="/pili_home_3d/static/src/img/OPS2.png" alt="Sản phẩm thời trang Flux Runner" />
+                </div>
+                <div class="ops-copy">
+                  <small>Giày</small>
+                  <h3>Flux Runner</h3>
+                  <p>Dáng thể thao gọn gàng, hợp cả đi chơi lẫn dạo phố.</p>
+                </div>
+              </article>
+              <article class="ops-slide is-prev" data-ops-slide="2">
+                <div class="ops-object-wrap">
+                  <img class="ops-object" src="/pili_home_3d/static/src/img/OPS3.png" alt="Sản phẩm thời trang Contour Set" />
+                </div>
+                <div class="ops-copy">
+                  <small>Set đồ</small>
+                  <h3>Contour Set</h3>
+                  <p>Đường cắt tối giản, co giãn thoải mái, dễ phối nhiều kiểu.</p>
+                </div>
+              </article>
+            </div>
+            <div class="ops-controls" aria-label="Điều khiển thanh trượt">
+              <button class="ops-arrow ops-prev" type="button" aria-label="Sản phẩm trước">&lt;</button>
+              <div class="ops-dots" role="tablist" aria-label="Chọn sản phẩm">
+                <button class="ops-dot is-active" type="button" aria-label="Hiển thị Orbital Shell" aria-pressed="true" data-ops-dot="0"></button>
+                <button class="ops-dot" type="button" aria-label="Hiển thị Flux Runner" aria-pressed="false" data-ops-dot="1"></button>
+                <button class="ops-dot" type="button" aria-label="Hiển thị Contour Set" aria-pressed="false" data-ops-dot="2"></button>
+              </div>
+              <div class="ops-progress" aria-hidden="true"><span></span></div>
+              <button class="ops-arrow ops-next" type="button" aria-label="Sản phẩm tiếp theo">&gt;</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="floating-look-wrap" aria-label="Look pickleball PILI">
+          <div class="floating-look-note">
+            <span>Bản phối pickleball</span>
+            <h3>Trắng gọn, xanh mát, sẵn sàng ra sân.</h3>
+            <p class="lead">
+              Một bản phối thể thao thanh lịch, đủ thoải mái để vận động và vẫn đẹp
+              khi đi cà phê sau trận.
+            </p>
+          </div>
+          <img
+            class="floating-look"
+            src="/pili_home_3d/static/src/img/anh3.png"
+            alt="Người mẫu PILI mặc trang phục pickleball màu trắng và cầm vợt"
+          />
+        </section>
+
+        <section class="story" id="story">
+          <div class="story-pin">
+            <div class="story-copy">
+              <span class="section-kicker reveal">Câu chuyện thương hiệu</span>
+              <h2 class="reveal">Đẹp nhất là khi bạn thấy mình tự tin.</h2>
+              <p class="lead reveal">
+                PILI bắt đầu từ những món đồ bạn có thể mặc lại nhiều lần: phom gọn,
+                màu tươi, dễ phối và không làm bạn phải suy nghĩ quá lâu trước tủ đồ.
+              </p>
+            </div>
+            <div class="story-stack" aria-label="Hình ảnh chiến dịch PILI xếp lớp">
+              <figure class="story-frame frame-one">
+                <img
+                  src="/pili_home_3d/static/src/img/story-frame-one.jpg"
+                  alt="Người mẫu thời trang trong trang phục tạo khối tại studio tối giản"
+                />
+              </figure>
+              <figure class="story-frame frame-two">
+                <img
+                  src="/pili_home_3d/static/src/img/story-frame-two.jpg"
+                  alt="Cận cảnh styling thời trang thanh lịch trong ánh sáng ấm"
+                />
+              </figure>
+              <figure class="story-frame frame-three">
+                <img
+                  src="/pili_home_3d/static/src/img/story-frame-three.jpg"
+                  alt="Giá treo thời trang được tuyển chọn với các thiết kế cao cấp"
+                />
+              </figure>
+              <div class="glass-stat">
+                <span
+                  >Mặc lên thấy hợp, nhìn vào thấy vui.</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section highlight" id="highlight">
+          <div>
+            <span class="mega-word" aria-hidden="true">LOOK</span>
+            <span class="section-kicker reveal">Điểm nhấn lookbook</span>
+            <h2 class="reveal">Một áo khoác, nhiều kiểu mặc.</h2>
+            <p class="lead reveal">
+              Khoác ngoài áo croptop, phối với denim ống rộng, hoặc cân bằng một chiếc
+              váy mềm. Chỉ cần đổi cách phối, cảm giác đã khác.
+            </p>
+          </div>
+          <aside class="feature-panel reveal">
+            <h3>Áo khoác PILI City</h3>
+            <p class="lead">
+              Chiếc áo khoác nhẹ cho ngày nhiều lịch, thời tiết hơi se và những bộ đồ
+              cần thêm một điểm nhấn.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <strong>Chất liệu</strong><span>nylon pha nhẹ</span>
+              </li>
+              <li>
+                <strong>Dáng</strong><span>rộng vừa, lửng nhẹ, dễ phối lớp</span>
+              </li>
+              <li>
+                <strong>Màu sắc</strong
+                ><span>hồng, xanh aqua, xanh lime và tím nhạt</span>
+              </li>
+              <li>
+                <strong>Phối cùng</strong
+                ><span>denim, chân váy, quần cargo hoặc váy liền</span>
+              </li>
+            </ul>
+          </aside>
+        </section>
+
+        <section class="section cta" id="cta">
+          <div class="cta-box reveal">
+            <span class="section-kicker">PILI club</span>
+            <h2>Đừng bỏ lỡ mẫu mới.</h2>
+            <p class="lead" style="margin-inline: auto">
+              Để lại email để nhận thông tin sản phẩm mới, gợi ý phối đồ và các màu
+              ra mắt số lượng ít từ PILI.
+            </p>
+            <form class="email-form">
+              <input
+                type="email"
+                aria-label="Email"
+                placeholder="yourname@email.com"
+              />
+              <button class="btn btn-primary" type="submit">
+                <strong>Nhận thông tin mới</strong>
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+            </div>
+        </xpath>
+    </template>
+    <template id="pili_homepage_document" name="Trang chủ PILI">
+        <t t-call="website.layout" pageName.f="homepage">
+<div id="wrap" class="pili-home-page">
+<div class="loader" aria-hidden="true">
+      <div class="loader-inner">
+        <div class="loader-word">PILI<br />bộ sưu tập mới</div>
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+
+    <section class="door-intro" aria-hidden="true">
+      <div class="door-track">
+        <div class="door-panel door-panel-left">
+          <span class="door-handle"></span>
+        </div>
+        <div class="door-panel door-panel-right">
+          <span class="door-handle"></span>
+        </div>
+      </div>
+      <div class="door-seam"></div>
+      <div class="door-logo">
+        <img class="door-logo-mark" src="/pili_home_3d/static/src/img/pili-fashion.png" alt="" />
+        <span class="door-logo-word">PILI</span>
+      </div>
+      <div class="door-hint">Cuộn để khám phá</div>
+    </section>
+
+    <div class="depth-veil" aria-hidden="true"></div>
+    <div class="noise"></div>
+
+    <header class="topbar">
+      <a class="brand-mark" href="#hero" aria-label="Trang chủ PILI">
+        <img class="brand-orbit" src="/pili_home_3d/static/src/img/pili-fashion.png" alt="" />
+        <span>PILI</span>
+      </a>
+      <nav class="nav-pill" aria-label="Điều hướng chính">
+        <a href="#collection">Bộ sưu tập</a>
+        <a href="#story">Câu chuyện</a>
+        <a href="#highlight">Lookbook</a>
+        <a href="#cta">Nhận tin</a>
+        <a class="nav-shop" href="/shop">Mua sắm</a>
+      </nav>
+    </header>
+
+    <div class="progress" aria-hidden="true">
+      <span>00</span>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <span>100</span>
+    </div>
+
+    <div class="section-rail" aria-hidden="true">
+      <div class="section-rail-track">
+        <div class="section-rail-fill"></div>
+      </div>
+      <span class="section-rail-tick" style="--tick: 0.08"></span>
+      <span class="section-rail-tick" style="--tick: 0.24"></span>
+      <span class="section-rail-tick" style="--tick: 0.42"></span>
+      <span class="section-rail-tick" style="--tick: 0.6"></span>
+      <span class="section-rail-tick" style="--tick: 0.78"></span>
+      <div class="section-rail-marker">
+        <span class="section-rail-label">Ra mắt</span>
+      </div>
+    </div>
+
+    <div class="shell">
+      <main>
+        <section class="section hero" id="hero">
+          <div class="hero-photo-stack" aria-hidden="true">
+            <img
+              class="hero-photo hero-photo-a"
+              src="/pili_home_3d/static/src/img/anh1.png"
+              alt=""
+            />
+            <img
+              class="hero-photo hero-photo-b"
+              src="/pili_home_3d/static/src/img/anh2.png"
+              alt=""
+            />
+          </div>
+          <div class="hero-layers" aria-hidden="true">
+            <div class="float-label label-a" data-depth="22">
+              <b>Áo thun boxy</b> Dáng rộng vừa đủ, mặc riêng hay phối lớp đều gọn.
+            </div>
+            <div class="float-label label-b" data-depth="-18">
+              <b>Quần ống rộng</b> Thoải mái khi di chuyển, vẫn giữ dáng chỉn chu.
+            </div>
+            <div class="float-label label-c" data-depth="12">
+              <b>Bản phối pickleball</b> Nhẹ nhàng, năng động, hợp cả trên sân lẫn xuống phố.
+            </div>
+          </div>
+          <div class="hero-atmosphere" aria-hidden="true">
+            <span>COURT TO STREET</span>
+            <i></i>
+          </div>
+          <div class="hero-copy">
+            <span class="eyebrow reveal"
+              ><span class="pulse-dot"></span> Mới từ PILI</span
+            >
+            <h1 class="reveal">Bền cho vận động, chất cho cuộc sống!</h1>
+            <p class="hero-sub reveal">
+              Những thiết kế dễ mặc, dễ phối và đủ nổi bật để theo bạn từ buổi học,
+              buổi làm đến một cuộc hẹn bất chợt.
+            </p>
+            <div class="hero-actions reveal">
+              <a class="btn btn-primary" href="/shop"
+                ><strong>Mua sắm ngay</strong></a
+              >
+              <a class="btn btn-secondary" href="#story"
+                ><strong>Xem cách phối</strong></a
+              >
+            </div>
+          </div>
+          <div class="scroll-cue" aria-hidden="true">
+            <span>Cuộn</span>
+            <span class="scroll-line"></span>
+          </div>
+        </section>
+
+        <section class="section collection" id="collection">
+          <div>
+            <span class="section-kicker reveal">Bộ sưu tập nổi bật</span>
+            <h2 class="reveal">Dễ mặc, dễ phối, vẫn có điểm nhấn.</h2>
+            <p class="lead reveal">
+              Áo khoác nhẹ, basic tôn dáng và phụ kiện nổi màu được chọn để bạn phối
+              nhanh mỗi ngày mà tổng thể vẫn có gu.
+            </p>
+          </div>
+          <div class="ops-slider reveal" data-active="0" aria-label="Thanh trượt sản phẩm parallax">
+            <div class="ops-stage" tabindex="0" aria-live="polite">
+              <div class="ops-bg-orbit"></div>
+              <article class="ops-slide is-active" data-ops-slide="0">
+                <div class="ops-object-wrap">
+                  <img class="ops-object" src="/pili_home_3d/static/src/img/OPS1.png" alt="Sản phẩm thời trang Orbital Shell" />
+                </div>
+                <div class="ops-copy">
+                  <small>Áo khoác</small>
+                  <h3>Orbital Shell</h3>
+                  <p>Nhẹ, phom gọn, thêm điểm nhấn cho set đồ thường ngày.</p>
+                </div>
+              </article>
+              <article class="ops-slide is-next" data-ops-slide="1">
+                <div class="ops-object-wrap">
+                  <img class="ops-object" src="/pili_home_3d/static/src/img/OPS2.png" alt="Sản phẩm thời trang Flux Runner" />
+                </div>
+                <div class="ops-copy">
+                  <small>Giày</small>
+                  <h3>Flux Runner</h3>
+                  <p>Dáng thể thao gọn gàng, hợp cả đi chơi lẫn dạo phố.</p>
+                </div>
+              </article>
+              <article class="ops-slide is-prev" data-ops-slide="2">
+                <div class="ops-object-wrap">
+                  <img class="ops-object" src="/pili_home_3d/static/src/img/OPS3.png" alt="Sản phẩm thời trang Contour Set" />
+                </div>
+                <div class="ops-copy">
+                  <small>Set đồ</small>
+                  <h3>Contour Set</h3>
+                  <p>Đường cắt tối giản, co giãn thoải mái, dễ phối nhiều kiểu.</p>
+                </div>
+              </article>
+            </div>
+            <div class="ops-controls" aria-label="Điều khiển thanh trượt">
+              <button class="ops-arrow ops-prev" type="button" aria-label="Sản phẩm trước">&lt;</button>
+              <div class="ops-dots" role="tablist" aria-label="Chọn sản phẩm">
+                <button class="ops-dot is-active" type="button" aria-label="Hiển thị Orbital Shell" aria-pressed="true" data-ops-dot="0"></button>
+                <button class="ops-dot" type="button" aria-label="Hiển thị Flux Runner" aria-pressed="false" data-ops-dot="1"></button>
+                <button class="ops-dot" type="button" aria-label="Hiển thị Contour Set" aria-pressed="false" data-ops-dot="2"></button>
+              </div>
+              <div class="ops-progress" aria-hidden="true"><span></span></div>
+              <button class="ops-arrow ops-next" type="button" aria-label="Sản phẩm tiếp theo">&gt;</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="floating-look-wrap" aria-label="Look pickleball PILI">
+          <div class="floating-look-note">
+            <span>Bản phối pickleball</span>
+            <h3>Trắng gọn, xanh mát, sẵn sàng ra sân.</h3>
+            <p class="lead">
+              Một bản phối thể thao thanh lịch, đủ thoải mái để vận động và vẫn đẹp
+              khi đi cà phê sau trận.
+            </p>
+          </div>
+          <img
+            class="floating-look"
+            src="/pili_home_3d/static/src/img/anh3.png"
+            alt="Người mẫu PILI mặc trang phục pickleball màu trắng và cầm vợt"
+          />
+        </section>
+
+        <section class="story" id="story">
+          <div class="story-pin">
+            <div class="story-copy">
+              <span class="section-kicker reveal">Câu chuyện thương hiệu</span>
+              <h2 class="reveal">Đẹp nhất là khi bạn thấy mình tự tin.</h2>
+              <p class="lead reveal">
+                PILI bắt đầu từ những món đồ bạn có thể mặc lại nhiều lần: phom gọn,
+                màu tươi, dễ phối và không làm bạn phải suy nghĩ quá lâu trước tủ đồ.
+              </p>
+            </div>
+            <div class="story-stack" aria-label="Hình ảnh chiến dịch PILI xếp lớp">
+              <figure class="story-frame frame-one">
+                <img
+                  src="/pili_home_3d/static/src/img/story-frame-one.jpg"
+                  alt="Người mẫu thời trang trong trang phục tạo khối tại studio tối giản"
+                />
+              </figure>
+              <figure class="story-frame frame-two">
+                <img
+                  src="/pili_home_3d/static/src/img/story-frame-two.jpg"
+                  alt="Cận cảnh styling thời trang thanh lịch trong ánh sáng ấm"
+                />
+              </figure>
+              <figure class="story-frame frame-three">
+                <img
+                  src="/pili_home_3d/static/src/img/story-frame-three.jpg"
+                  alt="Giá treo thời trang được tuyển chọn với các thiết kế cao cấp"
+                />
+              </figure>
+              <div class="glass-stat">
+                <span
+                  >Mặc lên thấy hợp, nhìn vào thấy vui.</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section highlight" id="highlight">
+          <div>
+            <span class="mega-word" aria-hidden="true">LOOK</span>
+            <span class="section-kicker reveal">Điểm nhấn lookbook</span>
+            <h2 class="reveal">Một áo khoác, nhiều kiểu mặc.</h2>
+            <p class="lead reveal">
+              Khoác ngoài áo croptop, phối với denim ống rộng, hoặc cân bằng một chiếc
+              váy mềm. Chỉ cần đổi cách phối, cảm giác đã khác.
+            </p>
+          </div>
+          <aside class="feature-panel reveal">
+            <h3>Áo khoác PILI City</h3>
+            <p class="lead">
+              Chiếc áo khoác nhẹ cho ngày nhiều lịch, thời tiết hơi se và những bộ đồ
+              cần thêm một điểm nhấn.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <strong>Chất liệu</strong><span>nylon pha nhẹ</span>
+              </li>
+              <li>
+                <strong>Dáng</strong><span>rộng vừa, lửng nhẹ, dễ phối lớp</span>
+              </li>
+              <li>
+                <strong>Màu sắc</strong
+                ><span>hồng, xanh aqua, xanh lime và tím nhạt</span>
+              </li>
+              <li>
+                <strong>Phối cùng</strong
+                ><span>denim, chân váy, quần cargo hoặc váy liền</span>
+              </li>
+            </ul>
+          </aside>
+        </section>
+
+        <section class="section cta" id="cta">
+          <div class="cta-box reveal">
+            <span class="section-kicker">PILI club</span>
+            <h2>Đừng bỏ lỡ mẫu mới.</h2>
+            <p class="lead" style="margin-inline: auto">
+              Để lại email để nhận thông tin sản phẩm mới, gợi ý phối đồ và các màu
+              ra mắt số lượng ít từ PILI.
+            </p>
+            <form class="email-form">
+              <input
+                type="email"
+                aria-label="Email"
+                placeholder="yourname@email.com"
+              />
+              <button class="btn btn-primary" type="submit">
+                <strong>Nhận thông tin mới</strong>
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+            </div>
+        </t>
+    </template>
+
+    <record id="pili_homepage_page" model="website.page" forcecreate="True">
+        <field name="name">Trang chủ PILI</field>
+        <field name="url">/</field>
+        <field name="view_id" ref="pili_home_3d.pili_homepage_document"/>
+        <field name="is_published">True</field>
+        <field name="header_visible">False</field>
+        <field name="footer_visible">False</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_groups_form_inherit_pili_warehouse" model="ir.ui.view">
+        <field name="name">res.groups.form.inherit.pili.warehouse</field>
+        <field name="model">res.groups</field>
+        <field name="inherit_id" ref="base.view_groups_form"/>
+        <field name="arch" type="xml">
+            <!--
+                We inject a new tab into the notebook to isolate the
+                Warehouse scope configuration from standard Odoo permissions.
+            -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Warehouse Scopes" name="warehouse_scopes_tab">
+                    <group string="Data Access Scopes">
+                        <field name="pili_allowed_warehouse_ids"
+                               widget="many2many_tags"
+                               options="{'no_create': True}"
+                               placeholder="Select warehouses linked to this role..."
+                               context="{'hide_warehouse': False}"/>
+                    </group>
+                    <p class="text-muted">
+                        Users assigned to this group will automatically gain access to
+                        the warehouses selected above in all inventory-related models.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_groups_list_inherit_pili_warehouse" model="ir.ui.view">
+        <field name="name">res.groups.list.inherit.pili.warehouse</field>
+        <field name="model">res.groups</field>
+        <field name="inherit_id" ref="base.view_groups_list"/>
+        <field name="arch" type="xml">
+            <field name="implied_by_ids" position="after">
+                <field name="pili_allowed_warehouse_ids" optional="hide" widget="many2many_tags" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

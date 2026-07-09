@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_shopee_category_list" model="ir.ui.view">
+        <field name="name">shopee.category.list</field>
+        <field name="model">shopee.category</field>
+        <field name="arch" type="xml">
+            <list string="Shopee Categories">
+                <field name="account_id"/>
+                <field name="complete_name"/>
+                <field name="shopee_category_id"/>
+                <field name="parent_shopee_category_id"/>
+                <field name="is_leaf"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_shopee_category_form" model="ir.ui.view">
+        <field name="name">shopee.category.form</field>
+        <field name="model">shopee.category</field>
+        <field name="arch" type="xml">
+            <form string="Shopee Category">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="account_id"/>
+                            <field name="name"/>
+                            <field name="complete_name"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="shopee_category_id"/>
+                            <field name="parent_id"/>
+                            <field name="parent_shopee_category_id"/>
+                            <field name="is_leaf"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Requirements">
+                            <group>
+                                <field name="metadata_synced_at"/>
+                                <field name="weight_mandatory"/>
+                                <field name="dimension_mandatory"/>
+                                <field name="brand_mandatory"/>
+                                <field name="gtin_validation_rule"/>
+                                <field name="pre_order_min_days"/>
+                                <field name="pre_order_max_days"/>
+                                <field name="size_chart_mandatory"/>
+                                <field name="support_image_size_chart"/>
+                                <field name="support_template_size_chart"/>
+                            </group>
+                            <group col="1">
+                                <button name="action_sync_requirements" string="Sync Requirements" type="object" class="btn-primary"/>
+                            </group>
+                        </page>
+                        <page string="Attributes">
+                            <field name="attribute_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="shopee_attribute_id"/>
+                                    <field name="mandatory"/>
+                                    <field name="input_type" optional="show"/>
+                                    <field name="dependency_path" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Brands">
+                            <field name="brand_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="shopee_brand_id"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Size Charts">
+                            <field name="size_chart_template_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="shopee_size_chart_id"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_shopee_category_search" model="ir.ui.view">
+        <field name="name">shopee.category.search</field>
+        <field name="model">shopee.category</field>
+        <field name="arch" type="xml">
+            <search string="Shopee Categories">
+                <field name="account_id"/>
+                <field name="complete_name"/>
+                <field name="shopee_category_id"/>
+                <filter name="leaf" string="Leaf Categories" domain="[('is_leaf','=',True)]"/>
+                <filter name="active" string="Active" domain="[('active','=',True)]"/>
+                <filter name="group_account" string="Group by Account" context="{'group_by':'account_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_shopee_category" model="ir.actions.act_window">
+        <field name="name">Categories</field>
+        <field name="res_model">shopee.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+</odoo>

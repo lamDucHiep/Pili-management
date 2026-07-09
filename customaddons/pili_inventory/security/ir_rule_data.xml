@@ -1,0 +1,61 @@
+<odoo>
+    <data noupdate="1">
+        <!-- A. Warehouse Visibility -->
+        <record id="rule_pili_warehouse_visibility" model="ir.rule">
+            <field name="name">Pili: Restricted Warehouse List</field>
+            <field name="model_id" ref="stock.model_stock_warehouse"/>
+            <field name="domain_force">[('id', 'in', user.pili_warehouse_ids.ids)]</field>
+            <field name="groups" eval="[(4, ref('pili_inventory.stockkeeper_group'))]"/>
+        </record>
+
+        <!-- B. Location Visibility (WH Internal + All Virtual) -->
+        <record id="rule_pili_location_visibility" model="ir.rule">
+            <field name="name">Pili: Restricted Locations</field>
+            <field name="model_id" ref="stock.model_stock_location"/>
+            <field name="domain_force">
+                ['|', ('warehouse_id', 'in', user.pili_warehouse_ids.ids),
+                     ('usage', '!=', 'internal')]
+            </field>
+            <field name="groups" eval="[(4, ref('pili_inventory.stockkeeper_group'))]"/>
+        </record>
+
+        <!-- C. Operation Types (Picking Types) -->
+        <record id="rule_pili_picking_type_visibility" model="ir.rule">
+            <field name="name">Pili: Restricted Operation Types</field>
+            <field name="model_id" ref="stock.model_stock_picking_type"/>
+            <field name="domain_force">[('warehouse_id', 'in', user.pili_warehouse_ids.ids)]</field>
+            <field name="groups" eval="[(4, ref('pili_inventory.stockkeeper_group'))]"/>
+        </record>
+
+        <!-- D. Transfers (Pickings) -->
+        <record id="rule_pili_picking_visibility" model="ir.rule">
+            <field name="name">Pili: Restricted Transfers</field>
+            <field name="model_id" ref="stock.model_stock_picking"/>
+            <field name="domain_force">[('picking_type_id.warehouse_id', 'in', user.pili_warehouse_ids.ids)]</field>
+            <field name="groups" eval="[(4, ref('pili_inventory.stockkeeper_group'))]"/>
+        </record>
+
+        <!-- E. Quants (Stock Levels) -->
+        <record id="rule_pili_quant_visibility" model="ir.rule">
+            <field name="name">Pili: Restricted Quants</field>
+            <field name="model_id" ref="stock.model_stock_quant"/>
+            <field name="domain_force">[('warehouse_id', 'in', user.pili_warehouse_ids.ids)]</field>
+            <field name="groups" eval="[(4, ref('pili_inventory.stockkeeper_group'))]"/>
+        </record>
+
+        <!-- F. Moves and Move Lines -->
+        <record id="rule_pili_move_visibility" model="ir.rule">
+            <field name="name">Pili: Restricted Moves</field>
+            <field name="model_id" ref="stock.model_stock_move"/>
+            <field name="domain_force">[('picking_type_id.warehouse_id', 'in', user.pili_warehouse_ids.ids)]</field>
+            <field name="groups" eval="[(4, ref('pili_inventory.stockkeeper_group'))]"/>
+        </record>
+
+        <record id="rule_pili_move_line_visibility" model="ir.rule">
+            <field name="name">Pili: Restricted Move Lines</field>
+            <field name="model_id" ref="stock.model_stock_move_line"/>
+            <field name="domain_force">[('picking_type_id.warehouse_id', 'in', user.pili_warehouse_ids.ids)]</field>
+            <field name="groups" eval="[(4, ref('pili_inventory.stockkeeper_group'))]"/>
+        </record>
+    </data>
+</odoo>

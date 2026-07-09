@@ -1,0 +1,14 @@
+stages:
+  - check
+  - build
+  - test
+  - analyze
+  - package
+  - staging
+  - deploy
+
+include:
+  - local: /gitlab-ci-template/.gitlab-ci.dev.yml
+  - local: /gitlab-ci-template/.gitlab-ci.uat.yml
+  - local: /gitlab-ci-template/shared/utils/repository_cleanup.yml
+  - local: /gitlab-ci-template/shared/utils/git_utils.yml

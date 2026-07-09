@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_transaction_form_payos" model="ir.ui.view">
+        <field name="name">PayOS Payment Transaction</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_form"/>
+        <field name="arch" type="xml">
+            <field name="provider_reference" position="after">
+                <field name="payos_order_code" invisible="provider_code != 'payos'"/>
+                <field name="payos_payment_link_id" invisible="provider_code != 'payos'"/>
+                <field name="payos_status" invisible="provider_code != 'payos'"/>
+                <field name="payos_expires_at" invisible="provider_code != 'payos'"/>
+            </field>
+            <field name="amount" position="after">
+                <field name="payos_charge_amount_original"
+                       invisible="provider_code != 'payos' or not payos_charge_reduced"
+                       string="Original Order Total"/>
+                <field name="payos_charge_amount"
+                       invisible="provider_code != 'payos'"
+                       string="Amount Sent to PayOS"/>
+            </field>
+            <sheet position="before">
+                <div class="alert alert-danger" role="alert"
+                     invisible="provider_code != 'payos' or not payos_charge_reduced"
+                     style="background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px; border-radius: 6px;">
+                    <strong>Reduced PayOS charge is active.</strong>
+                    The amount sent to PayOS is lower than the order's
+                    original total because the temporary Reduced PayOS Charge
+                    experiment is enabled. The order total, accounting amount
+                    and COD total are unchanged. See
+                    <field name="payos_charge_amount" nolabel="1" readonly="1" class="oe_inline"/>
+                    vs.
+                    <field name="payos_charge_amount_original" nolabel="1" readonly="1" class="oe_inline"/>.
+                </div>
+            </sheet>
+        </field>
+    </record>
+</odoo>

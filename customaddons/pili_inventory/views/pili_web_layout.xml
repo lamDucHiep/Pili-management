@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Override page title from "Odoo" to "Pili inventory" -->
+    <template id="pili_web_layout" inherit_id="web.layout" name="Pili Web Layout">
+        <xpath expr="//title" position="replace">
+            <title t-esc="title or 'Pili Inventory'"/>
+        </xpath>
+    </template>
+
+</odoo>

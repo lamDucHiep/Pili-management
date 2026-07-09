@@ -1,0 +1,225 @@
+.inventory_custom_dashboard_sheet {
+    background:
+        radial-gradient(circle at top left, rgba(61, 180, 242, 0.18), transparent 28%),
+        linear-gradient(180deg, #f6fbff 0%, #eef4f8 100%);
+}
+
+.inventory_custom_dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 8px;
+}
+
+.inventory_dashboard_hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 28px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #0f3d56 0%, #165a72 55%, #1b7b8a 100%);
+    color: #ffffff;
+    box-shadow: 0 20px 50px rgba(15, 61, 86, 0.18);
+}
+
+.inventory_dashboard_hero h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.inventory_dashboard_hero p {
+    margin: 0;
+    max-width: 580px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 15px;
+}
+
+.inventory_dashboard_stamp {
+    min-width: 220px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(4px);
+}
+
+.inventory_dashboard_stamp span {
+    display: block;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.inventory_dashboard_stamp .o_field_widget {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.inventory_dashboard_grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.inventory_dashboard_card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 22px;
+    border: 0;
+    border-radius: 22px;
+    text-align: left;
+    color: #14313d;
+    background: #ffffff;
+    box-shadow: 0 14px 35px rgba(22, 90, 114, 0.08);
+}
+
+.inventory_dashboard_card:hover,
+.inventory_dashboard_ops_item--action:hover,
+.inventory_dashboard_link:hover {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 18px 38px rgba(22, 90, 114, 0.15);
+}
+
+.inventory_dashboard_card_label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(20, 49, 61, 0.7);
+}
+
+.inventory_dashboard_card_value .o_field_widget,
+.inventory_dashboard_ops_item .o_field_widget {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+    color: inherit;
+}
+
+.inventory_dashboard_card_hint {
+    font-size: 13px;
+    color: rgba(20, 49, 61, 0.72);
+}
+
+.inventory_dashboard_card--emerald {
+    background: linear-gradient(180deg, #edfef6 0%, #d6f5e6 100%);
+}
+
+.inventory_dashboard_card--blue {
+    background: linear-gradient(180deg, #eef5ff 0%, #dceaff 100%);
+}
+
+.inventory_dashboard_card--teal {
+    background: linear-gradient(180deg, #ecfbfb 0%, #d4f2f1 100%);
+}
+
+.inventory_dashboard_card--amber {
+    background: linear-gradient(180deg, #fff6e7 0%, #ffe4b8 100%);
+}
+
+.inventory_dashboard_split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.9fr);
+    gap: 18px;
+}
+
+.inventory_dashboard_panel {
+    padding: 24px;
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 14px 35px rgba(22, 90, 114, 0.08);
+}
+
+.inventory_dashboard_panel--dark {
+    background: linear-gradient(160deg, #0d2e3f 0%, #16475c 100%);
+    color: #ffffff;
+}
+
+.inventory_dashboard_panel_header h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.inventory_dashboard_panel_header p {
+    margin: 0 0 18px;
+    color: rgba(20, 49, 61, 0.65);
+}
+
+.inventory_dashboard_panel--dark .inventory_dashboard_panel_header p {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.inventory_dashboard_ops {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.inventory_dashboard_ops_item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 18px;
+    background: #f3f8fb;
+    color: #12303e;
+}
+
+.inventory_dashboard_ops_item span {
+    font-size: 14px;
+    color: rgba(18, 48, 62, 0.72);
+}
+
+.inventory_dashboard_ops_item--action {
+    border: 0;
+    text-align: left;
+    background: linear-gradient(180deg, #dff6ff 0%, #bcecff 100%);
+}
+
+.inventory_dashboard_quick_links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.inventory_dashboard_link {
+    padding: 16px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    text-align: left;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 1200px) {
+    .inventory_dashboard_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .inventory_dashboard_split {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .inventory_dashboard_hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .inventory_dashboard_stamp {
+        width: 100%;
+    }
+
+    .inventory_dashboard_grid,
+    .inventory_dashboard_ops {
+        grid-template-columns: 1fr;
+    }
+}

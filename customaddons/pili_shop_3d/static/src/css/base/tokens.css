@@ -1,0 +1,556 @@
+/* =====================================================================
+   PILI Base — design tokens
+   Scope:   :root / --pili-* (color, spacing, typography)
+   Load:    first in __manifest__.py assets
+   ===================================================================== */
+:root {
+    /* ---------- Color: Ink & text ---------- */
+    --pili-ink: #0F1414;            /* primary text, dark UI */
+    --pili-ink-soft: #2A2E2C;       /* secondary headings */
+    --pili-stone: #6B6660;          /* secondary text, muted */
+    --pili-stone-light: #9A938A;    /* captions, hints */
+
+    /* ---------- Color: Brand ---------- */
+    --pili-forest: #1B4D3E;         /* primary action, accent (wins over old #066B5A/#1A1E24 conflict) */
+    --pili-forest-deep: #143A2F;    /* hover/active */
+    --pili-forest-soft: #2D6651;    /* badges */
+
+    /* ---------- Color: Surface ---------- */
+    --pili-silk: #F5F0E8;           /* section background, silk off-white */
+    --pili-silk-deep: #EDE5D6;      /* hover state, alt rows */
+    --pili-card: #FFFFFF;           /* product / form card */
+    --pili-border: #E8E2D5;         /* hairline border, warm */
+    --pili-border-soft: #F0EBE0;    /* very light divider */
+
+    /* ---------- Color: Highlight (use sparingly) ---------- */
+    --pili-clay: #C9603F;           /* total amount accent — editorial pop */
+    --pili-clay-soft: #E89B7E;      /* clay tint, badge bg */
+
+    /* ---------- Color: Status ---------- */
+    --pili-success: #2D7A4F;
+    --pili-warning: #C28A2A;
+    --pili-error: #B83A2A;
+
+    /* ---------- Type scale ---------- */
+    --pili-font-display: "Playfair Display", "Libre Caslon Text", Georgia, serif;
+    --pili-font-body: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --pili-font-mono: "JetBrains Mono", "SF Mono", Menlo, monospace;
+
+    /* Type scale (4px grid) */
+    --pili-text-xs: 0.75rem;        /* 12px — caption */
+    --pili-text-sm: 0.875rem;       /* 14px — UI default */
+    --pili-text-base: 1rem;         /* 16px — body */
+    --pili-text-lg: 1.125rem;       /* 18px */
+    --pili-text-xl: 1.375rem;       /* 22px — section heading */
+    --pili-text-2xl: 1.75rem;       /* 28px — page title */
+    --pili-text-3xl: 2.25rem;       /* 36px — total amount */
+
+    /* ---------- Spacing (4px grid) ---------- */
+    --pili-space-1: 4px;
+    --pili-space-2: 8px;
+    --pili-space-3: 12px;
+    --pili-space-4: 16px;
+    --pili-space-5: 20px;
+    --pili-space-6: 24px;
+    --pili-space-8: 32px;
+    --pili-space-10: 40px;
+    --pili-space-12: 48px;
+    --pili-space-16: 64px;
+
+    /* ---------- Radius ---------- */
+    --pili-radius-sm: 2px;          /* small chips, inputs */
+    --pili-radius-md: 4px;          /* cards */
+    --pili-radius-lg: 8px;          /* large cards, modals */
+    --pili-radius-full: 999px;      /* pills */
+
+    /* ---------- Border ---------- */
+    --pili-border-hairline: 1px solid var(--pili-border);
+    --pili-border-emphasis: 1.5px solid var(--pili-ink);
+
+    /* ---------- Shadow (warm, not blue) ---------- */
+    --pili-shadow-sm: 0 1px 2px rgba(15, 20, 20, 0.04);
+    --pili-shadow-md: 0 2px 8px rgba(15, 20, 20, 0.06);
+    --pili-shadow-lg: 0 8px 24px rgba(15, 20, 20, 0.08);
+
+    /* ---------- Motion ---------- */
+    --pili-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --pili-duration-fast: 150ms;
+    --pili-duration-base: 220ms;
+    --pili-duration-slow: 380ms;
+
+    /* ---------- Layout ---------- */
+    --pili-container-max: 1280px;
+    --pili-summary-width: 420px;
+    --pili-step-height: 56px;
+}
+
+/* Reduce motion respects user preference */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --pili-duration-fast: 0ms;
+        --pili-duration-base: 0ms;
+        --pili-duration-slow: 0ms;
+    }
+}
+
+/* =====================================================================
+   Thread Wizard — legacy dot style (non-checkout pages only).
+   Checkout uses static/src/css/checkout/wizard.css (numbered circles).
+   ===================================================================== */
+
+body:not(.o_website_sale_checkout) .pili-thread-wizard {
+    display: block;
+    padding: var(--pili-space-6) 0;
+    font-family: var(--pili-font-body);
+}
+
+body:not(.o_website_sale_checkout) .pili-thread-list {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+/* The horizontal thread between dots */
+body:not(.o_website_sale_checkout) .pili-thread-list::before {
+    background: var(--pili-border);
+    content: "";
+    height: 1.5px;
+    left: 12.5%;
+    position: absolute;
+    right: 12.5%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 0;
+}
+
+body:not(.o_website_sale_checkout) .pili-stitch {
+    align-items: center;
+    display: flex;
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 var(--pili-space-2);
+    position: relative;
+    z-index: 1;
+}
+
+body:not(.o_website_sale_checkout) .pili-stitch-link {
+    align-items: center;
+    background: var(--pili-card);
+    border-radius: var(--pili-radius-full);
+    color: var(--pili-stone-light);
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--pili-space-2);
+    min-width: 0;
+    padding: var(--pili-space-1) var(--pili-space-3);
+    text-align: center;
+    text-decoration: none;
+    transition: transform var(--pili-duration-fast) var(--pili-ease);
+}
+
+body:not(.o_website_sale_checkout) a.pili-stitch-link:hover {
+    transform: translateY(-1px);
+}
+
+body:not(.o_website_sale_checkout) .pili-stitch-dot {
+    background: var(--pili-card);
+    border: 1.5px solid var(--pili-stone-light);
+    border-radius: 50%;
+    height: 8px;
+    transition: all var(--pili-duration-base) var(--pili-ease);
+    width: 8px;
+}
+
+body:not(.o_website_sale_checkout) .pili-stitch-num {
+    color: var(--pili-stone-light);
+    font-family: var(--pili-font-mono);
+    font-size: var(--pili-text-xs);
+    font-weight: 500;
+    left: 50%;
+    letter-spacing: 0.08em;
+    position: absolute;
+    top: -1.75em;
+    transform: translateX(-50%);
+}
+
+body:not(.o_website_sale_checkout) .pili-stitch-label {
+    color: var(--pili-stone);
+    font-size: var(--pili-text-sm);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+/* Past steps — completed, clickable */
+body:not(.o_website_sale_checkout) .pili-stitch.is-past .pili-stitch-dot {
+    background: var(--pili-forest);
+    border-color: var(--pili-forest);
+}
+
+body:not(.o_website_sale_checkout) .pili-stitch.is-past .pili-stitch-num,
+body:not(.o_website_sale_checkout) .pili-stitch.is-past .pili-stitch-label {
+    color: var(--pili-forest);
+}
+
+body:not(.o_website_sale_checkout) a.pili-stitch-link:hover .pili-stitch-dot {
+    background: var(--pili-forest-deep);
+    border-color: var(--pili-forest-deep);
+}
+
+/* Current step — the signature glow */
+body:not(.o_website_sale_checkout) .pili-stitch.is-current .pili-stitch-dot {
+    animation: pili-stitch-pulse 3.5s var(--pili-ease) infinite;
+    background: var(--pili-forest);
+    border-color: var(--pili-forest);
+    box-shadow: 0 0 0 4px rgba(27, 77, 62, 0.16);
+    height: 12px;
+    width: 12px;
+}
+
+body:not(.o_website_sale_checkout) .pili-stitch.is-current .pili-stitch-num {
+    color: var(--pili-forest);
+    font-weight: 600;
+}
+
+body:not(.o_website_sale_checkout) .pili-stitch.is-current .pili-stitch-label {
+    color: var(--pili-ink);
+    font-weight: 600;
+}
+
+@keyframes pili-stitch-pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(27, 77, 62, 0.16); }
+    50% { box-shadow: 0 0 0 8px rgba(27, 77, 62, 0.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body:not(.o_website_sale_checkout) .pili-stitch.is-current .pili-stitch-dot {
+        animation: none;
+    }
+}
+
+/* Mobile: hide labels, show only numbered dots, compress thread */
+@media (max-width: 768px) {
+    body:not(.o_website_sale_checkout) .pili-thread-list {
+        gap: 0;
+    }
+
+    body:not(.o_website_sale_checkout) .pili-thread-list::before {
+        left: 8%;
+        right: 8%;
+    }
+
+    body:not(.o_website_sale_checkout) .pili-stitch-label {
+        display: none;
+    }
+
+    body:not(.o_website_sale_checkout) .pili-stitch {
+        padding: 0;
+    }
+}
+
+/* =====================================================================
+   Responsive breakpoints — Cart, Address, Payment
+   Applied via the body class .oe_website_sale so we don't affect
+   other parts of the site.
+   ===================================================================== */
+
+@media (max-width: 992px) {
+    /* Summary card goes full-width below the cart.
+       Use #wrapwrap scoping to avoid leaking into other pages. */
+    body.oe_website_sale #wrapwrap .oe_cart {
+        flex-direction: column;
+    }
+
+    body.oe_website_sale #wrapwrap #o_cart_summary {
+        margin-top: var(--pili-space-6);
+        max-width: 100%;
+        position: static;
+    }
+
+    /* Cart product rows: stack image+info, qty+price under */
+    body.oe_website_sale #wrapwrap .o_cart_product > tr,
+    body.oe_website_sale #wrapwrap .o_cart_product {
+        display: block;
+    }
+
+    body.oe_website_sale #wrapwrap .o_cart_product td {
+        border-bottom: 0;
+        display: block;
+        padding: var(--pili-space-2) 0;
+        width: 100%;
+    }
+
+    body.oe_website_sale #wrapwrap .o_cart_product .td-img {
+        margin-bottom: var(--pili-space-3);
+    }
+
+    body.oe_website_sale #wrapwrap .o_cart_product .td-img img {
+        max-width: 140px;
+    }
+
+    body.oe_website_sale #wrapwrap .o_cart_product .td-qty {
+        margin-top: var(--pili-space-3);
+    }
+}
+
+@media (max-width: 768px) {
+    /* Payment card: tighter padding */
+    body.oe_website_sale #wrapwrap #payment_method {
+        padding: var(--pili-space-5);
+    }
+
+    /* Address card on payment: full width, tighter padding */
+    body.oe_website_sale #wrapwrap #address_on_payment .card-body {
+        padding: var(--pili-space-4);
+    }
+
+    /* Loyalty card: stack input+button vertically */
+    body.oe_website_sale #wrapwrap .care-loyalty-card .input-group,
+    body.oe_website_sale #wrapwrap .care-loyalty-card .care-redeem-input-group {
+        flex-direction: column;
+    }
+
+    body.oe_website_sale #wrapwrap .care-loyalty-card .form-control {
+        border-radius: var(--pili-radius-sm);
+        margin-bottom: var(--pili-space-2);
+        width: 100%;
+    }
+
+    body.oe_website_sale #wrapwrap .care-loyalty-card .care-redeem-points-btn,
+    body.oe_website_sale #wrapwrap .care-loyalty-card .care-redeem-coins-btn {
+        border-radius: var(--pili-radius-sm);
+        width: 100%;
+    }
+
+    /* Total amount display: smaller on mobile */
+    body.oe_website_sale #wrapwrap .o_total_card tr[name="o_order_total"] .monetary_field,
+    body.oe_website_sale #wrapwrap .o_total_card tr[name="o_order_total"] .oe_currency_value {
+        font-size: var(--pili-text-2xl);
+    }
+
+    /* Page heading */
+    body.oe_website_sale #wrapwrap h1 {
+        font-size: var(--pili-text-xl);
+    }
+}
+
+/* GoShip rate cards: full-width, side margin, scrollable horizontal on small */
+@media (max-width: 768px) {
+    .goship-rate-card {
+        margin: 0 calc(var(--pili-space-4) * -1);
+        padding: var(--pili-space-3) var(--pili-space-4);
+    }
+
+    .goship-rate-card__price {
+        font-size: var(--pili-text-base);
+    }
+}
+
+/* =====================================================================
+   Back-to-shop nav button (checkout flow)
+   Used on checkout back link (views/checkout/shared.xml).
+
+   Default: white pill, BLACK text, green border, green arrow.
+   Hover:   green fill, white text, white arrow, slides 4px left.
+   Purple/magenta is explicitly blocked across all link states
+   (browser default :visited applies magenta on links with href).
+   ===================================================================== */
+
+.pili-back-to-shop,
+.pili-back-to-shop:link,
+.pili-back-to-shop:visited,
+.pili-back-to-shop:hover,
+.pili-back-to-shop:focus,
+.pili-back-to-shop:focus-visible,
+.pili-back-to-shop:active {
+    align-items: center;
+    background-color: #FFFFFF !important;
+    border: 1px solid #066B5A !important;
+    border-radius: var(--pili-radius-full);
+    /* !important needed to defeat browser's :visited user-agent style which
+       forces magenta/purple on links that have been clicked before. */
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    display: inline-flex;
+    font-family: var(--pili-font-body);
+    font-size: var(--pili-text-sm);
+    font-weight: 600;
+    gap: var(--pili-space-2);
+    letter-spacing: 0.01em;
+    margin-left: var(--pili-space-3);
+    padding: var(--pili-space-2) var(--pili-space-4);
+    text-decoration: none !important;
+    text-decoration-color: #000000 !important;
+    transition:
+        background-color var(--pili-duration-base) var(--pili-ease),
+        border-color var(--pili-duration-base) var(--pili-ease),
+        color var(--pili-duration-base) var(--pili-ease),
+        transform var(--pili-duration-base) var(--pili-ease);
+    white-space: nowrap;
+}
+
+/* Arrow inherits the parent text color (black) */
+.pili-back-to-shop__icon {
+    color: #066B5A;
+    display: inline-flex;
+    font-size: 0.9em;
+    line-height: 1;
+    transition:
+        color var(--pili-duration-base) var(--pili-ease),
+        transform var(--pili-duration-base) var(--pili-ease);
+}
+
+.pili-back-to-shop__label {
+    line-height: 1;
+}
+
+/* Hover/focus/active: green fill, white text, white arrow */
+.pili-back-to-shop:hover,
+.pili-back-to-shop:focus-visible,
+.pili-back-to-shop:active {
+    background-color: #066B5A !important;
+    border-color: #066B5A !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    text-decoration: none !important;
+    text-decoration-color: #FFFFFF !important;
+    transform: translateX(-4px);
+}
+
+.pili-back-to-shop:hover .pili-back-to-shop__icon,
+.pili-back-to-shop:focus-visible .pili-back-to-shop__icon,
+.pili-back-to-shop:active .pili-back-to-shop__icon {
+    color: #FFFFFF;
+    transform: translateX(-2px);
+}
+
+/* Keyboard focus ring (a11y) — uses green to stay on brand */
+.pili-back-to-shop:focus-visible {
+    box-shadow: 0 0 0 3px rgba(6, 107, 90, 0.22);
+    outline: none;
+}
+
+/* Mobile: hide the label, show only the back arrow */
+@media (max-width: 576px) {
+    .pili-back-to-shop,
+    .pili-back-to-shop:link,
+    .pili-back-to-shop:visited {
+        margin-left: var(--pili-space-2);
+        padding: var(--pili-space-2) var(--pili-space-3);
+    }
+
+    .pili-back-to-shop__label {
+        display: none;
+    }
+}
+
+/* =====================================================================
+   Layer ordering fix
+   Odoo 19 sets a high z-index on .o_total_card and .oe_cart summary cards
+   so they stay above scrolling content, but the result is that on smaller
+   viewports they paint OVER the sticky header / off-canvas menu.
+   The navbar is z-index 1000 (BS), so anything in cart must stay below.
+   ===================================================================== */
+
+.oe_website_sale #o_cart_summary,
+.oe_website_sale .o_total_card,
+.oe_website_sale .care-loyalty-card,
+.oe_website_sale #payment_method,
+.oe_website_sale .card-body,
+.oe_website_sale .modal,
+.oe_website_sale .modal-backdrop {
+    z-index: auto;
+}
+
+/* Modal needs a real value, but below the navbar */
+.oe_website_sale .modal-backdrop {
+    z-index: 1040;
+}
+
+.oe_website_sale .modal {
+    z-index: 1050;
+}
+
+/* Navbar stays on top of everything */
+.oe_website_sale header.navbar,
+.oe_website_sale .o_main_navbar,
+.oe_website_sale .o_header_standard,
+.oe_website_sale .o_header_sales_one,
+.oe_website_sale .o_header_sales_two,
+.oe_website_sale .o_header_sales_three {
+    z-index: 1100;
+    position: relative;
+}
+
+/* =====================================================================
+   Address badges + edit pencil on the checkout address page
+   The badges "Địa chỉ chính" / "Địa chỉ giao hàng" use the Odoo
+   `text-bg-info` class which Bootstrap paints teal/cyan. The edit
+   pencil link uses an `<a class="no-decoration">` whose text color
+   inherits from --bs-link-color (Odoo's purple). Both must be repainted
+   to stay on the warm PILI palette and never look like an action link.
+   ===================================================================== */
+
+body.oe_website_sale #shop_checkout .badge.text-bg-info,
+body.oe_website_sale .o_address_card .badge.text-bg-info {
+    background-color: var(--pili-silk, #F5F0E8) !important;
+    border: 1px solid var(--pili-border, #E8E2D5) !important;
+    border-radius: var(--pili-radius-sm, 2px) !important;
+    color: var(--pili-forest, #1B4D3E) !important;
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif) !important;
+    font-size: var(--pili-text-xs, 12px) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    padding: 4px 10px !important;
+    text-transform: none !important;
+}
+
+/* Edit pencil link on address cards: turn it into a small ink-colored chip
+   that reads as "edit action" but doesn't look like a blue/purple link.    */
+body.oe_website_sale #shop_checkout a.no-decoration,
+body.oe_website_sale .o_address_card a.no-decoration,
+body.oe_website_sale #address_on_payment a.no-decoration {
+    color: var(--pili-ink, #0F1414) !important;
+    -webkit-text-fill-color: var(--pili-ink, #0F1414) !important;
+    text-decoration: none !important;
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif) !important;
+    font-size: var(--pili-text-xs, 12px) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    transition: color 0.2s ease;
+}
+
+body.oe_website_sale #shop_checkout a.no-decoration:hover,
+body.oe_website_sale .o_address_card a.no-decoration:hover,
+body.oe_website_sale #address_on_payment a.no-decoration:hover {
+    color: var(--pili-forest, #1B4D3E) !important;
+    -webkit-text-fill-color: var(--pili-forest, #1B4D3E) !important;
+}
+
+body.oe_website_sale #shop_checkout a.no-decoration i,
+body.oe_website_sale .o_address_card a.no-decoration i,
+body.oe_website_sale #address_on_payment a.no-decoration i {
+    color: inherit !important;
+}
+
+/* =====================================================================
+   Global radio + checkbox accent on the checkout flow
+   Browser default accent is purple. Force Pili green here, with !important
+   to defeat Odoo's web.assets_frontend that re-declares --bs-primary.
+   ===================================================================== */
+
+body.oe_website_sale .form-check-input,
+body.oe_website_sale input[type="radio"],
+body.oe_website_sale input[type="checkbox"] {
+    accent-color: #066B5A !important;
+}
+
+/* GoShip rate-card radio: explicitly black for visual contrast on white */
+body.oe_website_sale .goship-rate-radio {
+    accent-color: #1A1E24 !important;
+}

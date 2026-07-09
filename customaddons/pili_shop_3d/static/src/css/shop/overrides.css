@@ -1,0 +1,134 @@
+/* =====================================================================
+   PILI Shop — Odoo overrides (filmstrip, quick-view modal shell)
+   Markup:  views/shop/hero.xml (#psQuickViewModal)
+   Scope:   #o_wsale_categories_filmstrip, .ps-quick-view-modal
+   ===================================================================== */
+
+#o_wsale_categories_filmstrip li:has(a[href*="/category/accessories"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/activewear"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/essentials"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/footwear"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/new-arrivals"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/outerwear"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/trends"]),
+#o_wsale_categories_filmstrip a[href*="/category/accessories"],
+#o_wsale_categories_filmstrip a[href*="/category/activewear"],
+#o_wsale_categories_filmstrip a[href*="/category/essentials"],
+#o_wsale_categories_filmstrip a[href*="/category/footwear"],
+#o_wsale_categories_filmstrip a[href*="/category/new-arrivals"],
+#o_wsale_categories_filmstrip a[href*="/category/outerwear"],
+#o_wsale_categories_filmstrip a[href*="/category/trends"] {
+    display: none !important;
+}
+
+/* Reset Odoo shop sub-header — not sticky */
+html body #wrapwrap header#o_wsale_products_header,
+html body #wrapwrap #o_wsale_products_header,
+#o_wsale_products_header {
+    display: block !important;
+    position: relative !important;
+    top: auto !important;
+    z-index: 1 !important;
+    background-color: transparent !important;
+    min-height: auto !important;
+    height: auto !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-top: 20px !important;
+    padding-bottom: 10px !important;
+}
+
+/* Quick view modal */
+.ps-quick-view-modal .modal-content {
+    background-color: #ffffff !important;
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+.ps-quick-view-modal .modal-body {
+    padding: 0 !important;
+}
+
+.ps-quick-view-modal .btn-close {
+    background-color: #ffffff !important;
+    border-radius: 50% !important;
+    opacity: 0.8 !important;
+    padding: 8px !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.ps-quick-view-modal .btn-close:hover {
+    opacity: 1 !important;
+}
+
+.ps-qv-details-wrapper #product_details {
+    padding: 0 !important;
+}
+
+.ps-qv-details-wrapper .o_product_name {
+    font-size: 1.8rem !important;
+}
+
+.ps-qv-details-wrapper .accordion {
+    margin-top: 24px !important;
+}
+
+.modal-backdrop.show {
+    background-color: rgba(28, 37, 35, 0.25) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* Product detail wishlist button */
+#product_details .o_add_wishlist_dyn,
+#product_details .o_add_wishlist {
+    background-color: transparent !important;
+    border: 1px solid #E5E7EB !important;
+    color: #1A1E24 !important;
+    border-radius: 0 !important;
+    width: 48px !important;
+    height: 48px !important;
+    padding: 0 !important;
+    font-size: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.3s ease !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+#product_details .o_add_wishlist_dyn span,
+#product_details .o_add_wishlist span {
+    display: none !important;
+}
+
+#product_details .o_add_wishlist_dyn::before,
+#product_details .o_add_wishlist::before,
+#product_details .o_add_wishlist_dyn .fa,
+#product_details .o_add_wishlist .fa {
+    font-size: 15px !important;
+    margin: 0 !important;
+    color: #1A1E24 !important;
+}
+
+#product_details .o_add_wishlist_dyn:hover,
+#product_details .o_add_wishlist:hover {
+    background-color: #1A1E24 !important;
+    border-color: #1A1E24 !important;
+    color: #ffffff !important;
+}
+
+#product_details .o_add_wishlist_dyn:hover::before,
+#product_details .o_add_wishlist:hover::before,
+#product_details .o_add_wishlist_dyn:hover .fa,
+#product_details .o_add_wishlist:hover .fa {
+    color: #ffffff !important;
+}
+
+#product_details .o_wsale_product_details_content_section_cta .d-flex {
+    align-items: center !important;
+    gap: 15px !important;
+}

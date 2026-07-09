@@ -1,0 +1,17 @@
+attribute_id,name,sku_code,html_color,is_custom
+Color,Trắng,TR,#FFFFFF,False
+Color,Đen,DE,#000000,False
+Color,Đỏ,DO,#FF0000,False
+Color,Xanh Dương,XD,#0000FF,False
+Color,Xanh Lá,XL,#00A651,False
+Color,Vàng,VA,#FFD700,False
+Color,Tím,TI,#800080,False
+Color,Cam,CA,#FFA500,False
+Color,Hồng,HO,#FF69B4,False
+Color,Nâu,NA,#8B4513,False
+Color,Xám,XA,#808080,False
+Color,Navy,NV,#001F5B,False
+Color,Be,BE,#F5F5DC,False
+Color,Cyan,CY,#00FFFF,False
+Color,Lime,LM,#32CD32,False
+Color,Bạc,BA,#C0C0C0,False

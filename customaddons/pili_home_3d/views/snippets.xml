@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_pili_full_homepage" name="Giao diện Trang chủ PILI">
+        <section class="s_pili_full_homepage pt0 pb0" data-snippet="s_pili_full_homepage" data-name="PILI Homepage Full">
+            <!-- Hero Section -->
+            <section class="s_cover parallax s_parallax_is_mutated pb256 pt256" data-scroll-background-ratio="1" data-snippet="s_cover" data-name="Cover" style="background-color: #fbf9f9; position: relative; overflow: hidden;">
+                <div class="container s_allow_columns text-center text-md-start">
+                    <div class="row align-items-center" style="min-height: 60vh;">
+                        <div class="col-lg-6 z-index-1" style="position: relative; z-index: 2;">
+                            <span class="text-uppercase small fw-bold text-muted mb-4 d-block" style="letter-spacing: 0.3em; font-family: 'Hanken Grotesk', sans-serif;">Bộ sưu tập Mùa xuân</span>
+                            <h1 class="display-1 fst-italic mb-4" style="font-family: 'Libre Caslon Text', serif; color: #1A1E24; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em;">Tinh tế<br/>Tối giản</h1>
+                            <p class="lead text-muted mb-5" style="font-family: 'Hanken Grotesk', sans-serif; font-size: 1.2rem; max-width: 500px; line-height: 1.8;">Những đường cắt thanh lịch và chất liệu thượng hạng, tạo nên vẻ đẹp vượt thời gian.</p>
+                            <a href="/shop" class="btn btn-dark rounded-0 px-5 py-3 text-uppercase fw-bold" style="letter-spacing: 0.2em; font-family: 'Hanken Grotesk', sans-serif;">Khám phá</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Background Image -->
+                <div class="position-absolute top-0 end-0 h-100 w-100 w-md-50 d-none d-md-block" style="z-index: 1;">
+                    <img alt="Soft minimalist fashion silhouette" src="/pili_home_3d/static/src/img/anh3.png" class="w-100 h-100" style="object-fit: cover; object-position: center right;" />
+                    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(90deg, #fbf9f9 0%, rgba(251,249,249,0.9) 15%, rgba(251,249,249,0) 40%);"></div>
+                </div>
+                <!-- Image for Mobile -->
+                <div class="col-12 d-md-none position-absolute top-0 start-0 w-100 h-100" style="z-index: 0; opacity: 0.2;">
+                    <img alt="Soft minimalist fashion silhouette" src="/pili_home_3d/static/src/img/anh3.png" class="w-100 h-100" style="object-fit: cover;" />
+                </div>
+            </section>
+
+            <!-- Featured Products Grid -->
+            <section class="s_text_block pb80 pt80 bg-white" data-snippet="s_text_block" data-name="Text">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <h2 class="display-4 fst-italic text-dark mb-3" style="font-family: 'Libre Caslon Text', serif;">Tuyển tập</h2>
+                        <a href="/shop" class="text-uppercase small fw-bold text-muted text-decoration-none" style="letter-spacing: 0.3em; font-family: 'Hanken Grotesk', sans-serif;">Xem tất cả <i class="fa fa-long-arrow-right ml-2"></i></a>
+                    </div>
+                    <div class="row g-5 justify-content-center">
+                        <div class="col-md-5 text-center">
+                            <a href="/shop/category/ao-khoac" class="text-decoration-none text-dark d-block">
+                                <div class="overflow-hidden mb-4 shadow-sm" style="aspect-ratio: 3/4;">
+                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBkSwSe0sgBz8zFw9HnmiOBbrplrzDGSMMIXIZTzxmz3tbxI1jaofdl-BCihxuecjminj4hgtl1rQ_wEeanSN7j-X-MvjG9L68FuSlOGLOVaLsX-1vT4oH5Rsdsz6OdqKFyMmCWhjd-7MagotL900k5NNiLEiZbfZU1FNLdjqfBDGK1Pt7xSauwLo4slsNidGaAH1H7s5bIcM5yR7amiLfUPC2l8TWtVo4cxe94SgYeomLDVHzJ2cL6uY18WrNl7lJnPqqlnMxzOw6" alt="Áo lụa" class="w-100 h-100" style="object-fit: cover; transition: transform 0.6s ease-in-out;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'"/>
+                                </div>
+                                <h3 class="h4 mb-2" style="font-family: 'Libre Caslon Text', serif;">Áo Lụa Mềm</h3>
+                                <span class="small text-muted" style="letter-spacing: 0.1em; font-family: 'Hanken Grotesk', sans-serif;">1.299.000 VND</span>
+                            </a>
+                        </div>
+                        <div class="col-md-5 text-center">
+                            <a href="/shop/category/set-do" class="text-decoration-none text-dark d-block">
+                                <div class="overflow-hidden mb-4 shadow-sm" style="aspect-ratio: 3/4;">
+                                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFfgDiXBWG0TFSMShWuwclgnafSvrcuhl_v6tOA4v432dTJk_UC6iauxVk-TZn1VZdCdP-czHcKrCYZa-fW7zScMT-kf2r80ozVGP4WlsDi-zzD9rPgz2uUPkZrCvYOQfs9w_-405rsxxQLnsMkRJJyfHYK_3_Eb7288fwPvpgedrG772LssAtXYdqQ2qUczAaCyPBqGhun96tKn39atG4m4K_mQ6g24DcTkJNxrNvG2SCpO9IkEEoCkQOGI07DXQ2Io-VYb5wbdZB" alt="Khoác dệt kim" class="w-100 h-100" style="object-fit: cover; transition: transform 0.6s ease-in-out;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'"/>
+                                </div>
+                                <h3 class="h4 mb-2" style="font-family: 'Libre Caslon Text', serif;">Khoác Dệt Kim</h3>
+                                <span class="small text-muted" style="letter-spacing: 0.1em; font-family: 'Hanken Grotesk', sans-serif;">2.499.000 VND</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detail Highlight -->
+            <section class="s_text_image pb104 pt104" data-snippet="s_text_image" data-name="Text - Image" style="background-color: #fbf9f9;">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-5 offset-lg-1 mb-5 mb-lg-0 text-center text-lg-start">
+                            <h3 class="display-5 fst-italic text-dark mb-4" style="font-family: 'Libre Caslon Text', serif;">Chất liệu tinh tuyển</h3>
+                            <p class="lead text-muted mb-5" style="font-family: 'Hanken Grotesk', sans-serif; font-size: 1.1rem; line-height: 1.8;">Sợi tơ tằm nguyên bản kết hợp cùng kỹ thuật dệt thủ công tạo nên bề mặt óng ả, mềm mại tựa như lớp da thứ hai.</p>
+                            <a href="/shop" class="btn btn-outline-dark rounded-0 px-5 py-3 text-uppercase fw-bold" style="letter-spacing: 0.2em; font-family: 'Hanken Grotesk', sans-serif;">Đọc thêm</a>
+                        </div>
+                        <div class="col-lg-5">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoTGLIQd9TGGdzKWC9_blWt79C_J63KjwzmXTPY4HRWSjIZjcKx49iWFO0ZKKoFc7_PkTAYGXxqSOJwVIZYxYeuAOVikNtjm4-OEJqq5pQCv9i7GGc5U1q41l9uaq7Wd50bUQbqbLgjDFjjBa65mw8qr63kVXM9oyehqHaj_V9DWSlGCaFIhlniMHqq81MKYeo2s-4W6XInvXe-Sw2bybrHxS4SG8n5bgShYX_ARuxbAyKw98VCojjqQ-HkbKQ_maGsvUfYFJ9wWRt" class="img img-fluid w-100 shadow-sm" alt="Fabric details" style="object-fit: cover; aspect-ratio: 4/3;" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </template>
+
+    <!-- Register the snippet in the Website Builder -->
+    <template id="snippets" inherit_id="website.snippets" name="PILI Snippets">
+        <xpath expr="//t[@snippet-group='custom']" position="inside">
+            <t t-snippet="pili_home_3d.s_pili_full_homepage" string="Trang Chủ (PILI)" />
+        </xpath>
+    </template>
+</odoo>

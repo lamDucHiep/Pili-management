@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record model="res.company" id="base.main_company">
+            <field name="name">CÔNG TY CỔ PHẦN VIETORY FASHION</field>
+            <field name="currency_id" ref="base.VND"/>
+            <field name="partner_id" ref="base.main_partner"/>
+            <field name="favicon" type="base64" file="pili_inventory/static/src/img/pili-favicon.png"/>
+        </record>
+
+        <record id="base.main_partner" model="res.partner">
+            <field name="name">CÔNG TY CỔ PHẦN VIETORY FASHION</field>
+            <field name="company_id" eval="None"/>
+            <field name="state_id" ref="base.state_vn_VN-SG"/>
+            <field name="is_company" eval="True"/>
+            <field name="street">Số 19 Nguyễn Đình Chiểu</field>
+            <field name="city">Phường Sài Gòn</field>
+            <field name="email">info@vietoryfashion.vn</field>
+            <field name="phone">0868 139 899</field>
+            <field name="website">https://pili.vn</field>
+            <field name="image_1920" type="base64" file="pili_inventory/static/src/img/pili-logo.png"/>
+            <field name="lang">vi_VN</field>
+            <field name="tz">Asia/Ho_Chi_Minh</field>
+            <field name="vat">0318488533</field>
+            <field name="company_registry">0318488533</field>
+        </record>
+    </data>
+</odoo>

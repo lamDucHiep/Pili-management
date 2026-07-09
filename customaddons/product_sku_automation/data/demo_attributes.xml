@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- ==================== CONFIGURE COLOR ATTRIBUTE FOR SKU ==================== -->
+        <!-- Find and update Color attribute to include in SKU -->
+        <function model="product.attribute" name="write">
+            <value eval="[ref('product.product_attribute_2')]"/>
+            <value eval="{'include_in_sku': True, 'sku_position': 10}"/>
+        </function>
+
+        <!-- ==================== CONFIGURE SIZE ATTRIBUTE FOR SKU ==================== -->
+        <!-- Find and update Size attribute to include in SKU -->
+        <function model="product.attribute" name="write">
+            <value eval="[ref('product.product_attribute_1')]"/>
+            <value eval="{'include_in_sku': True, 'sku_position': 20}"/>
+        </function>
+    </data>
+
+    <data noupdate="1">
+        <!-- ==================== COLOR SKU CODES ==================== -->
+        <!-- Common Vietnamese color codes -->
+        <record id="color_sku_white" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_2"/>
+            <field name="name">Trắng</field>
+            <field name="sku_code">TR</field>
+        </record>
+
+        <record id="color_sku_black" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_2"/>
+            <field name="name">Đen</field>
+            <field name="sku_code">DE</field>
+        </record>
+
+        <record id="color_sku_red" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_2"/>
+            <field name="name">Đỏ</field>
+            <field name="sku_code">DO</field>
+        </record>
+
+        <record id="color_sku_blue" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_2"/>
+            <field name="name">Xanh Dương</field>
+            <field name="sku_code">XD</field>
+        </record>
+
+        <record id="color_sku_green" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_2"/>
+            <field name="name">Xanh Lá</field>
+            <field name="sku_code">XL</field>
+        </record>
+
+        <record id="color_sku_yellow" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_2"/>
+            <field name="name">Vàng</field>
+            <field name="sku_code">VA</field>
+        </record>
+
+        <record id="color_sku_navy" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_2"/>
+            <field name="name">Navy</field>
+            <field name="sku_code">NV</field>
+        </record>
+
+        <record id="color_sku_pink" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_2"/>
+            <field name="name">Hồng</field>
+            <field name="sku_code">HO</field>
+        </record>
+
+        <record id="color_sku_beige" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_2"/>
+            <field name="name">Be</field>
+            <field name="sku_code">BE</field>
+        </record>
+
+        <record id="color_sku_gray" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_2"/>
+            <field name="name">Xám</field>
+            <field name="sku_code">XA</field>
+        </record>
+
+        <!-- ==================== SIZE SKU CODES ==================== -->
+        <record id="size_sku_xs" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_1"/>
+            <field name="name">XS</field>
+            <field name="sku_code">XS</field>
+        </record>
+
+        <record id="size_sku_s" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_1"/>
+            <field name="name">S</field>
+            <field name="sku_code">S</field>
+        </record>
+
+        <record id="size_sku_m" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_1"/>
+            <field name="name">M</field>
+            <field name="sku_code">M</field>
+        </record>
+
+        <record id="size_sku_l" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_1"/>
+            <field name="name">L</field>
+            <field name="sku_code">L</field>
+        </record>
+
+        <record id="size_sku_xl" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_1"/>
+            <field name="name">XL</field>
+            <field name="sku_code">XL</field>
+        </record>
+
+        <record id="size_sku_xxl" model="product.attribute.value">
+            <field name="attribute_id" ref="product.product_attribute_1"/>
+            <field name="name">XXL</field>
+            <field name="sku_code">XXL</field>
+        </record>
+    </data>
+</odoo>

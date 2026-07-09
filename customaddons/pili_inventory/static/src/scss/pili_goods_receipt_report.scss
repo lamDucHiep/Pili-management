@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Pili Inventory Report Stylesheet
+   Pure SCSS stylesheet with nesting, variables, and optimized modular classes.
+   ========================================================================== */
+
+// --- Design System Tokens (SCSS Variables) ---
+$pili-color-dark: #111111;
+$pili-color-gray-dark: #333333;
+$pili-color-gray-light: #555555;
+$pili-color-border: #000000;
+$pili-color-bg-header: #f8f9fa;
+$pili-font-family: 'Segoe UI', Arial, sans-serif;
+$pili-font-size-base: 13px;
+$pili-font-size-title: 22px;
+$pili-font-size-sub: 11px;
+
+// --- Document Styles ---
+.pili-receipt {
+    font-family: $pili-font-family;
+    color: $pili-color-dark;
+    font-size: $pili-font-size-base;
+    line-height: 1.5;
+    margin: 0 auto;
+    padding: 10px 5px;
+
+    // --- Header Block (Title Center + Copy Info Right) ---
+    .pili-header-block {
+        position: relative;
+        text-align: center;
+        margin-bottom: 5px;
+
+        .pili-title-area {
+            display: inline-block;
+        }
+
+        .pili-title {
+            font-size: $pili-font-size-title;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin: 0 0 2px 0;
+            text-transform: uppercase;
+            color: $pili-color-border;
+        }
+
+        .pili-copy-area {
+            position: absolute;
+            top: 0;
+            right: 0;
+            text-align: right;
+            font-size: 12px;
+            line-height: 1.4;
+
+            .pili-copy-label {
+                font-weight: bold;
+            }
+            .pili-copy-date, .pili-copy-time {
+                color: $pili-color-gray-dark;
+            }
+        }
+    }
+
+    // --- Metadata Block (Centered Company & Warehouse Info) ---
+    .pili-meta-center {
+        text-align: center !important;
+        font-size: $pili-font-size-base !important;
+        margin-bottom: 8px !important;
+        line-height: 1.4 !important;
+        color: #000000 !important;
+
+        div {
+            margin-bottom: 2px !important;
+        }
+    }
+
+    // --- Horizontal Divider ---
+    .pili-divider {
+        border-top: 1px solid #000000 !important;
+        margin: 6px 0 !important;
+        width: 100% !important;
+        display: block !important;
+    }
+
+    // --- Identifier / Date Line ---
+    .pili-id-line {
+        font-size: $pili-font-size-base !important;
+        margin-bottom: 6px !important;
+        color: #000000 !important;
+        text-align: left !important;
+
+        span {
+            display: inline-block !important;
+            margin-right: 45px !important;
+            
+            &:last-child {
+                margin-right: 0 !important;
+            }
+        }
+
+        .pili-id-sep {
+            display: none !important; // Hide old spacing span completely
+        }
+    }
+
+    // --- Notes Section ---
+    .pili-notes-line {
+        font-size: $pili-font-size-base !important;
+        margin-bottom: 12px !important;
+        color: #000000 !important;
+        text-align: left !important;
+
+        .pili-notes-label {
+            font-weight: bold !important;
+        }
+
+        .pili-notes-content {
+            display: inline-block !important;
+            margin-left: 5px !important;
+        }
+    }
+
+    // --- Product Lines Table ---
+    .pili-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        table-layout: fixed !important;
+        margin-bottom: 10px !important;
+
+        th, td {
+            border: 1px solid #000000 !important;
+            padding: 4px 6px !important;
+            line-height: 1.2 !important;
+            text-align: center !important;
+        }
+
+        th {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            font-weight: bold !important;
+            font-size: 12px !important;
+        }
+
+        td {
+            font-size: $pili-font-size-base !important;
+            color: #000000 !important;
+            vertical-align: middle !important;
+        }
+
+        // Specific column widths
+        .col-seq { width: 5% !important; }
+        .col-barcode { width: 15% !important; }
+        .col-sku { width: 17% !important; }
+        .col-name { width: 38% !important; }
+        .col-imei { width: 15% !important; }
+        .col-qty { width: 10% !important; white-space: nowrap !important; }
+
+        // Total row styling inside table body/foot
+        .pili-total-row {
+            td {
+                font-weight: bold !important;
+            }
+            
+            .pili-total-label {
+                text-align: center !important;
+            }
+
+            .pili-total-val {
+                text-align: center !important;
+            }
+        }
+    }
+
+    // --- Amount in Words ---
+    .pili-amount-words {
+        font-size: $pili-font-size-base !important;
+        margin-top: 8px !important;
+        margin-bottom: 20px !important;
+        line-height: 1.4 !important;
+        color: #000000 !important;
+
+        .pili-amount-label {
+            font-weight: bold !important;
+        }
+
+        .pili-amount-text {
+            font-style: italic !important;
+        }
+    }
+
+    // --- Signatures Area ---
+    .pili-signatures {
+        width: 100% !important;
+        margin-top: 25px !important;
+        border-collapse: collapse !important;
+        border: none !important;
+        page-break-inside: avoid !important;
+
+        td {
+            width: 20% !important;
+            text-align: center !important;
+            vertical-align: top !important;
+            padding-bottom: 75px !important;
+            border: none !important;
+        }
+
+        .pili-sig-title {
+            font-weight: bold !important;
+            font-size: $pili-font-size-base !important;
+            margin-bottom: 2px !important;
+            color: #000000 !important;
+        }
+
+        .pili-sig-sub {
+            font-size: $pili-font-size-sub !important;
+            color: $pili-color-gray-light !important;
+            font-style: italic !important;
+        }
+    }
+
+    // --- Goods Dispatch Specific Styles (Nested under .pili-dispatch class extension) ---
+    &.pili-dispatch {
+        .pili-financial-block {
+            text-align: right !important;
+            margin-top: 10px !important;
+            font-size: $pili-font-size-base !important;
+            line-height: 1.4 !important;
+            margin-bottom: 8px !important;
+            padding-right: 5px !important;
+            page-break-inside: avoid !important;
+
+            div {
+                margin-bottom: 2px !important;
+            }
+
+            strong {
+                font-weight: bold !important;
+            }
+        }
+    }
+}

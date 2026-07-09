@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="stock.action_view_quants" model="ir.actions.server">
+            <field name="group_ids" eval="[
+                (4, ref('pili_inventory.group_stock_wa')),
+                (4, ref('pili_inventory.group_stock_wk'))
+            ]"/>
+    </record>
+</odoo>

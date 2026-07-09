@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Product Template Form View -->
+    <record id="product_template_form_view_sku" model="ir.ui.view">
+        <field name="name">product.template.form.sku</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Add new page for SKU Configuration after sales tab -->
+            <xpath expr="//page[@name='sales']" position="after">
+                <page string="SKU Configuration" name="sku_config">
+                    <group>
+                        <group string="Product Classification">
+                            <field name="gender"/>
+                            <field name="sku_year"/>
+                        </group>
+                        <group string="SKU Codes">
+                            <field name="brand_prefix" required="1"/>
+                            <field name="supplier_symbol" required="1"/>
+                            <field name="sku_product_code" readonly="1" force_save="1"/>
+                            <field name="sku_type_id" options="{'no_create': True, 'no_open': False}"/>
+                            <field name="sku_prefix" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <div class="alert alert-info" role="alert">
+                            <strong>SKU Format:</strong> P + Ký hiệu NCC + Mã SP + Loại SP + Giới tính + Năm + Màu + Size<br/>
+                            <strong>Example:</strong> PNIKE24WHIXLAOW25DOXL
+                        </div>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Add filter by collection in product search - simplified version -->
+    <record id="product_template_search_view_sku" model="ir.ui.view">
+        <field name="name">product.template.search.sku</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/field[last()]" position="after">
+                <separator/>
+                <filter string="Men" name="filter_men" domain="[('gender', '=', 'M')]"/>
+                <filter string="Women" name="filter_women" domain="[('gender', '=', 'W')]"/>
+                <filter string="Unisex" name="filter_unisex" domain="[('gender', '=', 'U')]"/>
+                <separator/>
+                <filter string="Gender" name="group_gender" context="{'group_by': 'gender'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Add columns in product list view -->
+    <record id="product_template_list_view_sku" model="ir.ui.view">
+        <field name="name">product.template.list.sku</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="gender" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

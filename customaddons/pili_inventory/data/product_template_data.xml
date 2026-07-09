@@ -1,0 +1,3309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="pt_1" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo Polo nữ chân bọ basic</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">650000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP019PLWW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_2" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Đầm xếp ly bản vai nhỏ</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">850000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP053DREWW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_3" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy xếp ly, bản lưng to</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP047SKWW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_4" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy xếp ly</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP045SKWW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_6" model="product.template" context="{'create_product_product': False}">
+            <field name="name">HỘP GIẤY (33 x 24 x 5) cm</field>
+            <field name="categ_id" ref="pili_inventory.pc_KHAC"></field>
+            <field name="type">consu</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">HG33x24x5</field>
+            <field name="barcode">8935364307569</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_7" model="product.template" context="{'create_product_product': False}">
+            <field name="name">V1 Elite</field>
+            <field name="categ_id" ref="pili_inventory.pc_PASSION"></field>
+            <field name="type">consu</field>
+            <field name="list_price">3200000</field>
+            <field name="default_code">PLPV1E</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_8" model="product.template" context="{'create_product_product': False}">
+            <field name="name">PR03 ELITE</field>
+            <field name="categ_id" ref="pili_inventory.pc_PASSION"></field>
+            <field name="type">consu</field>
+            <field name="list_price">3200000</field>
+            <field name="default_code">PLPPR03E</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_9" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Canvas Pili Phối</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">150000</field>
+            <field name="default_code">PBAGW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_10" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Combo băng tay</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">140000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PWRW25CB2</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_11" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Băng đầu</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">100000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PHEW25FU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_12" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần short nam sọc ngang</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">700000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKSHO025MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_13" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần short nam sọc 2 bên sườn</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">700000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKSHO024MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_14" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Sữa tắm nam Pili Perfume Body Wash (CTKM Không bán)</field>
+            <field name="categ_id" ref="pili_inventory.pc_KHAC"></field>
+            <field name="type">consu</field>
+            <field name="default_code">PL2025GIFTKM01</field>
+            <field name="barcode">8935364315083</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_15" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo Tanktop ATG nam bản vai to</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">330000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PATG002MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_16" model="product.template" context="{'create_product_product': False}">
+            <field name="name">TSHIRT nam basic trắng sọc nâu</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKPTS037MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_17" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Ttop bản vai to</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTT020MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_18" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần bảo hộ A nữ trơn</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">100000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKUND060AWW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_330" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần bảo hộ A nữ có sọc</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">100000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_19" model="product.template" context="{'create_product_product': False}">
+            <field name="name">SHORT dù nhăn nam 2 lớp</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKSHO032MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_20" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Tshirt nữ cổ tròn tay thường P</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTS012WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_21" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo nữ ba lỗ in logo</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">290000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKPTT055WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_22" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo nữ ba lỗ kẻ sọc</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">330000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKPTT054WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_23" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy xẻ tà, 2 lớp</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP049SKWW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_24" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy chữ A 2 lớp</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP046SKWW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_25" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy xòe xếp ly 2 lớp</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">590000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP050SKWW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_26" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Đầm xẻ tà bản vai nhỏ</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">850000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP052DREWW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_27" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy A phối viền lé</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP051SKWW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_28" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Mũ lưỡi trai Tennis 4P</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">350000</field>
+            <field name="default_code">PHCAPW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_29" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Mũ lưỡi trai full đầu 4P</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">350000</field>
+            <field name="default_code">PCAPW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_30" model="product.template" context="{'create_product_product': False}">
+            <field name="name">SHORT dù nhăn nam 2 lớp</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKSHO032MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_31" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần bảo hộ nữ</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">140000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKUND060WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_32" model="product.template" context="{'create_product_product': False}">
+            <field name="name">SHORT dù trơn nam 2 lớp</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKSHO035MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_33" model="product.template" context="{'create_product_product': False}">
+            <field name="name">SHORT nam 2 lớp, lớp trong ngắn</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">590000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKSHO029MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_34" model="product.template" context="{'create_product_product': False}">
+            <field name="name">SHORT nam 2 lớp, bản lưng đen</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKSHO026MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_35" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Short nữ 2 lớp, lớp trong ngắn</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">590000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKSHO028WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_36" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Short nữ 2 lớp, bản lưng đen</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKSHO027WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_37" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Hàng tặng PILI 2025 tri ân khách hàng</field>
+            <field name="categ_id" ref="pili_inventory.pc_KHAC"></field>
+            <field name="type">service</field>
+            <field name="default_code">PL2025GIFTKM</field>
+            <field name="barcode">8935364312631</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_38" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Đầm POLO có hoạ tiết</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">790000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP043DREWW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_39" model="product.template" context="{'create_product_product': False}">
+            <field name="name">POLO nữ form croptop</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP044WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_40" model="product.template" context="{'create_product_product': False}">
+            <field name="name">POLO nam sọc, cổ phối</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP058MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_41" model="product.template" context="{'create_product_product': False}">
+            <field name="name">POLO nam navy sọc ngang</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">690000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP057MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_42" model="product.template" context="{'create_product_product': False}">
+            <field name="name">POLO nam phối sọc</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">690000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP031MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_43" model="product.template" context="{'create_product_product': False}">
+            <field name="name">POLO nam sọc lưng</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">690000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP022MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_44" model="product.template" context="{'create_product_product': False}">
+            <field name="name">POLO nam basic, đánh chân bọ</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">650000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP023MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_45" model="product.template" context="{'create_product_product': False}">
+            <field name="name">TSHIRT nữ basic hoạ tiết chữ V </field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKPTS056WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_46" model="product.template" context="{'create_product_product': False}">
+            <field name="name">TSHIRT nam basic logo bản to</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">450000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKPTS042MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_47" model="product.template" context="{'create_product_product': False}">
+            <field name="name">TSHIRT nam basic logo trước ngực</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">450000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKPTS041MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_48" model="product.template" context="{'create_product_product': False}">
+            <field name="name">TSHIRT nam hoạ tiết chữ V</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKPTS039MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_49" model="product.template" context="{'create_product_product': False}">
+            <field name="name">TSHIRT nam hoạ tiết ngang</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKPTS038MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_50" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Nước lau vợt Pickleball</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">270000</field>
+            <field name="default_code">PLDDVSUW25</field>
+            <field name="barcode">8935364311016</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_51" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Polo nam cổ vai chính Limited</field>
+            <field name="categ_id" ref="pili_inventory.pc_LIMITED"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PPL01MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_52" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Polo nữ cổ vai chính Limited</field>
+            <field name="categ_id" ref="pili_inventory.pc_LIMITED"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PPL009WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_53" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Bóng Pickleball</field>
+            <field name="categ_id" ref="pili_inventory.pc_PASSION"></field>
+            <field name="type">consu</field>
+            <field name="list_price">60000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PLPBALL</field>
+            <field name="barcode">8935364310828</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_54" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo Tanktop nam bản vai to</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_55" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo Tshirt nam tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTS003MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_56" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo Tshirt nữ tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTS012WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_57" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Ba lô</field>
+            <field name="categ_id" ref="pili_inventory.pc_PASSION"></field>
+            <field name="type">consu</field>
+            <field name="list_price">2200000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PLPSPBALO</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_58" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Pickleball Power Tour</field>
+            <field name="categ_id" ref="pili_inventory.pc_PASSION"></field>
+            <field name="type">consu</field>
+            <field name="list_price">4000000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PLPSPPOWER</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_59" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Pickleball V1 Pro Tour</field>
+            <field name="categ_id" ref="pili_inventory.pc_PASSION"></field>
+            <field name="type">consu</field>
+            <field name="list_price">450000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PLPSPV1PRO</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_60" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Pickleball PR03</field>
+            <field name="categ_id" ref="pili_inventory.pc_PASSION"></field>
+            <field name="type">consu</field>
+            <field name="list_price">2700000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PLPSPPR03</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_61" model="product.template" context="{'create_product_product': False}">
+            <field name="name">3K Beginner</field>
+            <field name="categ_id" ref="pili_inventory.pc_PASSION"></field>
+            <field name="type">consu</field>
+            <field name="list_price">1800000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PLPSP3K</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_62" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy chữ A, có sọc </field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">590000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PSKI59WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_63" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Tshirt croptop nữ solid</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTTUP67WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_64" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-top fit nữ in ombre</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">450000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTTUP53WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_65" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Tshirt nữ tay thường in ombre</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">590000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTSUP52WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_66" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Tshirt nữ tay raglan cầu vai</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">590000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTSUP51WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_67" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-top nam vai bản to in ombre</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">450000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTTUP37MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_68" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Tshirt nam tay thường in ombre</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">590000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTSUP36MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_69" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Tshirt nam tay raglan có cầu vai</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">590000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTSUP35MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_70" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Sữa tắm nữ Pili Perfume Boby Shower Gel</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">259000</field>
+            <field name="default_code">PLBDWWW25S1</field>
+            <field name="barcode">8935364309853</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_71" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Sữa tắm nam Pili Perfume Body Wash</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">259000</field>
+            <field name="default_code">PLBDWMW25S1</field>
+            <field name="barcode">8935364309846</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_72" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-top fit nữ solid, bản vai nhỏ</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTTUP53AWW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_73" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần short nam 2 lớp, lót đen</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">590000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PSHOUP39MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_74" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-top nam vai bản to solid</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PLBDWMW25S1</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_75" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Giày The Roger Pro2</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">4800000</field>
+            <field name="default_code">PLSHMW25RGPRO2</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_76" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Body mist Sporty Charm 06</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">259000</field>
+            <field name="default_code">PLBDMUW25SC06</field>
+            <field name="barcode">8935364308832</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_77" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Body mist Queen Of Night 05</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">259000</field>
+            <field name="default_code">PLBDMUW25QON05</field>
+            <field name="barcode">8935364308825</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_78" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Body mist Over Night 04</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">259000</field>
+            <field name="default_code">PLBDMUW25ON04</field>
+            <field name="barcode">8935364308818</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_79" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Body mist Fresh Water 03</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">259000</field>
+            <field name="default_code">PLBDMUW25FW03</field>
+            <field name="barcode">8935364308801</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_80" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Amakrik VT Tour - The Legend GoldenSnake</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">4199000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACAMVTGOLSNAKE</field>
+            <field name="barcode">8935364308795</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_81" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Khăn thấm thể thao Pili</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="default_code">PTOW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_82" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Ttop bản vai to</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTT020MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_83" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Tshirt nữ cổ tròn tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTS012WW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_84" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Tshirt nam cổ tròn tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTS003MW25</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_85" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Toner Dưỡng ẩm da</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">199000</field>
+            <field name="uom_id" ref="uom_chai"></field>
+            <field name="default_code">PLTONERUW25S1</field>
+            <field name="barcode">8935364308368</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_86" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Pickleball Franklin màu xanh dương</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">2550000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLBAGFRANS1</field>
+            <field name="barcode">8935364307781</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_87" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo Thun KNL</field>
+            <field name="categ_id" ref="pili_inventory.pc_KHAC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="default_code">PKKNL001W25TSWH</field>
+            <field name="barcode">8935364308351</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_88" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Xịt mụn lưng Acne Control Clarifying</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">389000</field>
+            <field name="uom_id" ref="uom_chai"></field>
+            <field name="default_code">PLXMLUW25</field>
+            <field name="barcode">8935364308344</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_89" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Kem chống nắng cho nam Men Sport</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">359000</field>
+            <field name="uom_id" ref="uom_chai"></field>
+            <field name="default_code">PLKCNMW25</field>
+            <field name="barcode">8935364308337</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_90" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Soam Retail</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">199000</field>
+            <field name="uom_id" ref="uom_chai"></field>
+            <field name="default_code">PLSOAMW25S1</field>
+            <field name="barcode">8935364308320</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_91" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Joola Modta-15 16mm Trắng</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">6500000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACJM16MMWH</field>
+            <field name="barcode">8935364308269</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_92" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Joola Modta-15 14mm Trắng</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">6500000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACJM14MMWH</field>
+            <field name="barcode">8935364308252</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_93" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Amakrik VT Tour Đen</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">3850000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACAMVTBL</field>
+            <field name="barcode">8935364308245</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_94" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Amakrik 18K 3D Pro1 14mm</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">2950000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACAM18K3DPR114M</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_95" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Amakrik 18K 3D Pro1 16mm</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">2750000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACAM183DPR1</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_96" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Amakrik 18K 3D Tour 16mm</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">2499000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACAM18K3D</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_97" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Amakrik 18K Pro1 14mm</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">2950000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACAM18KPR114MM</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_98" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Amakrik 18K Pro1 16mm</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">2750000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACAM18KPR1</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_99" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Amakrik T700 Pro1</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">2550000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACAMT700PR1</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_100" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Amakrik 18K Tour 16mm</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">2499000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACAM18K</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_101" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Amakrik MT Tour 16mm</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">1999000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACAMMT</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_102" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Amakrik TX Tour</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">2199000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACAMTX</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_103" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Balo Franklin</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">750000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLBALOFR</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_104" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Bóng Franklin X40 Thi Đấu Xanh lá</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">70000</field>
+            <field name="uom_id" ref="uom_qua"></field>
+            <field name="default_code">PLBALLX40GR</field>
+            <field name="barcode">8935364307996</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_105" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Franklin Tempo 12 Trắng</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">3680000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACFRDY14WH</field>
+            <field name="barcode">8935364307989</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_106" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Franklin Dynasty 14mm</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">3680000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACFRDY14</field>
+            <field name="barcode">8935364307972</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_107" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Franklin Dynasty 16mm</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">2199000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACFRDY</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_108" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Franklin Signature 13</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">2550000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACFRSI13</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_109" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Engage pro 1</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">5800000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACEGPRO1</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_110" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Engage pro 160</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">5800000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACEGPRO160</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_111" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt Engage Mx Maxx</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">4800000</field>
+            <field name="uom_id" ref="uom_chai"></field>
+            <field name="default_code">PLRACEGMX</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_112" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Kem chống nắng cho nữ Women Sport</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">359000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLKCNWW25WS</field>
+            <field name="barcode">8935364307774</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_113" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Body mist Magic in The Eyes 02</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">259000</field>
+            <field name="uom_id" ref="uom_chai"></field>
+            <field name="default_code">PLBDMUW25ME02</field>
+            <field name="barcode">8935364307767</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+
+        <record id="pt_114" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Body mist Unique Charm 01</field>
+            <field name="categ_id" ref="pili_inventory.pc_COSMETIC"></field>
+            <field name="type">consu</field>
+            <field name="list_price">259000</field>
+            <field name="uom_id" ref="uom_chai"></field>
+            <field name="default_code">PLBDMUW25UC01</field>
+            <field name="barcode">8935364307750</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_115" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi đựng vợt Pili Logo chữ P</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">350000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PBAG02W24WHP</field>
+            <field name="barcode">8935364307743</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_116" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Bình nước trắng kèm ống hút inox 750ml</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">290000</field>
+            <field name="default_code">TUSTRP01W24WH750</field>
+            <field name="barcode">8935364307668</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_117" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Bình nước Pili trắng 500ml</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">350000</field>
+            <field name="default_code">TUP01W24WH500</field>
+            <field name="barcode">8935364307651</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_118" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Bình nước Pili logo chữ P đen 500ml</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">290000</field>
+            <field name="default_code">TUPPW24BL500</field>
+            <field name="barcode">8935364307644</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_119" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt proton S4 mặt dài</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">7990000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACKETS4MD</field>
+            <field name="barcode">8935364307729</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_120" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt proton S3 mặt dài</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">6990000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACKETS3MD</field>
+            <field name="barcode">8935364307712</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_121" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt proton S2 mặt dài</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">5990000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PLRACKETS2MD</field>
+            <field name="barcode">8935364307705</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_122" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt proton S1 mặt dài</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">7500000</field>
+            <field name="default_code">PLRACKETS1MD</field>
+            <field name="barcode">8935364307699</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_123" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Polo nữ cổ chính tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PPL009WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_124" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Polo nam cổ chính tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PPL01MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_125" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Đầm Polo có cổ</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">790000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP019PLWW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_126" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Đầm nữ - xếp ly 2 bên</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">890000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP004DREWW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_127" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy xếp ly</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP014SKIWW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_128" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy Nữ in logo Pili</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP005SKIWW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_129" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Short Nữ 1 lớp - mổ túi thân sau</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP006SHOWW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_130" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần Short Nam 1 lớp-Logo Pili</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP015SHOMW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_131" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo polo nữ</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP011PLWW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_133" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần Short Nữ 2 lớp</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP008SHOWW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_134" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần Short Nam 2 lớp</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP018SHOMW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_135" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-shirt nam rả phối màu</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">590000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP003TSMW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_136" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-shirt nam in sọc vai</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP001TSMW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_137" model="product.template" context="{'create_product_product': False}">
+            <field name="name">TSHIRT CỔ TRÒN Nữ</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP020TSWW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_138" model="product.template" context="{'create_product_product': False}">
+            <field name="name">TSHIRT CỔ TRÒN Nam</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP021TSM24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_139" model="product.template" context="{'create_product_product': False}">
+            <field name="name">POLO nam</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">690000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP013TSMW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_140" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Polo nữ cổ chính tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PPL01WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_141" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Polo nam cổ chính tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PPL01MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_142" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo thun Tshirt sọc chéo Staff - Trắng - L</field>
+            <field name="categ_id" ref="pili_inventory.pc_NOIBO"></field>
+            <field name="type">consu</field>
+            <field name="default_code">PTS02STAFF24WHL</field>
+            <field name="barcode">8935364305176</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_143" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo thun Tshirt 2 sọc Staff</field>
+            <field name="categ_id" ref="pili_inventory.pc_NOIBO"></field>
+            <field name="type">consu</field>
+            <field name="default_code">PTS01STAFF24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_144" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo polo Staff</field>
+            <field name="categ_id" ref="pili_inventory.pc_NOIBO"></field>
+            <field name="type">consu</field>
+            <field name="default_code">PPL01STAFF24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_145" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quạt cầm tay Pili</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="default_code">PHFANW24WHFR</field>
+            <field name="barcode">8935364305114</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_146" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Combo 3 vớ cao xù</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">250000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3W24CHFU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_147" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Combo 3 vớ trung xù</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">220000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3W24CMFU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_148" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Combo 3 vớ ngắn xù</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">190000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3W24CSFU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_149" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Polo nữ cổ vai chính</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PPL009WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_150" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Polo nam cổ chính tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PPL01MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_151" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Combo 2 Băng tay PILI</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">140000</field>
+            <field name="default_code">PWRCB2W24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_152" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Combo 2 headband</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">180000</field>
+            <field name="default_code">PHECB2W24FU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_153" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Băng đầu</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">100000</field>
+            <field name="default_code">PHEW24FU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_154" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Combo 3 khăn thể thao Pili đủ màu</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="default_code">PTOCB3W24FR</field>
+            <field name="barcode">8935364304575</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_155" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Khăn thể thao Pili</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">150000</field>
+            <field name="default_code">PTOW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_156" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Nón nửa đầu</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">290000</field>
+            <field name="default_code">PHCAPW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_157" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Nón két</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">350000</field>
+            <field name="default_code">PCAPW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_158" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Combo 3 vớ cao xù (01)</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">250000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3W24CHFU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_159" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Combo 3 vớ trung xù (01)</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">220000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3W24CMFU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_160" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Combo 3 vớ ngắn xù (01)</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">190000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3W24CSFU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_161" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy form chữ A - Trắng - L</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PPSKI018WW24WHL</field>
+            <field name="barcode">8935364304483</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_162" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy form xoè xếp ly</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PSKI019WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_163" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Tote PILI Fashion</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="default_code">PBAGW24WHFR</field>
+            <field name="barcode">8935364304377</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_164" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Đầm nữ form xoè - Bản vai nhỏ</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">850000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PDRE024WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_165" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy form chữ A</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PSKI018WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_166" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần short nam running 2 lớp</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PSHO008MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_167" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần short nam running ống nhỏ</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PSHO007MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_168" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Tshirt nữ cổ tròn tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTS012WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_169" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Polo nữ cổ vai chính</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PPL009WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_170" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-top nam bản vai nhỏ lưng kín</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">290000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTT023MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_171" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-top nam bản vai to</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">320000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTT020MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_172" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-shirt nam cổ tròn tay raglan</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTS022MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_173" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-shirt nam cổ tròn tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTS003MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_174" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Polo nam cổ chính tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PPL01MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_176" model="product.template" context="{'create_product_product': False}">
+            <field name="name">CB 3 Vớ Nữ Cao Xù</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">250000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3WW24CHFU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_177" model="product.template" context="{'create_product_product': False}">
+            <field name="name">CB 3 Vớ Nữ Trung Xù</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">220000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3WW24CMFU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_178" model="product.template" context="{'create_product_product': False}">
+            <field name="name">CB 3 Vớ Nữ Ngắn Xù</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">190000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3WW24CSFU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_179" model="product.template" context="{'create_product_product': False}">
+            <field name="name">CB 3 Vớ Nữ Cao Trơn</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">175000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3WW24CHPL</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_180" model="product.template" context="{'create_product_product': False}">
+            <field name="name">CB 3 Vớ Nữ Trung Trơn</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">160000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3WW24CMPL</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_181" model="product.template" context="{'create_product_product': False}">
+            <field name="name">CB 3 Vớ Nữ Ngắn Trơn</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">125000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3WW24CSPL</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_182" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Nón nửa đầu - Trắng - Freesize</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">290000</field>
+            <field name="default_code">PHCAPW24WHFR</field>
+            <field name="barcode">8935364303011</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_183" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Nón két - Trắng - Freesize</field>
+            <field name="categ_id" ref="pili_inventory.pc_PHUKIEN"></field>
+            <field name="type">consu</field>
+            <field name="list_price">350000</field>
+            <field name="default_code">PCAPW24WHFR</field>
+            <field name="barcode">8935364303004</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_184" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo t-top croptop nữ</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">290000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTT011WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_185" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Áo t-top nữ khoét sâu</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">290000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTT010WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_186" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Tshirt nữ cổ tròn tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTS012WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_187" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Polo nữ cổ vai chính</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PPL009WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_188" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Đầm nữ form xoè - Bản vai nhỏ</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">850000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PDRE024WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_189" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Dress form xoè bản vai kín</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PDRE025WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_190" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy form xoè xếp ly</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PSKI019WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_191" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Chân váy form chữ A</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PSKI018WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_192" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần short nữ running vải dù</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PSHO017WW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_193" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-top nam bản vai nhỏ lưng kín</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">290000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTT023MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_194" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-top nam bản vai to</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">320000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTT020MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_195" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-shirt nam cổ tròn tay raglan</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTS022MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_196" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần short nam running 2 lớp</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PSHO008MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_197" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Quần short nam running ống nhỏ xẻ tà</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PSHO007MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_198" model="product.template" context="{'create_product_product': False}">
+            <field name="name">T-shirt nam cổ tròn tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTS003MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_199" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Polo nam cổ chính tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PPL01MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_200" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Tshirt nam cổ tròn tay thường</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PTS021MW24</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+
+        <record id="pt_202" model="product.template" context="{'create_product_product': False}">
+            <field name="name">CB 3 Vớ Nam Cao Xù</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">250000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3MW24CHFU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_203" model="product.template" context="{'create_product_product': False}">
+            <field name="name">CB 3 Vớ Nam Trung Xù</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">220000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3MW24CMFU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_204" model="product.template" context="{'create_product_product': False}">
+            <field name="name">CB 3 Vớ Nam Ngắn Xù</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">190000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3MW24CSFU</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_205" model="product.template" context="{'create_product_product': False}">
+            <field name="name">CB 3 Vớ Nam Cao Trơn</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">1750000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3MW24CHPL</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_206" model="product.template" context="{'create_product_product': False}">
+            <field name="name">CB 3 Vớ Nam Trung Trơn</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">160000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3MW24CMPL</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_207" model="product.template" context="{'create_product_product': False}">
+            <field name="name">CB 3 Vớ Nam Ngắn Trơn</field>
+            <field name="categ_id" ref="pili_inventory.pc_SO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">125000</field>
+            <field name="uom_id" ref="uom_goi"></field>
+            <field name="default_code">PSOCB3MW24CSPL</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_208" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi đựng vợt Pili Thể Thao</field>
+            <field name="categ_id" ref="pili_inventory.pc_THETHAO"></field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">PBAG01W24WHPILI</field>
+            <field name="barcode">8935364307736</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_209" model="product.template" context="{'create_product_product': False}">
+            <field name="name">TÚI GIẤY PILI (35x25x10)</field>
+            <field name="categ_id" ref="pili_inventory.pc_KHAC"></field>
+            <field name="type">consu</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">TGPL35x25x10</field>
+            <field name="barcode">2000000000107</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_210" model="product.template" context="{'create_product_product': False}">
+            <field name="name">TÚI GIẤY PILI (26x18x8)</field>
+            <field name="categ_id" ref="pili_inventory.pc_KHAC"></field>
+            <field name="type">consu</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">TG26x18x8</field>
+            <field name="barcode">2000000000091</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_211" model="product.template" context="{'create_product_product': False}">
+            <field name="name">JOOLA HC-40 (12PACK)</field>
+            <field name="type">consu</field>
+            <field name="list_price">790000</field>
+            <field name="default_code">JOOBLHC12P</field>
+            <field name="barcode">600303</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_212" model="product.template" context="{'create_product_product': False}">
+            <field name="name">JOOLA HC-40 (3PACK)</field>
+            <field name="type">consu</field>
+            <field name="list_price">250000</field>
+            <field name="default_code">JOOBLHC03P</field>
+            <field name="barcode">600302</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_213" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Bóng JOOLA_600093</field>
+            <field name="type">consu</field>
+            <field name="list_price">50000</field>
+            <field name="uom_id" ref="uom_trai"></field>
+            <field name="default_code">JOOBLHC1</field>
+            <field name="barcode">600093</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_214" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện joola _ 18903</field>
+            <field name="type">consu</field>
+            <field name="list_price">180000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOACTWWT</field>
+            <field name="barcode">18903</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_215" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA - 300666</field>
+            <field name="type">consu</field>
+            <field name="list_price">1550000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDGRFCP12</field>
+            <field name="barcode">300666</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_216" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện JOOLA_18563</field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOACPCVSD</field>
+            <field name="barcode">18563</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_217" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi JOOLA _17417</field>
+            <field name="type">consu</field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOACPCVAG</field>
+            <field name="barcode">17417</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_218" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện JOOLA _17319</field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOACPERP4EGT30</field>
+            <field name="barcode">17319</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_219" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện JOOLA _17318</field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOACPERP4EGT28</field>
+            <field name="barcode">17318</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_220" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện JOOLA _17320</field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOACMAGP4EGT28</field>
+            <field name="barcode">17320</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_221" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện JOOLA _17321</field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOACMAGP4EGT30</field>
+            <field name="barcode">17321</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_222" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện JOOLA _17322</field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOACSCOP4EGT28</field>
+            <field name="barcode">17322</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_223" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện JOOLA _17323</field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOACSCOP4EGT30</field>
+            <field name="barcode">17323</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_224" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện JOOLA _17324</field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOACHYPP4EGT28</field>
+            <field name="barcode">17324</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_225" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện JOOLA _17325</field>
+            <field name="type">consu</field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOACHYPP4EGT30</field>
+            <field name="barcode">17325</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_226" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện JOOLA _600004</field>
+            <field name="type">consu</field>
+            <field name="list_price">450000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOACRPGBK</field>
+            <field name="barcode">600004</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_227" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện JOOLA _600005</field>
+            <field name="type">consu</field>
+            <field name="list_price">450000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOACRPGWT</field>
+            <field name="barcode">600005</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_228" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Mũ JOOLA _15225</field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOHTPBVWTSM</field>
+            <field name="barcode">15225</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_229" model="product.template" context="{'create_product_product': False}">
+            <field name="name">JOOLA Unisex Reversible Bucket Hat (White/Leopard) - S/M</field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">JOOHTURBWTSM</field>
+            <field name="barcode">15223</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_230" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Mũ JOOLA _15222</field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOHTURBBKLXL</field>
+            <field name="barcode">15222</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_231" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Mũ JOOLA _15221</field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOHTURBBKSM</field>
+            <field name="barcode">15221</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_232" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện Joola _ 14577</field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOHTEVGRSM</field>
+            <field name="barcode">14577</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_233" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện Joola _ 14576</field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOHTEVNVSM</field>
+            <field name="barcode">14576</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_329" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện Joola _ 14575</field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOHTEVWTSM</field>
+            <field name="barcode">14575</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_234" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện Joola _ 14574</field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOHTEVGRSM</field>
+            <field name="barcode">14574</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_235" model="product.template" context="{'create_product_product': False}">
+            <field name="name">JOOLA Essential Cap</field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">JOOHTEC</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_236" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện joola _ 14568</field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOHTECGNSM</field>
+            <field name="barcode">14568</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_237" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện Joola _ 14567</field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOHTECGRSM</field>
+            <field name="barcode">14567</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_238" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện Joola _ 14566</field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOHTECNVSM</field>
+            <field name="barcode">14566</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_239" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Phụ kiện Joola _ 14565</field>
+            <field name="type">consu</field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOHTECWTSM</field>
+            <field name="barcode">14565</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_240" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600338</field>
+            <field name="type">consu</field>
+            <field name="list_price">2890000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGTEBWT</field>
+            <field name="barcode">600338</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_241" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600337</field>
+            <field name="type">consu</field>
+            <field name="list_price">2890000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGTEBRD</field>
+            <field name="barcode">600337</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_242" model="product.template" context="{'create_product_product': False}">
+            <field name="name">JOOLA Tour Elite Pickleball Bag</field>
+            <field name="type">consu</field>
+            <field name="list_price">2890000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">JOOBGTEB</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_243" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600335</field>
+            <field name="type">consu</field>
+            <field name="list_price">2890000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGTEBLT</field>
+            <field name="barcode">600335</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_244" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600334</field>
+            <field name="type">consu</field>
+            <field name="list_price">2890000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGTEBBL</field>
+            <field name="barcode">600334</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_245" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600332</field>
+            <field name="type">consu</field>
+            <field name="list_price">3690000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGTEPWT</field>
+            <field name="barcode">600332</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_246" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600331</field>
+            <field name="type">consu</field>
+            <field name="list_price">3690000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGTEPTT</field>
+            <field name="barcode">600331</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_247" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600330</field>
+            <field name="type">consu</field>
+            <field name="list_price">3690000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGTEPNV</field>
+            <field name="barcode">600330</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_248" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600329</field>
+            <field name="type">consu</field>
+            <field name="list_price">3690000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGTEPBK</field>
+            <field name="barcode">600329</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_249" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600045</field>
+            <field name="type">consu</field>
+            <field name="list_price">1290000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGESBGR</field>
+            <field name="barcode">600045</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_250" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600043</field>
+            <field name="type">consu</field>
+            <field name="list_price">1290000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGESBBK</field>
+            <field name="barcode">600043</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_251" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600042</field>
+            <field name="type">consu</field>
+            <field name="list_price">1090000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGEBBST</field>
+            <field name="barcode">600042</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_252" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600041</field>
+            <field name="type">consu</field>
+            <field name="list_price">1090000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGEBBLM</field>
+            <field name="barcode">600041</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_253" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600040</field>
+            <field name="type">consu</field>
+            <field name="list_price">1090000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGEBBGR</field>
+            <field name="barcode">600040</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_254" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600039</field>
+            <field name="type">consu</field>
+            <field name="list_price">1090000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGEBBBK</field>
+            <field name="barcode">600039</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_255" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600038</field>
+            <field name="type">consu</field>
+            <field name="list_price">2290000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGETBWT</field>
+            <field name="barcode">600038</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_256" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600037</field>
+            <field name="type">consu</field>
+            <field name="list_price">2290000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGETBLT</field>
+            <field name="barcode">600037</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_257" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi Joola_600036</field>
+            <field name="type">consu</field>
+            <field name="list_price">2290000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGETBBK</field>
+            <field name="barcode">600036</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_258" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Balo Joola_600035</field>
+            <field name="type">consu</field>
+            <field name="list_price">2290000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGEBPLT</field>
+            <field name="barcode">600035</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_259" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Balo Joola_600034</field>
+            <field name="type">consu</field>
+            <field name="list_price">2290000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGEBPGR</field>
+            <field name="barcode">600034</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_260" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Balo Joola_600033</field>
+            <field name="type">consu</field>
+            <field name="list_price">2290000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGEBPBK</field>
+            <field name="barcode">600033</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_261" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi JOOLA_15387</field>
+            <field name="type">consu</field>
+            <field name="list_price">1550000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGVIIBPGR</field>
+            <field name="barcode">15387</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_262" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Túi JOOLA_15386</field>
+            <field name="type">consu</field>
+            <field name="list_price">1550000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGVIIBPBK</field>
+            <field name="barcode">15386</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_263" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Balo JOOLA - 15220</field>
+            <field name="type">consu</field>
+            <field name="list_price">1550000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOBGAGABP</field>
+            <field name="barcode">15220</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_264" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600400</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOPDHYPDV16GR</field>
+            <field name="barcode">600400</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_264" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600400</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOPDHYPDV16GR</field>
+            <field name="barcode">600400</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_264" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600400</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOPDHYPDV16GR</field>
+            <field name="barcode">600400</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_264" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600400</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOPDHYPDV16GR</field>
+            <field name="barcode">600400</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_264" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600400</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOPDHYPDV16GR</field>
+            <field name="barcode">600400</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_264" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600400</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOPDHYPDV16GR</field>
+            <field name="barcode">600400</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_264" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600400</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cai"></field>
+            <field name="default_code">JOOPDHYPDV16GR</field>
+            <field name="barcode">600400</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_264" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600400</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDHYPDV16GR</field>
+            <field name="barcode">600400</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_265" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600398</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDHYPDV16BL</field>
+            <field name="barcode">600398</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_266" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600396</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDSCODV16GR</field>
+            <field name="barcode">600396</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_267" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600394</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDSCODV16BL</field>
+            <field name="barcode">600394</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_268" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600392</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDPERDV16GR</field>
+            <field name="barcode">600392</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_269" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600390</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDPERDV16BL</field>
+            <field name="barcode">600390</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_270" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600284</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDHYPDV16RD</field>
+            <field name="barcode">600284</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_271" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600282</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDSCODV16RD</field>
+            <field name="barcode">600282</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_272" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600280</field>
+            <field name="type">consu</field>
+            <field name="list_price">3150000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDPERDV16RD</field>
+            <field name="barcode">600280</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_273" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600388</field>
+            <field name="type">consu</field>
+            <field name="list_price">2650000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDAGAHV16YL</field>
+            <field name="barcode">600388</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_274" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600386</field>
+            <field name="type">consu</field>
+            <field name="list_price">2650000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDAGAHV16GR</field>
+            <field name="barcode">600386</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_275" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600384</field>
+            <field name="type">consu</field>
+            <field name="list_price">2650000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDSCOHV16YL</field>
+            <field name="barcode">600384</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_276" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600382</field>
+            <field name="type">consu</field>
+            <field name="list_price">2650000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDSCOHV16GR</field>
+            <field name="barcode">600382</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_277" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600380</field>
+            <field name="type">consu</field>
+            <field name="list_price">2650000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDPERHV16YL</field>
+            <field name="barcode">600380</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_278" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600378</field>
+            <field name="type">consu</field>
+            <field name="list_price">2650000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDPERHV16GR</field>
+            <field name="barcode">600378</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_279" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600278</field>
+            <field name="type">consu</field>
+            <field name="list_price">2650000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDAGAHV16RD</field>
+            <field name="barcode">600278</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_280" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600276</field>
+            <field name="type">consu</field>
+            <field name="list_price">2650000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDSCOHV16RD</field>
+            <field name="barcode">600276</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_281" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600274</field>
+            <field name="type">consu</field>
+            <field name="list_price">2650000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDPERHV16RD</field>
+            <field name="barcode">600274</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_282" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA _ 300840</field>
+            <field name="type">consu</field>
+            <field name="list_price">7250000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDGRFIV16</field>
+            <field name="barcode">300840</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_283" model="product.template" context="{'create_product_product': False}">
+            <field name="name">SS25 Agassi IV 16mm (Global)</field>
+            <field name="type">consu</field>
+            <field name="list_price">7250000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">JOOPDAGAIV16</field>
+            <field name="barcode">300837</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_284" model="product.template" context="{'create_product_product': False}">
+            <field name="name">SS25 Agassi IV 14mm (Global)</field>
+            <field name="type">consu</field>
+            <field name="list_price">7250000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">JOOPDAGAIV14</field>
+            <field name="barcode">300834</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_285" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA _ 300831</field>
+            <field name="type">consu</field>
+            <field name="list_price">7250000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDHYPIV16</field>
+            <field name="barcode">300831</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_286" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA _ 300828</field>
+            <field name="type">consu</field>
+            <field name="list_price">7250000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDHYPIV14</field>
+            <field name="barcode">300828</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_287" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA _ 300825</field>
+            <field name="type">consu</field>
+            <field name="list_price">7250000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDHSMIV16</field>
+            <field name="barcode">300825</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_288" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA _ 300822</field>
+            <field name="type">consu</field>
+            <field name="list_price">7250000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDSCOIV14</field>
+            <field name="barcode">300822</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_289" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA _ 300819</field>
+            <field name="type">consu</field>
+            <field name="list_price">7250000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDSCOIV16</field>
+            <field name="barcode">300819</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_290" model="product.template" context="{'create_product_product': False}">
+            <field name="name">SS25 Magnus IV 16mm (Global)</field>
+            <field name="type">consu</field>
+            <field name="list_price">7250000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">JOOPDMAGIV16</field>
+            <field name="barcode">300816</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_291" model="product.template" context="{'create_product_product': False}">
+            <field name="name">SS25 Magnus IV 14mm (Global)</field>
+            <field name="type">consu</field>
+            <field name="list_price">7250000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">JOOPDMAGIV14</field>
+            <field name="barcode">300813</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_292" model="product.template" context="{'create_product_product': False}">
+            <field name="name">SS25 Perseus IV 16mm (Global)</field>
+            <field name="type">consu</field>
+            <field name="list_price">7250000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">JOOPDPERIV16</field>
+            <field name="barcode">300810</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_293" model="product.template" context="{'create_product_product': False}">
+            <field name="name">SS25 Perseus IV 14mm (Global)</field>
+            <field name="type">consu</field>
+            <field name="list_price">7250000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">JOOPDPERIV14</field>
+            <field name="barcode">300807</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_294" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600595</field>
+            <field name="type">consu</field>
+            <field name="list_price">7890000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDGRAV16GN</field>
+            <field name="barcode">600595</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_295" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600592</field>
+            <field name="type">consu</field>
+            <field name="list_price">7890000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDAGAV16BL</field>
+            <field name="barcode">600592</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_296" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600589</field>
+            <field name="type">consu</field>
+            <field name="list_price">7890000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDAGAV14BL</field>
+            <field name="barcode">600589</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_297" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600583</field>
+            <field name="type">consu</field>
+            <field name="list_price">7890000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDHYPV16BL</field>
+            <field name="barcode">600583</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_298" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600580</field>
+            <field name="type">consu</field>
+            <field name="list_price">7890000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDHYPV14BL</field>
+            <field name="barcode">600580</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_299" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Kosmos Pro V Federico Staksrud Surge Green 16mm (Global)</field>
+            <field name="type">consu</field>
+            <field name="list_price">7890000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">JOOPDKOSV16GN</field>
+            <field name="barcode">600577</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_300" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Kosmos Pro V Tyson McGuffin Surge Green 14mm (Global)</field>
+            <field name="type">consu</field>
+            <field name="list_price">7890000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">JOOPDKOSV14GN</field>
+            <field name="barcode">600574</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_301" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600571</field>
+            <field name="type">consu</field>
+            <field name="list_price">7890000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDSCOV16GN</field>
+            <field name="barcode">600571</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_302" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600568</field>
+            <field name="type">consu</field>
+            <field name="list_price">7890000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDSCOV16YL</field>
+            <field name="barcode">600568</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_303" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600565</field>
+            <field name="type">consu</field>
+            <field name="list_price">7890000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDSCOV14YL</field>
+            <field name="barcode">600565</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_304" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Perseus Pro V Simone Jardim Breeze Blue 16mm (Global)</field>
+            <field name="type">consu</field>
+            <field name="list_price">7890000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">JOOPDPERV16BL</field>
+            <field name="barcode">600562</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_305" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600559</field>
+            <field name="type">consu</field>
+            <field name="list_price">7890000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDPERV16RD</field>
+            <field name="barcode">600559</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_306" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA_600556</field>
+            <field name="type">consu</field>
+            <field name="list_price">7890000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDPERV16RD</field>
+            <field name="barcode">600556</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_307" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA - 600135</field>
+            <field name="type">consu</field>
+            <field name="list_price">5290000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDHYP3D16</field>
+            <field name="barcode">600135</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_308" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA - 600127</field>
+            <field name="type">consu</field>
+            <field name="list_price">5290000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDSCO3D14</field>
+            <field name="barcode">600127</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_309" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA - 600123</field>
+            <field name="type">consu</field>
+            <field name="list_price">5290000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDMAG3D14</field>
+            <field name="barcode">600123</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_310" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA - 600121</field>
+            <field name="type">consu</field>
+            <field name="list_price">5290000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDPER3D16</field>
+            <field name="barcode">600121</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_311" model="product.template" context="{'create_product_product': False}">
+            <field name="name">Vợt JOOLA - 600119</field>
+            <field name="type">consu</field>
+            <field name="list_price">5290000</field>
+            <field name="uom_id" ref="uom_cay"></field>
+            <field name="default_code">JOOPDPER3D14</field>
+            <field name="barcode">600119</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_312" model="product.template" context="{'create_product_product': False}">
+            <field name="name">MOVE-Đầm ballerina dây kéo</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PE006DRWW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_313" model="product.template" context="{'create_product_product': False}">
+            <field name="name">MOVE-Áo Polo nam viền cổ</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="list_price">690000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PE007PLMW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_314" model="product.template" context="{'create_product_product': False}">
+            <field name="name">ESS-Quần short legging nữ basic</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="list_price">420000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PE004LEGWW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_315" model="product.template" context="{'create_product_product': False}">
+            <field name="name">ESS-Quần legging nữ basic</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="list_price">420000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PE003LEGWW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_316" model="product.template" context="{'create_product_product': False}">
+            <field name="name">ESS-Áo sport bra basic có tay</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="list_price">450000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PE002BAWW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_317" model="product.template" context="{'create_product_product': False}">
+                <field name="name">ESS-V1-Áo tshirt nam basic</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PH002TSMW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_318" model="product.template" context="{'create_product_product': False}">
+            <field name="name">ESS-Chân Váy Thể Thao quả trám</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="list_price">590000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP046SKWW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_319" model="product.template" context="{'create_product_product': False}">
+            <field name="name">ESS-Polo croptop nữ quả trám</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP044PLWW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_320" model="product.template" context="{'create_product_product': False}">
+            <field name="name">ESS-Chân Váy Thể Thao chữ A</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP018SKWW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_321" model="product.template" context="{'create_product_product': False}">
+            <field name="name">ESS-Áo polo croptop nữ basic</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="list_price">490000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP011PLWW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_322" model="product.template" context="{'create_product_product': False}">
+            <field name="name">ESS-Chân Váy Thể Thao Form Xòe</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="list_price">550000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP019SKWW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_323" model="product.template" context="{'create_product_product': False}">
+            <field name="name">ESS-Đầm Form Xoè Bản Vai Kín</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_QUANNU"></field>
+            <field name="list_price">950000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PKP025DRWW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_325" model="product.template" context="{'create_product_product': False}">
+            <field name="name">ESS-Áo Ttop croptop nữ khoét sâu</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="list_price">290000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PH003TTWW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_326" model="product.template" context="{'create_product_product': False}">
+            <field name="name">ESS-V1-Áo tshirt nam basic</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONAM"></field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PH002TSMW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+
+        <record id="pt_327" model="product.template" context="{'create_product_product': False}">
+            <field name="name">ESS-V1-Áo tshirt nữ basic</field>
+            <field name="type">consu</field>
+            <field name="categ_id" ref="pili_inventory.pc_AONU"></field>
+            <field name="list_price">390000</field>
+            <field name="uom_id" ref="uom_chiec"></field>
+            <field name="default_code">PH001TSWW26</field>
+            <field name="is_storable" eval="True"/>
+        </record>
+    </data>
+</odoo>

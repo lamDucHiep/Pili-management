@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pili_payment_form_options" inherit_id="payment.form" name="PILI Payment Form Options" priority="75">
+        <!-- Target only the payment methods section to avoid token list items.
+             Note: the input is inside t-call="payment.method_form", so we target by container. -->
+        <xpath expr="//div[@id='o_payment_methods']//li[@name='o_payment_option']" position="attributes">
+            <attribute name="class" add="pili-payment-option" separator=" "/>
+            <attribute name="class" remove="list-group-item" separator=" "/>
+            <attribute name="class" remove="d-flex" separator=" "/>
+            <attribute name="class" remove="flex-column" separator=" "/>
+            <attribute name="class" remove="gap-2" separator=" "/>
+            <attribute name="class" remove="py-3" separator=" "/>
+            <attribute name="class" remove="o_outline" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='o_payment_methods']//ul[@class='list-group']" position="attributes">
+            <attribute name="class" add="pili-payment-option-list" separator=" "/>
+        </xpath>
+    </template>
+
+    <template id="pili_payment_method_card" inherit_id="payment.method_form" name="PILI Payment Method Card" priority="75">
+        <xpath expr="//div[contains(@class,'d-flex') and contains(@class,'flex-wrap')]" position="replace">
+            <t t-set="provider_sudo" t-value="pm_sudo.provider_ids.filtered(lambda p: p in providers_sudo)[:1]"/>
+            <t t-set="inline_form_xml_id" t-value="provider_sudo.inline_form_view_id.xml_id"/>
+            <label class="pili-payment-option__wrap" t-attf-for="o_payment_method_{{pm_sudo.id}}">
+                <input t-attf-id="o_payment_method_{{pm_sudo.id}}"
+                       name="o_payment_radio"
+                       type="radio"
+                       t-att-checked="is_selected or (pm_sudo.code == 'cash_on_delivery' and not selected_token_id and not selected_method_id)"
+                       class="pili-payment-option__radio"
+                       data-payment-option-type="payment_method"
+                       t-att-data-payment-option-id="pm_sudo.id"
+                       t-att-data-payment-method-code="pm_sudo.code"
+                       t-att-data-provider-id="provider_sudo.id"
+                       t-att-data-provider-code="provider_sudo._get_code()"
+                       t-att-data-provider-state="provider_sudo.state"/>
+                <div class="pili-payment-option__card">
+                    <div class="pili-payment-option__ring">
+                        <div class="pili-payment-option__dot"/>
+                    </div>
+                    <span class="material-symbols-outlined pili-payment-option__icon" aria-hidden="true">
+                        <t t-if="pm_sudo.code == 'cash_on_delivery'">local_shipping</t>
+                        <t t-elif="pm_sudo.code == 'wire_transfer'">account_balance</t>
+                        <t t-elif="pm_sudo.code == 'payos'">account_balance_wallet</t>
+                        <t t-else="">payments</t>
+                    </span>
+                    <span class="pili-payment-option__text">
+                        <t t-if="pm_sudo.code == 'cash_on_delivery'">Thanh toán khi nhận hàng (COD)</t>
+                        <t t-elif="pm_sudo.code == 'wire_transfer'">Chuyển khoản ngân hàng</t>
+                        <t t-elif="pm_sudo.code == 'payos'">Ví điện tử (MoMo, ZaloPay)</t>
+                        <t t-else="" t-out="pm_sudo.name"/>
+                    </span>
+                </div>
+            </label>
+            <div name="o_payment_inline_form" class="d-none">
+                <t t-if="inline_form_xml_id and provider_sudo._should_build_inline_form(is_validation=mode == 'validation')"
+                   t-call="{{inline_form_xml_id}}">
+                    <t t-set="provider_id" t-value="provider_sudo.id"/>
+                </t>
+            </div>
+        </xpath>
+    </template>
+</odoo>

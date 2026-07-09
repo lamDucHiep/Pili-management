@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_pili_goship_connector" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.pili.goship.connector</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_pili_goship_shipments"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-truck"
+                        invisible="pili_goship_shipment_count == 0">
+                    <field name="pili_goship_shipment_count" widget="statinfo" string="GoShip Shipments"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//field[@name='client_order_ref']" position="after">
+                <field name="pili_goship_shipping_rate_key" placeholder="rate:..."/>
+                <field name="pili_goship_rate_snapshot_at" readonly="1"/>
+            </xpath>
+
+            <xpath expr="//page[@name='other_information']" position="before">
+                <page name="pili_goship" string="GoShip">
+                    <group>
+                        <group>
+                            <field name="pili_goship_tracking_code"/>
+                            <field name="pili_goship_last_status"/>
+                        </group>
+                        <group>
+                            <button name="action_create_pili_goship_shipment"
+                                    type="object"
+                                    string="Create / Retry GoShip Shipment"
+                                    class="btn-primary"
+                                    invisible="state != 'sale'"/>
+                            <button name="action_refresh_pili_goship_status"
+                                    type="object"
+                                    string="Refresh GoShip Status"
+                                    invisible="state != 'sale'"/>
+                        </group>
+                    </group>
+                    <group string="Last Error"
+                           invisible="pili_goship_last_status != 'failed'">
+                        <field name="pili_goship_last_error" nolabel="1" readonly="1"/>
+                    </group>
+                    <field name="pili_goship_shipment_ids" readonly="1">
+                        <list>
+                            <field name="create_date"/>
+                            <field name="shipment_code"/>
+                            <field name="tracking_display"/>
+                            <field name="carrier"/>
+                            <field name="service_name"/>
+                            <field name="fee" widget="monetary"/>
+                            <field name="status_text"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'created'"
+                                   decoration-danger="state == 'failed'"
+                                   decoration-muted="state == 'cancelled'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

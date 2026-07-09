@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="stockkeeper_group" model="res.groups">
+            <field name="name">Stock Keeper</field>
+            <field name="name@vi_VN">Thủ Kho</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="stockaccount_group" model="res.groups">
+            <field name="name">Stock Accountant</field>
+            <field name="name@vi_VN">Kế Toán Kho</field>
+            <field name="implied_ids" eval="[(4, ref('stockkeeper_group'))]"/>
+        </record>
+
+        <record id="stockoperator_group" model="res.groups">
+            <field name="name">Stock Operator</field>
+            <field name="name@vi_VN">Điều Chuyển Kho</field>
+            <field name="implied_ids" eval="[(4, ref('stockkeeper_group'))]"/>
+        </record>
+
+        <!-- PILI -->
+        <record id="pili_stockaccount_group" model="res.groups">
+            <field name="name">Pili Stock Accountant</field>
+            <field name="name@vi_VN">Kế Toán Kho Pili</field>
+            <field name="privilege_id" ref="stock.res_groups_privilege_inventory"/>
+            <field name="implied_ids" eval="[(4, ref('stockaccount_group'))]"/>
+            <field name="pili_allowed_warehouse_ids" eval="[
+                (4, ref('pili_inventory.wh_bd')),
+                (4, ref('pili_inventory.wh_td')),
+                (4, ref('pili_inventory.wh_dn')),
+                (4, ref('pili_inventory.wh_19_ndc'))
+            ]"/>
+        </record>
+
+        <record id="pili_td_stockoperator_group" model="res.groups">
+            <field name="name">Thu Duc Stock Operator</field>
+            <field name="name@vi_VN">Thủ Kho Tổng (Thủ Đức)</field>
+            <field name="privilege_id" ref="stock.res_groups_privilege_inventory"/>
+            <field name="implied_ids" eval="[(4, ref('stockoperator_group'))]"/>
+            <field name="pili_allowed_warehouse_ids" eval="[
+                (4, ref('pili_inventory.wh_td'))
+            ]"/>
+        </record>
+
+        <record id="pili_bd_stockkeeper_group" model="res.groups">
+            <field name="name">Binh Duong Stock Keeper</field>
+            <field name="name@vi_VN">Thủ Kho Bình Dương</field>
+            <field name="privilege_id" ref="stock.res_groups_privilege_inventory"/>
+            <field name="implied_ids" eval="[(4, ref('stockkeeper_group'))]"/>
+            <field name="pili_allowed_warehouse_ids" eval="[
+                (4, ref('pili_inventory.wh_bd'))
+            ]"/>
+        </record>
+
+        <record id="pili_dn_stockkeeper_group" model="res.groups">
+            <field name="name">Da Nang Stock Keeper</field>
+            <field name="name@vi_VN">Thủ Kho Đà Nẵng</field>
+            <field name="privilege_id" ref="stock.res_groups_privilege_inventory"/>
+            <field name="implied_ids" eval="[(4, ref('stockkeeper_group'))]"/>
+            <field name="pili_allowed_warehouse_ids" eval="[
+                (4, ref('pili_inventory.wh_dn'))
+            ]"/>
+        </record>
+
+        <record id="pili_ndc_stockkeeper_group" model="res.groups">
+            <field name="name">19 NDC Stock Keeper</field>
+            <field name="name@vi_VN">Thủ Kho 19 NĐC</field>
+            <field name="privilege_id" ref="stock.res_groups_privilege_inventory"/>
+            <field name="implied_ids" eval="[(4, ref('stockkeeper_group'))]"/>
+            <field name="pili_allowed_warehouse_ids" eval="[
+                (4, ref('pili_inventory.wh_19_ndc'))
+            ]"/>
+        </record>
+
+    </data>
+</odoo>

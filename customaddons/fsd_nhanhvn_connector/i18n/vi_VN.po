@@ -1,0 +1,526 @@
+﻿# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fsd_nhanhvn_connector
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-05-27 07:20+0000\n"
+"PO-Revision-Date: 2026-05-27 07:20+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: fsd_nhanhvn_connector
+#: encoding: utf-8
+msgid "Nhanh mapping warehouse"
+msgstr "Cấu hình kho Nhanh"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_warehouse_mapping__backend_id
+msgid "Nhanh config"
+msgstr "Cấu hình Nhanh "
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_warehouse_mapping__nhanh_depot_id
+msgid "Warehouse ID - Nhanh"
+msgstr "ID kho - Nhanh "
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_warehouse_mapping__nhanh_depot_name
+msgid "Name - Nhanh"
+msgstr "Tên Kho - Nhanh"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_warehouse_mapping__odoo_warehouse_id
+msgid "Warehouse Odoo"
+msgstr "Tên kho - Odoo"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_setting_config__name
+msgid "Configuration Name"
+msgstr "Tên cấu hình"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_setting_config__access_token_expired
+msgid "Token Expiry Date"
+msgstr "Ngày hết hạn Token"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_setting_config__api_test_response
+msgid "API Test Response"
+msgstr "Kết quả phản hồi từ API"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_setting_config__warehouse_mapping_ids
+msgid "Warehouse Mapping"
+msgstr "Mapping kho"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_setting_config__state
+msgid "Connection Status"
+msgstr "Trạng thái kết nối"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields.selection,name:fsd_nhanhvn_connector.selection__setting_config__state__draft
+msgid "New"
+msgstr "Mới"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields.selection,name:fsd_nhanhvn_connector.selection__setting_config__state__confirmed
+msgid "Confirmed"
+msgstr "Đã xác thực"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields.selection,name:fsd_nhanhvn_connector.selection__setting_config__state__failed
+msgid "Failed"
+msgstr "Lỗi kết nối"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "CONNECTION SUCCESSFUL (HTTP 200)!\n\nRaw data returned from Nhanh.vn:\n%s"
+msgstr "KẾT NỐI THÀNH CÔNG (HTTP 200)!\n\nDữ liệu thô trả về từ Nhanh.vn:\n%s"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "HTTP connection error %s\nError content: %s"
+msgstr "Lỗi kết nối HTTP %s\nNội dung lỗi: %s"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Could not connect to Nhanh.vn server: %s"
+msgstr "Không thể kết nối đến máy chủ Nhanh.vn: %s"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Network connection error when calling Nhanh.vn API!"
+msgstr "Lỗi kết nối mạng khi gọi API Nhanh.vn!"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Cannot connect to Nhanh.vn API. HTTP Status: %s"
+msgstr "Không thể kết nối API Nhanh.vn. HTTP Status: %s"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Nhanh error: %s"
+msgstr "Nhanh báo lỗi: %s"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Could not retrieve warehouse list"
+msgstr "Không lấy được danh sách kho"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+#: code:addons/fsd_nhanhvn_connector/wizards/nhanh_sync_quant_wizard.py:0
+msgid "Sync Successful!"
+msgstr "Đồng bộ thành công!"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Updated warehouse information from Nhanh.vn."
+msgstr "Đã cập nhật thông tin kho từ Nhanh.vn."
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "API execution error: %s"
+msgstr "Lỗi thực thi gọi API: %s"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Cannot connect to Nhanh.vn system. Error details: %s"
+msgstr "Không thể kết nối đến hệ thống Nhanh.vn. Chi tiết lỗi: %s"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Nhanh.vn API connection error: System returned HTTP code %s"
+msgstr "Lỗi kết nối API Nhanh.vn: Hệ thống trả về mã HTTP %s"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Nhanh.vn rejected the request with message: %s"
+msgstr "Nhanh.vn từ chối yêu cầu với thông báo: %s"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Unknown reason"
+msgstr "Không rõ nguyên nhân"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Product not found"
+msgstr "Không tìm thấy sản phẩm"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Warehouse mapping not configured"
+msgstr "Kho chưa được cấu hình mapping"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "No valid product data returned from Nhanh.vn."
+msgstr "Không có dữ liệu sản phẩm nào hợp lệ gửi về từ Nhanh.vn."
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Preview inventory data from Nhanh.vn"
+msgstr "Xem trước dữ liệu tồn kho từ Nhanh.vn"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_quant_line_wizard__is_selected
+msgid "Select"
+msgstr "Chọn"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_quant_line_wizard__nhanh_product_name
+msgid "Product Name"
+msgstr "Tên sản phẩm"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_quant_line_wizard__remain_qty
+msgid "Update Quantity"
+msgstr "Số lượng cập nhật"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_quant_line_wizard__nhanh_depot_id
+msgid "Nhanh Depot ID"
+msgstr "ID Kho Nhanh"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_quant_line_wizard__nhanh_depot_name
+msgid "Nhanh Depot"
+msgstr "Kho Nhanh"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_quant_line_wizard__remain_qty_cur
+msgid "Current Quantity"
+msgstr "Số lượng hiện tại"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_quant_line_wizard__status
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_quant_line_wizard__odoo_product_id
+msgid "Odoo Product"
+msgstr "Sản phẩm Odoo"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_quant_line_wizard__odoo_warehouse_id
+msgid "Odoo Warehouse"
+msgstr "Kho Odoo"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model,name:fsd_nhanhvn_connector.model_nhanh_sync_quant_line_wizard
+msgid "Product Line Details for Inventory Preview"
+msgstr "Chi tiết dòng sản phẩm xem trước tồn kho"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model,name:fsd_nhanhvn_connector.model_nhanh_sync_quant_wizard
+msgid "Inventory Sync Wizard from Nhanh.vn"
+msgstr "Wizard xem trước tồn kho từ Nhanh.vn"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_quant_wizard__line_ids
+msgid "Product Details"
+msgstr "Chi tiết sản phẩm"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/wizards/nhanh_sync_quant_wizard.py:0
+msgid "Please select at least one valid product to sync inventory quantity!"
+msgstr "Vui lòng chọn ít nhất một sản phẩm hợp lệ để đồng bộ số lượng tồn kho!"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/wizards/nhanh_sync_quant_wizard.py:0
+msgid "Odoo system error when updating stock quantity for product [%s]: %s"
+msgstr "Lỗi hệ thống Odoo khi cập nhật số lượng tồn cho sản phẩm [%s]: %s"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/wizards/nhanh_sync_quant_wizard.py:0
+msgid "Updated inventory for %s selected product lines."
+msgstr "Đã cập nhật tồn kho cho %s dòng sản phẩm được chọn."
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.ui.menu,name:fsd_nhanhvn_connector.menu_nhanh_config_category
+msgid "Nhanh API"
+msgstr "API Nhanh"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.ui.menu,name:fsd_nhanhvn_connector.menu_nhanh_setting_config
+msgid "Configuration"
+msgstr "Cấu hình"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.ui.menu,name:fsd_nhanhvn_connector.menu_nhanh_warehouse_mapping
+msgid "Warehouse Sync"
+msgstr "Đồng bộ kho"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_warehouse_mapping_list
+msgid "Nhanh - Odoo Warehouse Mapping List"
+msgstr "Danh sách liên kết kho Nhanh - Odoo"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_warehouse_mapping_form
+msgid "Warehouse Mapping Details"
+msgstr "Chi tiết liên kết Kho"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_warehouse_mapping_form
+msgid "Information from Nhanh"
+msgstr "Thông tin từ Nhanh"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_warehouse_mapping_form
+msgid "Odoo System"
+msgstr "Hệ thống Odoo"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.actions.act_window,name:fsd_nhanhvn_connector.action_nhanh_warehouse_mapping
+msgid "Warehouse Configuration"
+msgstr "Cấu hình kho hàng"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_warehouse_mapping_list
+msgid "No warehouse mapping data yet!"
+msgstr "Chưa có dữ liệu mapping kho!"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_warehouse_mapping_list
+msgid "Please go to \"Nhanh Configuration\", click the \"Sync Warehouses\" button to automatically synchronize data here."
+msgstr "Hãy vào mục \"Cấu hình Nhanh\", bấm nút \"Đồng bộ kho hàng\" để hệ thống tự động đồng bộ dữ liệu về đây."
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_setting_config_form
+msgid "Nhanh.vn Connection Configuration"
+msgstr "Cấu hình Kết nối Nhanh.vn"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_setting_config_form
+msgid "Test Connection"
+msgstr "Kiểm tra kết nối"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_setting_config_form
+msgid "Sync Warehouses"
+msgstr "Đồng bộ kho hàng"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_setting_config_form
+msgid "Sync Product Quantities"
+msgstr "Đồng bộ số lượng sản phẩm"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_setting_config_form
+msgid "Active"
+msgstr "Hoạt động"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_setting_config_form
+msgid "Inactive"
+msgstr "Dừng hoạt động"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_setting_config_form
+msgid "Example: Nhanh v3 Port Configuration..."
+msgstr "Ví dụ: Cấu hình cổng Nhanh v3..."
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_setting_config_form
+msgid "Connection Information"
+msgstr "Thông tin kết nối"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_setting_config_form
+msgid "Authentication (Token)"
+msgstr "Xác thực (Token)"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_setting_config_form
+msgid "Paste Access Token v3 here..."
+msgstr "Dán Access Token v3 vào đây..."
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_setting_config_form
+msgid "API Test Result"
+msgstr "Kết quả test API"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_setting_config_form
+msgid "Response from Nhanh.vn (JSON/Error) will display here after you click the 'Test Connection' button..."
+msgstr "Kết quả trả về từ Nhanh.vn (JSON/Lỗi) sẽ hiển thị ở đây sau khi bạn bấm nút 'Kiểm tra kết nối'..."
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_setting_config_list
+msgid "Nhanh Configuration List"
+msgstr "Danh sách cấu hình Nhanh"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.actions.act_window,name:fsd_nhanhvn_connector.action_setting_config
+msgid "Nhanh Configuration"
+msgstr "Cấu hình Nhanh"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_sync_quant_wizard_form
+msgid "Nhanh.vn Inventory Preview"
+msgstr "Xem trước tồn kho Nhanh.vn"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_sync_quant_wizard_form
+msgid "Please check the product list below carefully. The system has automatically deselected products that are not found or have not been configured for warehouse mapping in Odoo."
+msgstr "Vui lòng kiểm tra kỹ danh sách sản phẩm bên dưới. Hệ thống đã tự động loại bỏ (bỏ tích chọn) đối với các sản phẩm không tìm thấy hoặc chưa được cấu hình mapping kho trong Odoo."
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_sync_quant_wizard_form
+msgid "Confirm Stock Update"
+msgstr "Xác nhận cập nhật kho"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_sync_quant_wizard_form
+msgid "Cancel"
+msgstr "Hủy bỏ"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model,name:fsd_nhanhvn_connector.model_nhanh_sync_depot_wizard
+msgid "Warehouse Sync Wizard from Nhanh.vn"
+msgstr "Wizard đồng bộ kho hàng từ Nhanh.vn"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model,name:fsd_nhanhvn_connector.model_nhanh_sync_depot_line_wizard
+msgid "Warehouse Line Details for Preview"
+msgstr "Chi tiết dòng kho hàng xem trước"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_depot_wizard__backend_id
+msgid "Nhanh Configuration"
+msgstr "Cấu hình Nhanh"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_depot_wizard__line_ids
+msgid "Depot Details"
+msgstr "Chi tiết kho hàng"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_depot_line_wizard__is_selected
+msgid "Select"
+msgstr "Chọn"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_depot_line_wizard__nhanh_depot_id
+msgid "Nhanh Depot ID"
+msgstr "ID Kho Nhanh"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_depot_line_wizard__nhanh_depot_name
+msgid "Nhanh Depot Name"
+msgstr "Tên kho Nhanh"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_depot_line_wizard__odoo_warehouse_id
+msgid "Odoo Warehouse Matches"
+msgstr "Kho Odoo tương ứng"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.model.fields,field_description:fsd_nhanhvn_connector.field_nhanh_sync_depot_line_wizard__status
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/wizards/nhanh_sync_depot_wizard.py:0
+msgid "Please select at least one warehouse to save the mapping configuration!"
+msgstr "Vui lòng tích chọn ít nhất một kho hàng để lưu cấu hình mapping!"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/wizards/nhanh_sync_depot_wizard.py:0
+msgid "Mapping Successful!"
+msgstr "Liên kết thành công!"
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/wizards/nhanh_sync_depot_wizard.py:0
+msgid "Saved warehouse mapping configuration for %s lines."
+msgstr "Đã lưu cấu hình mapping kho cho %s dòng."
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/models/setting_config.py:0
+msgid "Nhanh.vn Warehouse Mapping Preview"
+msgstr "Xem trước cấu hình liên kết Kho Nhanh.vn"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_sync_depot_wizard_form
+msgid "Please review the Nhanh.vn warehouse list below. For depots marked as <strong>'Not Found'</strong>, please manually map them to an appropriate Odoo warehouse before confirming."
+msgstr "Vui lòng xem kỹ danh sách kho từ Nhanh.vn bên dưới. Đối với các kho có trạng thái là <strong>'Not Found'</strong> (Không tìm thấy), vui lòng tự chọn kho Odoo phù hợp trước khi xác nhận."
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_sync_depot_wizard_form
+msgid "Select Odoo Warehouse Manually..."
+msgstr "Chọn kho Odoo thủ công..."
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_sync_depot_wizard_form
+msgid "Save Mapping Config"
+msgstr "Lưu cấu hình Mapping"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.actions.act_window,name:fsd_nhanhvn_connector.action_nhanh_warehouse_mapping
+#: model:ir.ui.menu,name:fsd_nhanhvn_connector.menu_nhanh_warehouse_mapping
+msgid "Nhanh.vn Warehouse Mapping"
+msgstr "Liên kết Kho Nhanh.vn"
+
+#. module: fsd_nhanhvn_connector
+#: model:ir.ui.menu,name:fsd_nhanhvn_connector.menu_nhanh_warehouse_mapping_root
+msgid "Nhanh.vn Warehouses"
+msgstr "Kho hàng Nhanh.vn"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_warehouse_mapping_list
+msgid "No warehouse mapping found!"
+msgstr "Không tìm thấy cấu hình liên kết kho!"
+
+#. module: fsd_nhanhvn_connector
+#: model_terms:ir.ui.view,arch_db:fsd_nhanhvn_connector.view_nhanh_warehouse_mapping_list
+msgid "Click 'Sync Depots' from Nhanh Configuration to pull and map warehouses automatically."
+msgstr "Bấm nút 'Đồng bộ kho hàng' tại màn hình Cấu hình Nhanh để lấy và tự động bắt cặp các kho."
+
+#. module: fsd_nhanhvn_connector
+#. odoo-python
+#: code:addons/fsd_nhanhvn_connector/wizards/nhanh_sync_depot_wizard.py:0
+msgid ""
+"Configuration Duplication!\n"
+"You cannot map multiple Nhanh.vn depots to the same Odoo warehouse: [%s].\n"
+"Please review your selection before saving!"
+msgstr ""
+"Trùng lặp cấu hình!\n"
+"Bạn không thể gán nhiều Kho hàng từ Nhanh.vn vào cùng một Kho Odoo: [%s].\n"
+"Vui lòng kiểm tra lại danh sách chọn trước khi lưu!"

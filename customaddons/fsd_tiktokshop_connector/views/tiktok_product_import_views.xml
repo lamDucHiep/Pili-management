@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tiktok_product_import_batch_list" model="ir.ui.view">
+        <field name="name">tiktok.product.import.batch.list</field>
+        <field name="model">tiktok.product.import.batch</field>
+        <field name="arch" type="xml">
+            <list string="TikTok Product Import Batches">
+                <field name="name"/>
+                <field name="shop_id"/>
+                <field name="state"/>
+                <field name="total_products"/>
+                <field name="created_bindings"/>
+                <field name="updated_bindings"/>
+                <field name="matched_skus"/>
+                <field name="unmatched_skus"/>
+                <field name="error_count"/>
+                <field name="started_at"/>
+                <field name="finished_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tiktok_product_import_batch_form" model="ir.ui.view">
+        <field name="name">tiktok.product.import.batch.form</field>
+        <field name="model">tiktok.product.import.batch</field>
+        <field name="arch" type="xml">
+            <form string="TikTok Product Import Batch">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,running,done,error"/>
+                    <button name="action_view_lines" string="View Lines" type="object"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="shop_id"/>
+                            <field name="started_at" readonly="1"/>
+                            <field name="finished_at" readonly="1"/>
+                        </group>
+                        <group string="Summary">
+                            <field name="total_products" readonly="1"/>
+                            <field name="created_bindings" readonly="1"/>
+                            <field name="updated_bindings" readonly="1"/>
+                            <field name="matched_skus" readonly="1"/>
+                            <field name="unmatched_skus" readonly="1"/>
+                            <field name="error_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Import Lines">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="tiktok_product_id"/>
+                                    <field name="tiktok_title"/>
+                                    <field name="tiktok_sku_id"/>
+                                    <field name="seller_sku"/>
+                                    <field name="barcode"/>
+                                    <field name="matched_product_id"/>
+                                    <field name="match_method"/>
+                                    <field name="state"/>
+                                    <field name="error"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Logs">
+                            <field name="log" widget="text" readonly="1"/>
+                        </page>
+                        <page string="Raw Response">
+                            <field name="raw_response" widget="text" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tiktok_product_import_batch_search" model="ir.ui.view">
+        <field name="name">tiktok.product.import.batch.search</field>
+        <field name="model">tiktok.product.import.batch</field>
+        <field name="arch" type="xml">
+            <search string="TikTok Product Import Batches">
+                <field name="name"/>
+                <field name="shop_id"/>
+                <filter name="filter_running" string="Running" domain="[('state', '=', 'running')]"/>
+                <filter name="filter_done" string="Done" domain="[('state', '=', 'done')]"/>
+                <filter name="filter_error" string="Error" domain="[('state', '=', 'error')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tiktok_product_import_batch" model="ir.actions.act_window">
+        <field name="name">Import Batches</field>
+        <field name="res_model">tiktok.product.import.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_tiktok_product_import_line_list" model="ir.ui.view">
+        <field name="name">tiktok.product.import.line.list</field>
+        <field name="model">tiktok.product.import.line</field>
+        <field name="arch" type="xml">
+            <list string="TikTok Product Import Lines">
+                <field name="batch_id"/>
+                <field name="shop_id"/>
+                <field name="tiktok_product_id"/>
+                <field name="tiktok_title"/>
+                <field name="tiktok_sku_id"/>
+                <field name="seller_sku"/>
+                <field name="barcode"/>
+                <field name="matched_product_id"/>
+                <field name="match_method"/>
+                <field name="state"/>
+                <field name="error"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tiktok_product_import_line_form" model="ir.ui.view">
+        <field name="name">tiktok.product.import.line.form</field>
+        <field name="model">tiktok.product.import.line</field>
+        <field name="arch" type="xml">
+            <form string="TikTok Product Import Line">
+                <header>
+                    <button name="action_apply_mapping" string="Apply Mapping" type="object" class="oe_highlight"/>
+                    <button name="action_ignore" string="Ignore" type="object"/>
+                    <button name="action_reset_to_need_mapping" string="Reset to Need Mapping" type="object"/>
+                    <field name="state" widget="statusbar" statusbar_visible="matched,need_mapping,imported,ignored,error"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="TikTok">
+                            <field name="batch_id" readonly="1"/>
+                            <field name="shop_id" readonly="1"/>
+                            <field name="tiktok_product_id" readonly="1"/>
+                            <field name="tiktok_title" readonly="1"/>
+                            <field name="tiktok_sku_id" readonly="1"/>
+                            <field name="seller_sku" readonly="1"/>
+                            <field name="barcode" readonly="1"/>
+                            <field name="tiktok_variant_name" readonly="1"/>
+                        </group>
+                        <group string="Mapping">
+                            <field name="match_method" readonly="1"/>
+                            <field name="match_confidence" readonly="1"/>
+                            <field name="matched_product_tmpl_id"/>
+                            <field name="matched_product_id" domain="[('product_tmpl_id', '=', matched_product_tmpl_id)]"/>
+                            <field name="product_binding_id" readonly="1"/>
+                            <field name="sku_binding_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Error">
+                            <field name="error" widget="text" readonly="1"/>
+                        </page>
+                        <page string="Raw Product">
+                            <field name="raw_product_data" widget="text" readonly="1"/>
+                        </page>
+                        <page string="Raw SKU">
+                            <field name="raw_sku_data" widget="text" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tiktok_product_import_line_search" model="ir.ui.view">
+        <field name="name">tiktok.product.import.line.search</field>
+        <field name="model">tiktok.product.import.line</field>
+        <field name="arch" type="xml">
+            <search string="TikTok Product Import Lines">
+                <field name="batch_id"/>
+                <field name="shop_id"/>
+                <field name="tiktok_product_id"/>
+                <field name="tiktok_sku_id"/>
+                <field name="seller_sku"/>
+                <field name="matched_product_id"/>
+                <filter name="filter_need_mapping" string="Need Mapping" domain="[('state', '=', 'need_mapping')]"/>
+                <filter name="filter_imported" string="Imported" domain="[('state', '=', 'imported')]"/>
+                <filter name="filter_error" string="Error" domain="[('state', '=', 'error')]"/>
+                <filter name="filter_missing_odoo_product" string="Missing Odoo Product" domain="[('matched_product_id', '=', False)]"/>
+                <filter name="filter_has_tiktok_product_id" string="Has TikTok Product ID" domain="[('tiktok_product_id', '!=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tiktok_product_import_line" model="ir.actions.act_window">
+        <field name="name">Import Lines</field>
+        <field name="res_model">tiktok.product.import.line</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

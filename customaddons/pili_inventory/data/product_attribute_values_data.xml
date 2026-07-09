@@ -1,0 +1,736 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <data noupdate="1">
+    <!-- Color -->
+        <record id="pav_color_red" model="product.attribute.value">
+            <field name="name">Đỏ</field>
+            <field name="attribute_id" ref="pa_color"></field>
+            <field name="html_color">#FF0000</field>        
+        </record>
+
+        <record id= "pav_color_white" model="product.attribute.value">
+            <field name="name">Trắng</field>
+            <field name="attribute_id" ref="pa_color"></field>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_black" model="product.attribute.value">
+            <field name="name">Đen</field>
+            <field name="attribute_id" ref="pa_color"></field>
+            <field name="html_color">#000000</field>
+        </record>
+
+        <record id="pav_color_navy" model="product.attribute.value">
+            <field name="name">Navy</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#000080</field>
+        </record>
+
+        <record id="pav_color_green" model="product.attribute.value">
+            <field name="name">Xanh lá</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#008000</field>
+        </record>
+
+        <record id="pav_color_pink" model="product.attribute.value">
+            <field name="name">Hồng</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFC0CB</field>
+        </record>
+
+        <record id="pav_color_mint" model="product.attribute.value">
+            <field name="name">Xanh Mint</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#98FF98</field>
+        </record>
+
+        <record id="pav_color_yellow" model="product.attribute.value">
+            <field name="name">Vàng</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFD700</field>
+        </record>
+
+        <record id="pav_color_blue" model="product.attribute.value">
+            <field name="name">Xanh</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#0000FF</field>
+        </record>
+
+        <record id="pav_color_ocean_blue" model="product.attribute.value">
+            <field name="name">Xanh biển</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#1E90FF</field>
+        </record>
+
+        <record id="pav_color_pastel_pink" model="product.attribute.value">
+            <field name="name">Hồng pastel</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFD1DC</field>
+        </record>
+
+        <record id="pav_color_dark_red" model="product.attribute.value">
+            <field name="name">Đỏ đô</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#8B0000</field>
+        </record>
+
+        <record id="pav_color_beige" model="product.attribute.value">
+            <field name="name">Be</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#F5F5DC</field>
+        </record>
+
+        <record id="pav_color_light_gray" model="product.attribute.value">
+            <field name="name">Xám</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#808080</field>
+        </record>
+
+        <record id="pav_color_dark_gray" model="product.attribute.value">
+            <field name="name">Xám đậm</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#404040</field>
+        </record>
+
+        <record id="pav_color_brown" model="product.attribute.value">
+            <field name="name">Nâu</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#8B4513</field>
+        </record>
+
+        <record id="pav_color_orange" model="product.attribute.value">
+            <field name="name">Cam</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFA500</field>
+        </record>
+
+        <record id="pav_color_purple" model="product.attribute.value">
+            <field name="name">Tím</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#800080</field>
+        </record>
+
+        <record id="pav_color_cobalt" model="product.attribute.value">
+            <field name="name">Xanh coban</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#0047AB</field>
+        </record>
+
+        <record id="pav_color_sky_blue" model="product.attribute.value">
+            <field name="name">Xanh da trời</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#87CEEB</field>
+        </record>
+
+        <record id="pav_color_khaki" model="product.attribute.value">
+            <field name="name">Xanh Khaki</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#6B8E23</field>
+        </record>
+
+        <record id="pav_color_green_white" model="product.attribute.value">
+            <field name="name">Xanh lá phối trắng</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#2E8B57</field>
+        </record>
+
+        <record id="pav_color_blue_white" model="product.attribute.value">
+            <field name="name">Xanh dương phối trắng</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#1E90FF</field>
+        </record>
+
+        <record id="pav_color_pink_white" model="product.attribute.value">
+            <field name="name">Hồng phối trắng</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFC0CB</field>
+        </record>
+
+        <record id="pav_color_white_green" model="product.attribute.value">
+            <field name="name">Trắng phối xanh lá</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_white_navy" model="product.attribute.value">
+            <field name="name">Trắng phối navy</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_navy_white" model="product.attribute.value">
+            <field name="name">Navy phối trắng</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#000080</field>
+        </record>
+
+        <record id="pav_color_blue_mix_white" model="product.attribute.value">
+            <field name="name">Xanh phối trắng</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#0000FF</field>
+        </record>
+
+        <record id="pav_color_white_blue" model="product.attribute.value">
+            <field name="name">Trắng phối xanh</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_moss_green" model="product.attribute.value">
+            <field name="name">Xanh rêu</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#556B2F</field>
+        </record>
+
+        <record id="pav_color_white_sky_blue" model="product.attribute.value">
+            <field name="name">Trắng phối xanh dương</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_pink_orange" model="product.attribute.value">
+            <field name="name">Hồng cam</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FF8C69</field>
+        </record>
+
+        <record id="pav_color_pink_purple" model="product.attribute.value">
+            <field name="name">Hồng tím</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#DA70D6</field>
+        </record>
+
+        <record id="pav_color_dark_blue_black" model="product.attribute.value">
+            <field name="name">Xanh đen</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#0A1A2F</field>
+        </record>
+
+        <record id="pav_color_white_brown_stripe" model="product.attribute.value">
+            <field name="name">Trắng sọc nâu</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <!-- <field name="html_color">#FFFFFF</field> -->
+        </record>
+
+        <record id="pav_color_white_navy_stripe" model="product.attribute.value">
+            <field name="name">Trắng sọc navy</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <!-- <field name="html_color">#FFFFFF</field> -->
+        </record>
+
+        <record id="pav_color_white_green_stripe" model="product.attribute.value">
+            <field name="name">Trắng sọc xanh lá</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <!-- <field name="html_color">#FFFFFF</field> -->
+        </record>
+
+        <record id="pav_color_navy_white_mix" model="product.attribute.value">
+            <field name="name">navy phối trắng</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#000080</field>
+        </record>
+
+        <record id="pav_color_white_black_mix" model="product.attribute.value">
+            <field name="name">trắng phối đen</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_white_pink_mix" model="product.attribute.value">
+            <field name="name">trắng phối hồng</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_com_green" model="product.attribute.value">
+            <field name="name">xanh cốm</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#9ACD32</field>
+        </record>
+
+         <record id="pav_color_green_red_stripe" model="product.attribute.value">
+            <field name="name">Xanh lá kẽ đỏ</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#008000</field>
+        </record>
+
+       <record id="pav_color_blue_purple" model="product.attribute.value">
+            <field name="name">xanh tím</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#6A5ACD</field>
+        </record>
+
+        <record id="pav_color_lemon_yellow" model="product.attribute.value">
+            <field name="name">Vàng chanh</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFF700</field>
+        </record>
+
+        <record id="pav_color_light_yellow" model="product.attribute.value">
+            <field name="name">Vàng nhạt</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFEB99</field>
+        </record>
+
+        <record id="pav_color_light_blue" model="product.attribute.value">
+            <field name="name">Xanh dương nhạt</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#ADD8E6</field>
+        </record>
+
+        <record id="pav_color_bright_green" model="product.attribute.value">
+            <field name="name">Xanh sáng</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#32CD32</field>
+        </record>
+
+        <record id="pav_color_dark_green" model="product.attribute.value">
+            <field name="name">Xanh đậm</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#006400</field>
+        </record>
+
+        <record id="pav_color_white_rice" model="product.attribute.value">
+            <field name="name">Trắng gạo</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFEF0</field>
+        </record>
+
+        <record id="pav_color_red_11" model="product.attribute.value">
+            <field name="name">Đỏ 11</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#CC0000</field>
+        </record>
+
+    <!-- Size -->
+        <record id="pav_size_s" model="product.attribute.value">
+            <field name="name">S</field>
+            <field name="attribute_id" ref="pa_size"></field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="pav_size_m" model="product.attribute.value">
+            <field name="name">M</field>
+            <field name="attribute_id" ref="pa_size"></field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="pav_size_l" model="product.attribute.value">
+            <field name="name">L</field>
+            <field name="attribute_id" ref="pa_size"></field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="pav_size_xl" model="product.attribute.value">
+            <field name="name">XL</field>
+            <field name="attribute_id" ref="pa_size"></field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="pav_size_xxl" model="product.attribute.value">
+            <field name="name">XXL</field>
+            <field name="attribute_id" ref="pa_size"></field>
+            <field name="sequence">50</field>
+        </record>
+
+    <!-- New color variants for pt_59-61 -->
+        <record id="pav_color_black_new" model="product.attribute.value">
+            <field name="name">Đen Mới</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#000000</field>
+        </record>
+
+        <record id="pav_color_red_new" model="product.attribute.value">
+            <field name="name">Đỏ Mới</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FF0000</field>
+        </record>
+
+        <record id="pav_color_pink_new" model="product.attribute.value">
+            <field name="name">Hồng Mới</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFC0CB</field>
+        </record>
+
+        <record id="pav_color_green_new" model="product.attribute.value">
+            <field name="name">Xanh Lá Mới</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#008000</field>
+        </record>
+
+        <record id="pav_color_dark_green_new" model="product.attribute.value">
+            <field name="name">Xanh Đậm Mới</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#006400</field>
+        </record>
+
+        <record id="pav_color_light_blue_new" model="product.attribute.value">
+            <field name="name">Xanh Nhạt Mới</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#ADD8E6</field>
+        </record>
+
+        <record id="pav_color_white_basic" model="product.attribute.value">
+            <field name="name">Trắng Basic</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_white_flower_leaf" model="product.attribute.value">
+            <field name="name">Trắng Hoa Lá</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_white_p_letter" model="product.attribute.value">
+            <field name="name">Trắng Chữ P</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_white_indigo" model="product.attribute.value">
+            <field name="name">Trắng Indigo</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_gold" model="product.attribute.value">
+            <field name="name">Vàng</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFD700</field>
+        </record>
+
+        <record id="pav_color_camouflage" model="product.attribute.value">
+            <field name="name">Camo</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#95B46B</field>
+        </record>
+
+        <record id="pav_color_white_yellow" model="product.attribute.value">
+            <field name="name">Trắng Vàng</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFACD</field>
+        </record>
+
+        <record id="pav_color_usa" model="product.attribute.value">
+            <field name="name">USA</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#0052CC</field>
+        </record>
+
+        <!-- Color variants P and 01 series for pt_146-148 combo socks -->
+        <record id="pav_color_pink_p" model="product.attribute.value">
+            <field name="name">Hồng P</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFC0CB</field>
+        </record>
+
+        <record id="pav_color_pink_01" model="product.attribute.value">
+            <field name="name">Hồng 01</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFC0CB</field>
+        </record>
+
+        <record id="pav_color_cobalt_p" model="product.attribute.value">
+            <field name="name">Xanh coban P</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#0047AB</field>
+        </record>
+
+        <record id="pav_color_cobalt_01" model="product.attribute.value">
+            <field name="name">Xanh coban 01</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#0047AB</field>
+        </record>
+
+        <record id="pav_color_moss_green_p" model="product.attribute.value">
+            <field name="name">Xanh rêu P</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#556B2F</field>
+        </record>
+
+        <record id="pav_color_moss_green_01" model="product.attribute.value">
+            <field name="name">Xanh rêu 01</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#556B2F</field>
+        </record>
+
+        <record id="pav_color_blue_p" model="product.attribute.value">
+            <field name="name">Xanh P</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#0000FF</field>
+        </record>
+
+        <record id="pav_color_blue_01" model="product.attribute.value">
+            <field name="name">Xanh 01</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#0000FF</field>
+        </record>
+
+        <record id="pav_color_white_p" model="product.attribute.value">
+            <field name="name">Trắng P</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_white_01" model="product.attribute.value">
+            <field name="name">Trắng 01</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+        <record id="pav_color_blue_7" model="product.attribute.value">
+            <field name="name">Xanh dương 7</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#1E90FF</field>
+        </record>
+
+        <record id="pav_color_pink_19" model="product.attribute.value">
+            <field name="name">Hồng 19</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFC0CB</field>
+        </record>
+
+        <record id="pav_color_blue_16" model="product.attribute.value">
+            <field name="name">Xanh 16</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#0000FF</field>
+        </record>
+
+        <record id="pav_color_gray_17" model="product.attribute.value">
+            <field name="name">Xám 17</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#A9A9A9</field>
+        </record>
+
+        <record id="pav_color_green_4" model="product.attribute.value">
+            <field name="name">Xanh ngọc 4</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#20B2AA</field>
+        </record>
+
+        <record id="pav_color_blue_22" model="product.attribute.value">
+            <field name="name">Xanh mực 22</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#000080</field>
+        </record>
+
+        <record id="pav_color_green_6" model="product.attribute.value">
+            <field name="name">Xanh ngọc 6</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#20B2AA</field>
+        </record>
+
+        <record id="pav_color_orange_4" model="product.attribute.value">
+            <field name="name">Cam 4</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FF8C00</field>
+        </record>
+
+        <record id="pav_color_red_11" model="product.attribute.value">
+            <field name="name">Đỏ 11</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#DC143C</field>
+        </record>
+
+        <record id="pav_color_blue_12" model="product.attribute.value">
+            <field name="name">Xanh mực 12</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#000080</field>
+        </record>
+
+        <record id="pav_color_yellow_9" model="product.attribute.value">
+            <field name="name">Vàng 9</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFD700</field>
+        </record>
+
+        <record id="pav_color_blue_11" model="product.attribute.value">
+            <field name="name">Xanh blue 11</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#0000FF</field>
+        </record>
+
+        <record id="pav_color_pink_5" model="product.attribute.value">
+            <field name="name">Hồng 5</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFC0CB</field>
+        </record>
+
+        <record id="pav_color_orange_3" model="product.attribute.value">
+            <field name="name">Cam 3</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFA500</field>
+        </record>
+
+        <record id="pav_color_white_2" model="product.attribute.value">
+            <field name="name">Trắng 2</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_blue_5" model="product.attribute.value">
+            <field name="name">Xanh navy 5</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#000080</field>
+        </record>
+
+        <record id="pav_color_white_1" model="product.attribute.value">
+            <field name="name">Trắng 1</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_blue_pastel_15" model="product.attribute.value">
+            <field name="name">Xanh Pastel 15</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#ADD8E6</field>
+        </record>
+
+        <record id="pav_color_purple_11" model="product.attribute.value">
+            <field name="name">Tím 11</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#800080</field>
+        </record>
+
+        <record id="pav_color_white_10" model="product.attribute.value">
+            <field name="name">Trắng 10</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_brown_13" model="product.attribute.value">
+            <field name="name">Nâu 13</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#8B4513</field>
+        </record>
+
+        <record id="pav_color_pink_20" model="product.attribute.value">
+            <field name="name">Hồng 20</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFC0CB</field>
+        </record>
+
+        <record id="pav_color_pastel_pink_18" model="product.attribute.value">
+            <field name="name">Hồng pastel 18</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFD1DC</field>
+        </record>
+
+        <record id="pav_color_blue_23" model="product.attribute.value">
+            <field name="name">Xanh đen 23</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#000080</field>
+        </record>
+
+        <record id="pav_color_blue_16" model="product.attribute.value">
+            <field name="name">Xanh 16</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#0000FF</field>
+        </record>
+
+        <record id="pav_color_white_11" model="product.attribute.value">
+            <field name="name">Trắng gạo 11</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFEF0</field>
+        </record>
+
+        <record id="pav_color_green_grass" model="product.attribute.value">
+            <field name="name">Xanh lá mạ</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#9ACD32</field>
+        </record>
+
+        <record id="pav_color_blue_4" model="product.attribute.value">
+            <field name="name">Xanh blue 4</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#0000FF</field>
+        </record>
+
+        <record id="pav_color_khaki_10" model="product.attribute.value">
+            <field name="name">Xanh Khaki 10</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#6B8E23</field>
+        </record>
+
+        <record id="pav_color_dark_gray_2" model="product.attribute.value">
+            <field name="name">Xám đậm</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#404040</field>
+        </record>
+
+        <record id="pav_color_gray_3" model="product.attribute.value">
+            <field name="name">Xám 3</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#808080</field>
+        </record>
+
+        <record id="pav_color_black_12" model="product.attribute.value">
+            <field name="name">Đen 12</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#000000</field>
+        </record>
+
+        <record id="pav_color_white_red" model="product.attribute.value">
+            <field name="name">Trắng phối đỏ</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <!-- pt_152 system colors -->
+        <record id="pav_color_green_cobalt" model="product.attribute.value">
+            <field name="name">Xanh lá phối Cobalt</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#2E8B57</field>
+        </record>
+
+        <record id="pav_color_black_cobalt" model="product.attribute.value">
+            <field name="name">Đen phối Cobalt</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#000000</field>
+        </record>
+
+        <record id="pav_color_black_green" model="product.attribute.value">
+            <field name="name">Đen phối Xanh lá</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#000000</field>
+        </record>
+
+        <record id="pav_color_white_cobalt" model="product.attribute.value">
+            <field name="name">Trắng phối Cobalt</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#FFFFFF</field>
+        </record>
+
+        <record id="pav_color_club_green" model="product.attribute.value">
+            <field name="name">Club Green</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#228B22</field>
+        </record>
+
+        <record id="pav_color_gravity_gray" model="product.attribute.value">
+            <field name="name">Gravity Gray</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#6B7280</field>
+        </record>
+
+        <record id="pav_color_teal" model="product.attribute.value">
+            <field name="name">Xanh cam</field>
+            <field name="attribute_id" ref="pa_color"/>
+            <field name="html_color">#20B2AA</field>
+        </record>
+
+        <record id="pav_size_sm" model="product.attribute.value">
+            <field name="name">S/M</field>
+            <field name="attribute_id" ref="pa_size"></field>
+            <field name="sequence">15</field>
+        </record>
+
+        <record id="pav_size_lxl" model="product.attribute.value">
+            <field name="name">L/XL</field>
+            <field name="attribute_id" ref="pa_size"></field>
+            <field name="sequence">35</field>
+        </record>
+
+
+
+
+    </data>
+
+</odoo>

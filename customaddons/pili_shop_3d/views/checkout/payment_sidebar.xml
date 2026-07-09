@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pili_payment_checkout_layout" inherit_id="website_sale.checkout_layout" name="PILI Payment Checkout Layout" priority="58">
+        <xpath expr="//div[hasclass('o_total_card')]//div[hasclass('d-none') and hasclass('d-lg-block')]" position="replace">
+            <div class="d-none d-lg-block" t-if="pili_checkout_payment_page">
+                <t t-call="website_sale.cart_summary_content"/>
+                <t t-call="website_sale.total">
+                    <t t-set="_cart_total_classes" t-valuef="border-top pt-2"/>
+                </t>
+            </div>
+            <div class="d-none d-lg-block" t-else="">
+                <t t-call="website_sale.cart_summary_content"/>
+                <t t-call="website_sale.total">
+                    <t t-set="_cart_total_classes" t-valuef="border-top pt-2"/>
+                </t>
+            </div>
+        </xpath>
+    </template>
+</odoo>

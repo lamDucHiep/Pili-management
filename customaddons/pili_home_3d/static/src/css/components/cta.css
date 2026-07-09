@@ -1,0 +1,80 @@
+      .cta {
+        --theme-display: var(--font-cta);
+        --theme-heading-weight: 300;
+        --theme-label-weight: 400;
+        min-height: 108vh;
+        place-items: center;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .cta-box {
+        width: min(980px, 94vw);
+        position: relative;
+        padding: clamp(42px, 8vw, 92px);
+        border-radius: clamp(32px, 5vw, 58px);
+        border: 1px solid oklch(100% 0 0 / 0.6);
+        background:
+          radial-gradient(
+            circle at 18% 10%,
+            oklch(89% 0.18 115 / 0.5),
+            transparent 22rem
+          ),
+          radial-gradient(
+            circle at 84% 18%,
+            oklch(84% 0.15 205 / 0.52),
+            transparent 28rem
+          ),
+          radial-gradient(
+            circle at 52% 88%,
+            oklch(86% 0.16 18 / 0.32),
+            transparent 20rem
+          ),
+          linear-gradient(
+            140deg,
+            oklch(100% 0.006 92 / 0.84),
+            oklch(98% 0.03 326 / 0.52)
+          );
+        backdrop-filter: blur(28px) saturate(1.22);
+        box-shadow:
+          0 58px 150px oklch(25% 0.04 260 / 0.2),
+          0 16px 42px oklch(100% 0.01 84 / 0.22),
+          inset 0 1px 0 oklch(100% 0 0 / 0.66);
+        transform-style: preserve-3d;
+      }
+
+      .cta h2 {
+        max-width: none;
+        margin-inline: auto;
+        font-size: clamp(42px, 7vw, 96px);
+      }
+
+      .email-form {
+        display: flex;
+        align-items: center;
+        width: min(560px, 100%);
+        min-height: 60px;
+        margin: 34px auto 0;
+        border-radius: 999px;
+        padding: 6px;
+        border: 1px solid oklch(100% 0 0 / 0.72);
+        background: oklch(100% 0.006 92 / 0.82);
+        backdrop-filter: blur(18px);
+        box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.7);
+      }
+
+      .email-form input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        background: transparent;
+        padding: 0 18px;
+        color: var(--ink);
+        outline: none;
+        font: inherit;
+      }
+
+      .email-form input::placeholder {
+        color: oklch(52% 0.03 226 / 0.58);
+      }
+

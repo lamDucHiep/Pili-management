@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tiktok_shop_config_list" model="ir.ui.view">
+        <field name="name">tiktok.shop.config.list</field>
+        <field name="model">tiktok.shop.config</field>
+        <field name="arch" type="xml">
+            <list string="TikTok Configurations">
+                <field name="name"/>
+                <field name="client_mode"/>
+                <field name="environment"/>
+                <field name="api_base_url"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tiktok_shop_config_form" model="ir.ui.view">
+        <field name="name">tiktok.shop.config.form</field>
+        <field name="model">tiktok.shop.config</field>
+        <field name="arch" type="xml">
+            <form string="TikTok Configuration">
+                <header>
+                    <button
+                        name="action_authorize"
+                        string="Authorize"
+                        type="object"
+                        class="oe_highlight"
+                    />
+                    <button
+                        name="action_sync_authorized_shops"
+                        string="Sync Authorized Shops"
+                        type="object"
+                    />
+                    <button
+                        name="action_refresh_tokens"
+                        string="Refresh Token"
+                        type="object"
+                    />
+                    <button
+                        name="action_generate_callback_api_key"
+                        string="Generate Callback Key"
+                        type="object"
+                        groups="fsd_tiktokshop_connector.tiktok_group_manager"
+                    />
+                </header>
+                <sheet>
+                    <group>
+                        <group string="General">
+                            <field name="name"/>
+                            <field name="client_mode"/>
+                            <field name="environment"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="App Credentials">
+                            <field name="app_key"/>
+                            <field name="app_secret" password="True" groups="base.group_system"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="OAuth Callback">
+                            <field name="callback_base_url"/>
+                            <field name="callback_api_key" password="True" groups="base.group_system"/>
+                            <field name="callback_url" readonly="1"/>
+                            <field name="authorize_url" widget="CopyClipboardChar" readonly="1"/>
+                        </group>
+                        <group string="API &amp; Sync">
+                            <field name="api_base_url"/>
+                            <field name="enable_product_status_sync"/>
+                            <field name="product_status_sync_batch_size" invisible="not enable_product_status_sync"/>
+                            <field
+                                name="token_status"
+                                widget="badge"
+                                readonly="1"
+                                decoration-success="token_status == 'authorized'"
+                                decoration-danger="token_status == 'error'"
+                                decoration-warning="token_status == 'expired'"
+                                decoration-muted="token_status == 'draft'"
+                            />
+                            <field name="auth_message" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Shops">
+                            <field name="shop_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="shop_id"/>
+                                    <field name="seller_name"/>
+                                    <field name="region"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Logs">
+                            <field name="api_log_ids" readonly="1">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="name"/>
+                                    <field name="endpoint"/>
+                                    <field name="status_code"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tiktok_shop_config" model="ir.actions.act_window">
+        <field name="name">Configuration</field>
+        <field name="res_model">tiktok.shop.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

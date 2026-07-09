@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_inherit_care_customer" model="ir.ui.view">
+        <field name="name">res.partner.view.form.inherit.care.customer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Customer Care">
+                    <group>
+                        <field name="care_customer_type"/>
+                        <field name="care_segment" readonly="1"/>
+                        <field name="care_behavior_tag" readonly="1"/>
+                        <field name="care_recent_orders_90d" readonly="1"/>
+                        <field name="care_high_frequency" readonly="1"/>
+                        <field name="care_high_value" readonly="1"/>
+                        <field name="care_churn_risk" readonly="1"/>
+                        <field name="care_tier_id" readonly="1"/>
+                        <field name="care_points" readonly="1"/>
+                        <field name="care_coin_balance" readonly="1"/>
+                        <field name="care_total_spent" readonly="1"/>
+                        <field name="care_total_orders" readonly="1"/>
+                        <field name="care_last_purchase_date" readonly="1"/>
+                        <field name="care_frequent_products" readonly="1"/>
+                        <field name="care_birthdate"/>
+                        <field name="care_preferred_size"/>
+                        <field name="care_preferred_color"/>
+                        <field name="care_preferred_season"/>
+                        <field name="care_preferred_category_ids" widget="many2many_tags"/>
+                        <field name="care_profile_id" readonly="1"/>
+                    </group>
+                    <group string="Interactions">
+                        <field name="interaction_ids" nolabel="1">
+                            <list>
+                                <field name="date"/>
+                                <field name="channel"/>
+                                <field name="summary"/>
+                                <field name="user_id"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

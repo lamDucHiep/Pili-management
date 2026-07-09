@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PILI Portal - Order history and detail UI only (no functional changes)
+         Uses existing sale/portal logic. Styles via portal.css + small template polish.
+         Consistent with shop: clean, #066B5A, white cards, Lexend, Vietnamese where appropriate.
+    -->
+
+    <!-- Breadcrumb: Vietnamese labels -->
+    <template id="pili_portal_breadcrumbs_sale" inherit_id="sale.portal_my_home_menu_sale" name="PILI Portal Breadcrumbs Sale" priority="100">
+        <xpath expr="//li[.//a[contains(@t-attf-href, '/my/orders')]]/a" position="replace">
+            <a t-if="sale_order" t-attf-href="/my/orders?{{ keep_query() }}">Lịch sử đơn hàng</a>
+        </xpath>
+        <xpath expr="//li[.//a[contains(@t-attf-href, '/my/orders')]]/t[@t-else='']" position="replace">
+            <t t-else="">Lịch sử đơn hàng</t>
+        </xpath>
+        <xpath expr="//li[@t-if='sale_order' and hasclass('active')]//span[@t-field='sale_order.type_name']" position="replace">
+            <span>Đơn hàng <t t-out="sale_order.name"/></span>
+        </xpath>
+    </template>
+
+    <!-- /my/orders list: card-based design matching the reference (no Tailwind, pure QWeb + custom CSS) -->
+    <template id="pili_portal_my_orders" inherit_id="sale.portal_my_orders" name="PILI My Orders" priority="100">
+        <!-- Replace the entire orders section with nice cards -->
+        <xpath expr="//div[@t-if='not orders']" position="replace">
+            <div t-if="not orders" class="pili-portal-empty">
+                <p>Hiện tại chưa có đơn hàng nào.</p>
+            </div>
+        </xpath>
+
+        <xpath expr="//t[@t-if='orders' and @t-call='portal.portal_table']" position="replace">
+            <!-- Clean full-width card list -->
+            <div class="pili-orders-page">
+                <div class="pili-orders-header">
+                    <h1 class="pili-orders-title">Lịch sử đơn hàng</h1>
+                    <span class="pili-orders-count"><t t-out="len(orders)"/> đơn hàng gần đây</span>
+                </div>
+
+                <div class="pili-order-list">
+                    <t t-foreach="orders" t-as="order">
+                        <div class="pili-order-card">
+                            <!-- Top row: ID + Date + Status -->
+                            <div class="pili-order-card-header">
+                                <div class="order-meta">
+                                    <span class="order-id">#<t t-out="order.name"/></span>
+                                    <span class="meta-dot">•</span>
+                                    <span class="order-date">
+                                        <t t-esc="order.date_order and order.date_order.strftime('%d Thg %m, %Y') or ''"/>
+                                    </span>
+                                </div>
+
+                                <t t-set="pili_status" t-value="order._pili_portal_customer_status()"/>
+                                <span t-att-class="'pili-status pili-status--' + pili_status['code']">
+                                    <t t-out="pili_status['label']"/>
+                                </span>
+                            </div>
+
+                            <!-- Product line -->
+                            <div class="pili-order-product">
+                                <t t-set="line" t-value="order.website_order_line[:1] or order.order_line[:1]"/>
+                                <t t-if="line">
+                                    <div class="product-thumb">
+                                        <t t-if="line[0].product_id.image_128">
+                                            <img t-att-src="image_data_uri(line[0].product_id.image_128)" />
+                                        </t>
+                                        <t t-else="">
+                                            <div class="product-thumb-placeholder">
+                                                <span class="material-symbols-outlined">image</span>
+                                            </div>
+                                        </t>
+                                    </div>
+                                    <div class="product-details">
+                                        <div class="product-name"><t t-out="line[0].name_short or line[0].product_id.name"/></div>
+                                        <div class="product-price">
+                                            <span t-field="line[0].price_unit" t-options="{'widget': 'monetary', 'display_currency': order.currency_id}"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+
+                            <!-- Footer link -->
+                            <div class="pili-order-footer">
+                                <a t-att-href="order.get_portal_url()" class="pili-detail-link">
+                                    Xem chi tiết <span class="material-symbols-outlined">chevron_right</span>
+                                </a>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <div t-if="len(orders) &gt; 5" class="pili-orders-more">
+                    <a href="/my/orders" class="pili-btn">Xem thêm</a>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Detail page: customer-friendly status in header -->
+    <template id="pili_sale_order_portal_content_status" inherit_id="sale.sale_order_portal_content" name="PILI Sale Order Portal Status" priority="100">
+        <xpath expr="//div[@id='introduction']//h2" position="replace">
+            <div class="pili-portal-detail__head">
+                <h2 class="pili-portal-detail__title">Đơn hàng #<t t-out="sale_order.name"/></h2>
+                <t t-set="pili_status" t-value="sale_order._pili_portal_customer_status()"/>
+                <div class="pili-detail-status">
+                    <span t-att-class="'pili-status pili-status--' + pili_status['code']">
+                        <t t-out="pili_status['label']"/>
+                    </span>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//span[@id='sale_info_title']/h5" position="replace">
+            <h5 class="mb-1">Thông tin đơn hàng</h5>
+        </xpath>
+    </template>
+
+    <!-- Detail page: full-width PILI layout, native Odoo portal content inside .pili-portal-detail -->
+    <template id="pili_sale_order_portal" inherit_id="sale.sale_order_portal_template" name="PILI Sale Order Portal" priority="100">
+        <!-- Remove Odoo sidebar column (total, pay now, contact) — keep #quote_content -->
+        <xpath expr="//t[@t-call='portal.portal_record_sidebar']" position="replace"/>
+
+        <xpath expr="//div[@id='quote_content']" position="attributes">
+            <attribute name="class" remove="col-lg-8 col-xxl-9 mt-5 mt-lg-0" separator=" "/>
+            <attribute name="class" add="pili-portal-detail col-12" separator=" "/>
+        </xpath>
+    </template>
+
+    <!-- Totals table polish -->
+    <template id="pili_sale_portal_totals" inherit_id="sale.sale_order_portal_content_totals_table" priority="100">
+        <xpath expr="//table" position="attributes">
+            <attribute name="class" add="pili-portal-table" separator=" "/>
+        </xpath>
+    </template>
+
+</odoo>

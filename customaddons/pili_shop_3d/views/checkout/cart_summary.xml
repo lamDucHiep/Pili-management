@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pili_cart_summary" inherit_id="website_sale.total" name="PILI Cart Summary">
+        <xpath expr="//div[contains(@t-attf-class, 'o_cart_total') or hasclass('o_cart_total')]" position="replace">
+            <div id="o_cart_summary"
+                 t-attf-class="o_cart_total pili-flow-summary #{extra_class or ''} #{_cart_total_classes or ''}"
+                 t-if="website_sale_order and website_sale_order.website_order_line">
+
+                <div class="pili-flow-summary__head">
+                    <h2 class="pili-flow-summary__title">Tóm tắt đơn hàng</h2>
+                    <p class="pili-flow-summary__hint">Kiểm tra lại đơn hàng</p>
+                </div>
+
+                <table class="table mb-0 pili-flow-summary__rows" id="cart_total">
+                    <tr class="pili-flow-summary__row"
+                        id="order_total_untaxed"
+                        name="o_order_total_untaxed">
+                        <td class="pili-flow-summary__label" colspan="2">Tạm tính</td>
+                        <td class="pili-flow-summary__value text-end">
+                            <span t-field="website_sale_order.amount_untaxed"
+                                  class="monetary_field"
+                                  t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/>
+                        </td>
+                    </tr>
+                    <tr class="pili-flow-summary__row"
+                        t-if="website_sale_order._has_deliverable_products()"
+                        name="o_order_delivery">
+                        <td class="pili-flow-summary__label" colspan="2">Phí vận chuyển</td>
+                        <td class="pili-flow-summary__value text-end">
+                            <span name="o_message_no_dm_set"
+                                  t-att-class="'pili-flow-summary__pending' + (' d-none' if (website_sale_order.carrier_id or website_sale_order.amount_delivery) else '')"
+                                  title="Giá sẽ được cập nhật sau khi chọn phương thức giao hàng">
+                                Tính sau
+                            </span>
+                            <span t-field="website_sale_order.amount_delivery"
+                                  t-att-class="'monetary_field' + ('' if (website_sale_order.carrier_id or website_sale_order.amount_delivery) else ' d-none')"
+                                  t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/>
+                        </td>
+                    </tr>
+                    <tr class="pili-flow-summary__row"
+                        id="order_total_taxes"
+                        name="o_order_total_taxes"
+                        t-att-class="'d-none' if not website_sale_order.amount_tax else ''">
+                        <td class="pili-flow-summary__label" colspan="2">Thuế (VAT)</td>
+                        <td class="pili-flow-summary__value text-end">
+                            <span t-field="website_sale_order.amount_tax"
+                                  class="monetary_field"
+                                  t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/>
+                        </td>
+                    </tr>
+                    <tr class="pili-flow-summary__total"
+                        id="o_cart_summary_total"
+                        name="o_order_total">
+                        <td class="pili-flow-summary__total-label" colspan="2">Tổng cộng</td>
+                        <td class="pili-flow-summary__value text-end">
+                            <strong t-field="website_sale_order.amount_total"
+                                    id="amount_total_summary"
+                                    class="monetary_field pili-flow-summary__total-value"
+                                    t-options='{"widget": "monetary", "display_currency": website_sale_order.currency_id}'/>
+                        </td>
+                    </tr>
+                </table>
+
+                <div id="pili_cart_loyalty_slot" t-if="show_shorter_cart_summary"/>
+
+            </div>
+        </xpath>
+    </template>
+</odoo>

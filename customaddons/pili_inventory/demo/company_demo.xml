@@ -1,0 +1,15 @@
+<odoo>
+    <!-- Demo Company -->
+    <data noupdate="1">
+        <record id="pili_company" model="res.company">
+            <field name="name">Pili</field>
+            <field name="street">123 Innovation Street</field>
+            <field name="city">Techville</field>
+            <field name="zip">70000</field>
+            <field name="country_id" ref="base.vn"/> <!-- Vietnam -->
+            <field name="phone">+84 28 1234 5678</field>
+            <field name="email">contact@pili.vn</field>
+            <field name="website">https://www.pili.vn</field>
+        </record>
+    </data>
+</odoo>

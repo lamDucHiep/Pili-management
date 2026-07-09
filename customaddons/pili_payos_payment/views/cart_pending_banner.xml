@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cart banner: "Đang đợi thanh toán qua PayOS" with countdown -->
+    <template id="payos_cart_pending_banner"
+              inherit_id="website_sale.cart"
+              name="PayOS Cart Pending Banner">
+        <xpath expr="//div[@id='shop_cart']" position="inside">
+            <t t-if="website_sale_order.pili_payment_state == 'pending'
+                     and website_sale_order.pili_payment_transaction_id">
+                <t t-set="tx" t-value="website_sale_order.pili_payment_transaction_id"/>
+                <div class="payos-pending-banner"
+                     t-att-data-expires-at="tx.payos_expires_at and tx.payos_expires_at.strftime('%Y-%m-%dT%H:%M:%S')">
+                    <div class="payos-pending-banner__icon">
+                        <i class="fa fa-clock-o fa-2x"/>
+                    </div>
+                    <div class="payos-pending-banner__body">
+                        <strong>Đang đợi thanh toán qua PayOS</strong>
+                        <span class="payos-pending-banner__timer"
+                              id="payos-countdown">
+                            Còn <span id="payos-countdown-text">--:--</span>
+                        </span>
+                        <div class="payos-pending-banner__actions">
+                            <a t-att-href="tx.payos_checkout_url"
+                               class="btn btn-primary btn-sm">
+                                Tiếp tục thanh toán
+                            </a>
+                            <button type="button"
+                                    class="btn btn-outline-secondary btn-sm"
+                                    id="payos-cancel-payment"
+                                    t-att-data-tx-id="tx.id">
+                                Huỷ thanh toán
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

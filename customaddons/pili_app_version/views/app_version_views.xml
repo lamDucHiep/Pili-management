@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pili_app_version_tree" model="ir.ui.view">
+        <field name="name">pili.app.version.list</field>
+        <field name="model">pili.app.version</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not active">
+                <field name="name"/>
+                <field name="platform"/>
+                <field name="latest_version"/>
+                <field name="min_supported_version"/>
+                <field name="recommended_version"/>
+                <field name="store_url" widget="url" string="Store URL"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pili_app_version_form" model="ir.ui.view">
+        <field name="name">pili.app.version.form</field>
+        <field name="model">pili.app.version</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <field name="active" widget="boolean_button"
+                               options='{"terminology": "active"}'/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="VD: Pili App - Android"/></h1>
+                    </div>
+
+                    <group>
+                        <group string="Nền tảng">
+                            <field name="platform"/>
+                        </group>
+                        <group string="Phiên bản">
+                            <field name="latest_version" placeholder="1.2.0"
+                                   help="Phiên bản mới nhất đã phát hành trên store."/>
+                            <field name="min_supported_version" placeholder="1.0.0"
+                                   help="Phiên bản cũ hơn sẽ bị chặn bằng modal bắt buộc cập nhật."/>
+                            <field name="recommended_version" placeholder="1.1.0"
+                                   help="Phiên bản cũ hơn sẽ hiện gợi ý cập nhật (có thể bỏ qua)."/>
+                        </group>
+                    </group>
+
+                    <group string="Cài đặt Store">
+                        <field name="store_url" widget="url"
+                               placeholder="https://play.google.com/store/apps/details?id=..."
+                               help="Link App Store hoặc Play Store để user tải bản mới."/>
+                    </group>
+
+                    <notebook>
+                        <page string="Thông báo" name="messages">
+                            <group>
+                                <field name="update_message"
+                                       placeholder="Nội dung hiển thị khi gợi ý cập nhật (soft update)."
+                                       string="Thông báo cập nhật"/>
+                                <field name="force_update_message"
+                                       placeholder="Nội dung hiển thị khi bắt buộc cập nhật (force update)."
+                                       string="Thông báo bắt buộc"/>
+                            </group>
+                        </page>
+                        <page string="Có gì mới" name="release_notes">
+                            <group>
+                                <field name="release_notes" nolabel="1"
+                                       placeholder="Mỗi dòng là một tính năng mới, VD:&#10;🚀 Cải thiện tốc độ tải trang&#10;🎨 Giao diện mới cho trang chủ&#10;🔒 Tăng cường bảo mật"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_pili_app_version" model="ir.actions.act_window">
+        <field name="name">App Versions</field>
+        <field name="res_model">pili.app.version</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Root menu -->
+    <menuitem id="menu_pili_app_version_root"
+              name="Mobile App"
+              groups="pili_app_version.group_pili_mobile_app_manager"
+              web_icon="pili_app_version,static/description/icon.svg"
+              sequence="56"/>
+
+    <!-- Con: dùng record syntax để group_ids được ghi đè khi upgrade -->
+    <record id="menu_pili_app_version" model="ir.ui.menu">
+        <field name="name">App Versions</field>
+        <field name="parent_id" ref="menu_pili_app_version_root"/>
+        <field name="action" ref="action_pili_app_version"/>
+        <field name="sequence">10</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_pili_mobile_app_manager')])]"/>
+    </record>
+</odoo>

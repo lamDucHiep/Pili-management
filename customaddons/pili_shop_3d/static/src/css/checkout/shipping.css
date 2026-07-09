@@ -1,0 +1,76 @@
+/* =====================================================================
+   PILI Checkout — GoShip shipping rates
+   Scope:   #goship_delivery_method, .goship-rate-card
+   ===================================================================== */
+
+body.o_website_sale_checkout #wrapwrap #goship_delivery_method {
+    margin-top: var(--pili-space-8) !important;
+}
+
+body.o_website_sale_checkout #wrapwrap #goship_delivery_method h4 {
+    border-bottom: 1px solid #C8D0D1;
+    margin-bottom: var(--pili-space-4) !important;
+    padding-bottom: var(--pili-space-4);
+}
+
+body.o_website_sale_checkout #wrapwrap .goship-rate-card {
+    align-items: center;
+    background: var(--pili-card) !important;
+    border: 1px solid #C8D0D1 !important;
+    border-radius: var(--pili-radius-lg) !important;
+    color: var(--pili-ink);
+    cursor: pointer;
+    display: flex !important;
+    gap: var(--pili-space-5);
+    justify-content: space-between;
+    margin-bottom: var(--pili-space-3) !important;
+    min-height: 86px;
+    padding: var(--pili-space-5) var(--pili-space-6) !important;
+    width: 100%;
+}
+
+body.o_website_sale_checkout #wrapwrap .goship-rate-card + .goship-rate-card {
+    border-top: 1px solid #C8D0D1 !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .goship-rate-card:hover,
+body.o_website_sale_checkout #wrapwrap .goship-rate-card.active {
+    background: var(--pili-card) !important;
+    border-color: var(--pili-forest) !important;
+    box-shadow: inset 0 0 0 1px var(--pili-forest) !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .goship-rate-card > .d-flex {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+body.o_website_sale_checkout #wrapwrap .goship-rate-radio,
+body.o_website_sale_checkout #wrapwrap .form-check-input {
+    accent-color: var(--pili-forest);
+    flex: 0 0 20px;
+    height: 20px !important;
+    width: 20px !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .goship-rate-radio {
+    margin-right: var(--pili-space-4) !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .goship-rate-title {
+    color: var(--pili-ink) !important;
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    line-height: 1.35;
+    min-width: 0;
+}
+
+body.o_website_sale_checkout #wrapwrap .goship-rate-fee {
+    color: var(--pili-forest) !important;
+    flex: 0 0 auto;
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    margin-left: var(--pili-space-5);
+    white-space: nowrap;
+}
+

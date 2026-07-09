@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_shopee_push_product_wizard_form" model="ir.ui.view">
+        <field name="name">shopee.push.product.wizard.form</field>
+        <field name="model">shopee.push.product.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Push Product to Shopee">
+                <group>
+                    <group>
+                        <field name="product_tmpl_id"/>
+                        <field name="allowed_account_ids" invisible="1"/>
+                        <field name="account_id"/>
+                    </group>
+                    <group>
+                        <field
+                            name="category_id"
+                            domain="[('account_id', '=', account_id), ('active', '=', True), ('is_leaf', '=', True)]"
+                        />
+                        <field name="condition"/>
+                        <field name="weight"/>
+                        <field name="item_status"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="item_name"/>
+                    <field name="description"/>
+                </group>
+                <notebook>
+                    <page string="Requirements">
+                        <group>
+                            <group>
+                                <field name="brand_id"/>
+                                <field name="gtin_code"/>
+                                <field name="size_chart_image_id" filename="size_chart_image_name" widget="binary"/>
+                                <field name="size_chart_template_record_id"/>
+                            </group>
+                            <group string="Package (cm)">
+                                <field name="package_length"/>
+                                <field name="package_width"/>
+                                <field name="package_height"/>
+                            </group>
+                            <group string="Pre-order">
+                                <field name="is_pre_order"/>
+                                <field name="days_to_ship" invisible="not is_pre_order" required="is_pre_order"/>
+                            </group>
+                        </group>
+                    </page>
+                    <page string="Category Attributes">
+                        <field name="attribute_line_ids">
+                            <list editable="bottom" create="0" delete="0">
+                                <field name="attribute_id" force_save="1"/>
+                                <field name="mandatory"/>
+                                <field name="dependency_note" optional="show"/>
+                                <field name="value_ids" widget="many2many_tags" force_save="1"/>
+                                <field name="custom_value" optional="show" force_save="1"/>
+                                <field name="value_unit" optional="show" force_save="1"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Logistics">
+                        <field name="logistic_line_ids">
+                            <list editable="bottom" create="0" delete="0">
+                                <field name="channel_id" force_save="1"/>
+                                <field name="fee_type"/>
+                                <field name="enabled" force_save="1"/>
+                                <field name="size_id" invisible="fee_type != 'SIZE_SELECTION'" force_save="1"/>
+                                <field name="shipping_fee" invisible="fee_type != 'CUSTOM_PRICE'" force_save="1"/>
+                                <field name="is_free" optional="show" force_save="1"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+                <footer>
+                    <button name="action_sync_categories" string="Sync Categories" type="object"/>
+                    <button name="action_push_product" string="Push" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

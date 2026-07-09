@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pili_app_version_manager,pili.app.version manager,model_pili_app_version,pili_app_version.group_pili_mobile_app_manager,1,1,1,1

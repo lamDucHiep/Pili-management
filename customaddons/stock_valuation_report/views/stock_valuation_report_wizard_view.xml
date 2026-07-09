@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Wizard Form View -->
+    <record id="sh_stock_valuation_report_wizard_form_view" model="ir.ui.view">
+        <field name="name">sh.stock.valuation.report.wizard.form</field>
+        <field name="model">sh.stock.valuation.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stock Valuation Report" create="0" edit="1" delete="0">
+                <header>
+                    <button name="action_view_report" string="Filter Data" type="object" class="btn-primary" icon="fa-filter"/>
+                    <button name="action_print_pdf" string="Preview PDF" type="object" class="btn-secondary" icon="fa-file-pdf-o"/>
+                    <button name="action_print_xls" string="Export Excel" type="object" class="btn-secondary" icon="fa-file-excel-o"/>
+                </header>
+                <sheet>
+                    <div class="oe_title mb-4">
+                        <h1>Stock Valuation Report</h1>
+                    </div>
+                    
+                    <!-- Custom Filters Section -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <group>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                                <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                            </group>
+                        </div>
+                        <div class="col-md-6">
+                            <group>
+                                <field name="warehouse_id" options="{'no_create': True}"/>
+                                <field name="group_by" widget="radio" options="{'horizontal': true}"/>
+                                <field name="product_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            </group>
+                        </div>
+                    </div>
+
+                    <!-- Report Data Section -->
+                    <notebook>
+                        <page string="Report Data">
+                            <field name="line_ids" nolabel="1">
+                                <list string="Stock Valuation Report" create="0" edit="0" delete="0" decoration-muted="ending_qty == 0" limit="50">
+                                    <field name="default_code" string="Product Code" optional="show"/>
+                                    <field name="product_id" string="Product"/>
+                                    <field name="category_id" string="Category" optional="show"/>
+                                    
+                                    <field name="beginning_qty" string="Opening Qty" sum="Total Opening Qty"/>
+                                    <field name="beginning_price" string="Opening Cost" widget="monetary" options="{'currency_field': 'currency_id'}" optional="hide"/>
+                                    <field name="beginning_value" string="Opening Value" sum="Total Opening Value" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    
+                                    <field name="in_qty" string="Inward Qty" sum="Total Inward Qty"/>
+                                    <field name="in_price" string="Inward Cost" widget="monetary" options="{'currency_field': 'currency_id'}" optional="hide"/>
+                                    <field name="in_value" string="Inward Value" sum="Total Inward Value" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    
+                                    <field name="out_qty" string="Outward Qty" sum="Total Outward Qty"/>
+                                    <field name="out_price" string="Outward Cost" widget="monetary" options="{'currency_field': 'currency_id'}" optional="hide"/>
+                                    <field name="out_value" string="Outward Value" sum="Total Outward Value" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    
+                                    <field name="ending_qty" string="Closing Qty" sum="Total Closing Qty" decoration-danger="ending_qty &lt; 0" decoration-bf="1"/>
+                                    <field name="average_cost" string="Closing Cost" widget="monetary" options="{'currency_field': 'currency_id'}" optional="show"/>
+                                    <field name="ending_value" string="Closing Value" sum="Total Closing Value" widget="monetary" options="{'currency_field': 'currency_id'}" decoration-bf="1"/>
+                                    
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action to open Wizard -->
+    <record id="action_sh_stock_valuation_report_wizard" model="ir.actions.act_window">
+        <field name="name">Stock Valuation Report</field>
+        <field name="res_model">sh.stock.valuation.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Report Lines List View -->
+    <record id="sh_stock_valuation_report_line_list_view" model="ir.ui.view">
+        <field name="name">sh.stock.valuation.report.line.list</field>
+        <field name="model">sh.stock.valuation.report.line</field>
+        <field name="arch" type="xml">
+            <list string="Stock Valuation Report" create="0" edit="0" delete="0" decoration-muted="ending_qty == 0">
+                <field name="default_code" string="Default Code" optional="show"/>
+                <field name="product_id" string="Product" optional="show"/>
+                <field name="category_id" string="Category" optional="show"/>
+                
+                <field name="beginning_qty" string="Opening Qty" sum="Total Opening Qty"/>
+                <field name="beginning_price" string="Opening Cost" widget="monetary" options="{'currency_field': 'currency_id'}" optional="show"/>
+                <field name="beginning_value" string="Opening Value" sum="Total Opening Value" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                
+                <field name="in_qty" string="Inward Qty" sum="Total Inward Qty"/>
+                <field name="in_price" string="Inward Cost" widget="monetary" options="{'currency_field': 'currency_id'}" optional="show"/>
+                <field name="in_value" string="Inward Value" sum="Total Inward Value" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                
+                <field name="out_qty" string="Outward Qty" sum="Total Outward Qty"/>
+                <field name="out_price" string="Outward Cost" widget="monetary" options="{'currency_field': 'currency_id'}" optional="show"/>
+                <field name="out_value" string="Outward Value" sum="Total Outward Value" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                
+                <field name="ending_qty" string="Closing Qty" sum="Total Closing Qty" decoration-danger="ending_qty &lt; 0" decoration-bf="1"/>
+                <field name="average_cost" string="Closing Cost" widget="monetary" options="{'currency_field': 'currency_id'}" optional="show"/>
+                <field name="ending_value" string="Closing Value" sum="Total Closing Value" widget="monetary" options="{'currency_field': 'currency_id'}" decoration-bf="1"/>
+                
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Report Lines Search View -->
+    <record id="sh_stock_valuation_report_line_search_view" model="ir.ui.view">
+        <field name="name">sh.stock.valuation.report.line.search</field>
+        <field name="model">sh.stock.valuation.report.line</field>
+        <field name="arch" type="xml">
+            <search string="Stock Valuation Report">
+                <field name="product_id"/>
+                <field name="category_id"/>
+                
+                <filter string="Has Stock" name="has_stock" domain="[('ending_qty', '&gt;', 0)]"/>
+                <filter string="Negative Stock" name="negative_stock" domain="[('ending_qty', '&lt;', 0)]"/>
+                <filter string="Has Movement" name="has_movement" domain="['|', ('in_qty', '&gt;', 0), ('out_qty', '&gt;', 0)]"/>
+                
+                <separator/>
+                <filter string="Category" name="group_by_category" context="{'group_by': 'category_id'}"/>
+                <filter string="Product" name="group_by_product" context="{'group_by': 'product_id'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

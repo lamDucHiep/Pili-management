@@ -1,0 +1,149 @@
+/* =====================================================================
+   PILI Checkout — order summary sidebar
+   Markup:  views/checkout/cart_summary.xml
+   Scope:   #o_cart_summary, .o_total_card, .o_cart_total
+   ===================================================================== */
+
+body.o_website_sale_checkout #wrapwrap .o_total_card,
+body.o_website_sale_checkout #wrapwrap .o_wsale_shorter_cart_summary .o_total_card {
+    box-sizing: border-box !important;
+    width: 100% !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_total_card.sticky-lg-top,
+body.o_website_sale_checkout #wrapwrap .o_wsale_sticky_object {
+    top: 88px !important;
+}
+
+/* Padding owned by refinements.css (.o_total_card > .card-body) */
+
+/* Summary title rendered in pili_cart_summary template — no ::before duplicate */
+
+body.o_website_sale_checkout #wrapwrap #shop_cart ~ .o_wsale_shorter_cart_summary #o_cart_summary,
+body.o_website_sale_checkout #wrapwrap .o_wsale_shorter_cart_summary #o_cart_summary {
+    min-height: 0;
+    width: 100% !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_wsale_shorter_cart_summary {
+    align-self: flex-start;
+    margin-left: 0 !important;
+    max-width: 380px !important;
+    width: 100% !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_products_table {
+    border-bottom: 1px solid #C8D0D1;
+    margin-bottom: var(--pili-space-5) !important;
+    padding-bottom: var(--pili-space-4);
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_products_table td {
+    border: 0 !important;
+    padding: var(--pili-space-3) 0 !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_products_table .td-img {
+    width: 84px;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_products_table .td-img img,
+body.o_website_sale_checkout #wrapwrap .o_cart_products_table .td-img .img {
+    border: 1px solid #C8D0D1 !important;
+    border-radius: var(--pili-radius-md) !important;
+    height: 88px !important;
+    object-fit: cover;
+    width: 72px !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_products_table .td-product_name {
+    color: var(--pili-ink);
+    font-size: var(--pili-text-base);
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_products_table .td-product_name .text-muted {
+    color: var(--pili-stone) !important;
+    font-size: var(--pili-text-sm);
+    font-weight: 500;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_products_table .td-price,
+body.o_website_sale_checkout #wrapwrap .o_cart_products_table .td-price .monetary_field {
+    color: var(--pili-ink) !important;
+    font-size: var(--pili-text-base) !important;
+    font-weight: 900 !important;
+    white-space: nowrap;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_total .table {
+    margin-bottom: var(--pili-space-5) !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_total .table,
+body.o_website_sale_checkout #wrapwrap #o_cart_summary .table {
+    table-layout: fixed !important;
+    width: 100% !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_total .table td,
+body.o_website_sale_checkout #wrapwrap #o_cart_summary .table td {
+    border: 0 !important;
+    color: var(--pili-stone);
+    font-size: 16px !important;
+    line-height: 24px !important;
+    padding: 4px 0 !important;
+    vertical-align: middle !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_total .table td:first-child,
+body.o_website_sale_checkout #wrapwrap #o_cart_summary .table td:first-child {
+    padding-right: var(--pili-space-3) !important;
+    width: 48% !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_total .table td:last-child,
+body.o_website_sale_checkout #wrapwrap #o_cart_summary .table td:last-child {
+    overflow: visible !important;
+    text-align: right !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+    width: 52% !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_total .table td.text-end,
+body.o_website_sale_checkout #wrapwrap #o_cart_summary .table td.text-end,
+body.o_website_sale_checkout #wrapwrap .o_cart_total .monetary_field,
+body.o_website_sale_checkout #wrapwrap #o_cart_summary .monetary_field {
+    color: var(--pili-ink) !important;
+    font-weight: 400 !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_total tr[name="o_order_total"] td,
+body.o_website_sale_checkout #wrapwrap #o_cart_summary tr[name="o_order_total"] td,
+body.o_website_sale_checkout #wrapwrap #o_cart_summary tr#o_cart_summary_total td {
+    border-top: 1px solid #C8D0D1 !important;
+    color: var(--pili-ink) !important;
+    padding-top: var(--pili-space-5) !important;
+}
+
+body.o_website_sale_checkout #wrapwrap .o_cart_total tr[name="o_order_total"] .monetary_field,
+body.o_website_sale_checkout #wrapwrap .o_cart_total tr[name="o_order_total"] .oe_currency_value,
+body.o_website_sale_checkout #wrapwrap #o_cart_summary tr[name="o_order_total"] .monetary_field,
+body.o_website_sale_checkout #wrapwrap #o_cart_summary tr[name="o_order_total"] .oe_currency_value {
+    color: #066B5A !important;
+    font-family: "Lexend", var(--pili-font-body) !important;
+    font-size: 24px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0;
+}
+
+body.o_website_sale_checkout #wrapwrap .coupon_form,
+body.o_website_sale_checkout #wrapwrap .care-loyalty-card,
+body.o_website_sale_checkout #wrapwrap .o_coupon_code_button_box,
+body.o_website_sale_checkout #wrapwrap .o_wsale_coupon_code,
+body.o_website_sale_checkout #wrapwrap .o_wsale_coupon_form {
+    display: none !important;
+}
+

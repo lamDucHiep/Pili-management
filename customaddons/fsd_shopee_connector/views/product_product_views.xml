@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_form_inherit_shopee_push" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.shopee.push</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="has_shopee_mapping" invisible="1"/>
+                <field name="can_push_to_shopee" invisible="1"/>
+                <field name="shopee_mapping_count" invisible="1"/>
+                <button
+                    name="action_push_to_shopee"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-upload"
+                    string="Push to Shopee"
+                    invisible="not can_push_to_shopee"
+                />
+                <button
+                    name="action_view_shopee_mappings"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-link"
+                    invisible="not has_shopee_mapping"
+                >
+                    <field name="shopee_mapping_count" widget="statinfo" string="Shopee Mappings"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

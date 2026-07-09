@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pili_cart_override" inherit_id="website_sale.cart" name="PILI Shopping Cart" priority="50">
+        <!-- Mockup: no reorder toolbar above cart lines -->
+        <xpath expr="//div[@id='shop_cart']/div[hasclass('d-flex')]" position="replace"/>
+        <xpath expr="//div[@id='shop_cart']" position="attributes">
+            <attribute name="class" add="pili-flow-cart" separator=" "/>
+        </xpath>
+        <!-- Odoo cart_line.js calls updateQuickReorderSidebar — keep mount in DOM, hide in UI -->
+        <xpath expr="//div[@id='shop_cart']" position="inside">
+            <div id="pili_quick_reorder_mount" class="visually-hidden" aria-hidden="true">
+                <t t-call="website_sale.quick_reorder_button"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[@id='oe_structure_website_sale_cart_1']" position="after">
+            <div class="pili-flow-back-wrap pili-flow-back-wrap--cart d-none d-lg-block">
+                <t t-call="pili_shop_3d.pili_flow_back_link"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[@id='shop_cart']" position="after">
+            <t t-call="pili_shop_3d.pili_flow_mobile_nav"/>
+            <script>
+                <![CDATA[
+                (function () {
+                    "use strict";
+
+                    // Handled by static/src/js/checkout/cart_selection.js.
+                    return;
+
+                    if (window.piliCartInlineBound === true) {
+                        return;
+                    }
+                    window.piliCartInlineBound = true;
+
+                    var STORAGE_PREFIX = "pili_cart_unchecked_";
+
+                    function getCartRoot() {
+                        return document.querySelector("#shop_cart");
+                    }
+
+                    function getCartProducts(cart) {
+                        return cart ? cart.querySelector("#cart_products") : null;
+                    }
+
+                    function getLines(cart) {
+                        if (!cart) {
+                            return [];
+                        }
+                        return Array.prototype.slice.call(
+                            cart.querySelectorAll(".o_cart_product[data-line-id]")
+                        );
+                    }
+
+                    function getStorageKey(cartProducts) {
+                        var orderId = (cartProducts && cartProducts.dataset.orderId) || "default";
+                        return STORAGE_PREFIX + orderId;
+                    }
+
+                    function formatAmount(amount, cartProducts) {
+                        var symbol = (cartProducts && cartProducts.dataset.currencySymbol) || "₫";
+                        var position = (cartProducts && cartProducts.dataset.currencyPosition) || "after";
+                        var formatted = Math.round(amount).toLocaleString("vi-VN");
+                        return position === "before" ? symbol + " " + formatted : formatted + " " + symbol;
+                    }
+
+                    function restoreSelection(cart) {
+                        var cartProducts = getCartProducts(cart);
+                        var unchecked = new Set();
+                        var stored = sessionStorage.getItem(getStorageKey(cartProducts));
+                        if (stored) {
+                            try {
+                                unchecked = new Set(JSON.parse(stored));
+                            } catch (error) {
+                                unchecked = new Set();
+                            }
+                        }
+                        getLines(cart).forEach(function (article) {
+                            var checkbox = article.querySelector(".pili-cart-line__input");
+                            if (checkbox) {
+                                checkbox.checked = !unchecked.has(article.dataset.lineId);
+                            }
+                        });
+                    }
+
+                    function saveSelection(cart) {
+                        var cartProducts = getCartProducts(cart);
+                        var unchecked = getLines(cart)
+                            .filter(function (article) {
+                                var checkbox = article.querySelector(".pili-cart-line__input");
+                                return checkbox && !checkbox.checked;
+                            })
+                            .map(function (article) {
+                                return article.dataset.lineId;
+                            });
+                        sessionStorage.setItem(getStorageKey(cartProducts), JSON.stringify(unchecked));
+                    }
+
+                    function updateSummary(cart, selectedLines) {
+                        var cartProducts = getCartProducts(cart);
+                        var untaxed = 0;
+                        var tax = 0;
+                        var total = 0;
+
+                        selectedLines.forEach(function (article) {
+                            untaxed += parseFloat(article.dataset.priceSubtotal || 0);
+                            tax += parseFloat(article.dataset.priceTax || 0);
+                            total += parseFloat(article.dataset.priceTotal || 0);
+                        });
+
+                        var untaxedEl = document.querySelector(
+                            '#order_total_untaxed .monetary_field, tr[name="o_order_total_untaxed"] .monetary_field'
+                        );
+                        var taxRow = document.querySelector(
+                            '#order_total_taxes, tr[name="o_order_total_taxes"]'
+                        );
+                        var taxEl = taxRow ? taxRow.querySelector(".monetary_field") : null;
+                        var totalEl = document.querySelector(
+                            '.pili-flow-summary__total-value.monetary_field, tr[name="o_order_total"] .monetary_field, #amount_total_summary.monetary_field'
+                        );
+
+                        if (untaxedEl) {
+                            untaxedEl.textContent = formatAmount(untaxed, cartProducts);
+                        }
+                        if (taxEl) {
+                            taxEl.textContent = formatAmount(tax, cartProducts);
+                            taxRow.classList.toggle("d-none", tax <= 0);
+                        }
+                        if (totalEl) {
+                            totalEl.textContent = formatAmount(total, cartProducts);
+                        }
+                    }
+
+                    function syncCartUI() {
+                        var cart = getCartRoot();
+                        if (!cart) {
+                            return;
+                        }
+                        var lines = getLines(cart);
+                        var selectedLines = lines.filter(function (article) {
+                            var checkbox = article.querySelector(".pili-cart-line__input");
+                            return checkbox && checkbox.checked;
+                        });
+
+                        lines.forEach(function (article) {
+                            var checkbox = article.querySelector(".pili-cart-line__input");
+                            article.classList.toggle(
+                                "pili-cart-line--off",
+                                !(checkbox && checkbox.checked)
+                            );
+                        });
+
+                        var selectAll = cart.querySelector(".pili-cart-select-all__input");
+                        if (selectAll) {
+                            selectAll.checked = lines.length > 0 && selectedLines.length === lines.length;
+                            selectAll.indeterminate =
+                                selectedLines.length > 0 && selectedLines.length < lines.length;
+                        }
+
+                        var subtitle = document.querySelector(".pili-cart-count");
+                        if (subtitle) {
+                            subtitle.textContent =
+                                selectedLines.length + "/" + lines.length + " sản phẩm được chọn";
+                        }
+
+                        var cta = document.querySelector("a[name='website_sale_main_button']");
+                        if (cta && lines.length) {
+                            cta.classList.toggle("disabled", selectedLines.length === 0);
+                        }
+
+                        updateSummary(cart, selectedLines);
+                        saveSelection(cart);
+                    }
+
+                    function htmlToFragment(html) {
+                        var template = document.createElement("template");
+                        template.innerHTML = String(html || "").trim();
+                        return template.content;
+                    }
+
+                    function replaceCartLines(html) {
+                        if (!html) {
+                            return;
+                        }
+                        var cartLines = Array.prototype.slice.call(
+                            document.querySelectorAll(".js_cart_lines")
+                        );
+                        if (!cartLines.length) {
+                            return;
+                        }
+                        cartLines[0].parentNode.insertBefore(htmlToFragment(html), cartLines[0]);
+                        cartLines.forEach(function (node) {
+                            node.remove();
+                        });
+                    }
+
+                    function replaceCartSummary(html) {
+                        if (!html) {
+                            return;
+                        }
+                        document.querySelectorAll("div.o_cart_total").forEach(function (summary) {
+                            var replacement = htmlToFragment(html).firstElementChild;
+                            if (replacement) {
+                                summary.replaceWith(replacement);
+                            }
+                        });
+                    }
+
+                    function updateCartIcon(cartQuantity) {
+                        sessionStorage.setItem("website_sale_cart_quantity", cartQuantity || 0);
+                        document.querySelectorAll(".my_cart_quantity").forEach(function (element) {
+                            if (!cartQuantity) {
+                                element.classList.add("d-none");
+                            } else {
+                                element.textContent = cartQuantity;
+                                element.classList.remove("d-none");
+                            }
+                        });
+                    }
+
+                    function applyCartUpdate(data) {
+                        if (!data) {
+                            return;
+                        }
+                        if (!data.cart_quantity) {
+                            sessionStorage.setItem("website_sale_cart_quantity", 0);
+                            window.location.href = "/shop/cart";
+                            return;
+                        }
+                        replaceCartLines(data["website_sale.cart_lines"]);
+                        replaceCartSummary(data["website_sale.total"]);
+                        updateCartIcon(data.cart_quantity);
+
+                        var cart = getCartRoot();
+                        if (cart) {
+                            restoreSelection(cart);
+                        }
+                        syncCartUI();
+                    }
+
+                    function callCartUpdate(input, quantity) {
+                        var lineId = parseInt(input.dataset.lineId || "0", 10);
+                        var productId = parseInt(input.dataset.productId || "0", 10);
+                        if (!lineId || !productId || input.dataset.piliUpdating === "1") {
+                            return;
+                        }
+                        input.dataset.piliUpdating = "1";
+
+                        fetch("/shop/cart/update", {
+                            method: "POST",
+                            credentials: "same-origin",
+                            headers: {"Content-Type": "application/json"},
+                            body: JSON.stringify({
+                                id: Date.now(),
+                                jsonrpc: "2.0",
+                                method: "call",
+                                params: {
+                                    line_id: lineId,
+                                    product_id: productId,
+                                    quantity: quantity,
+                                },
+                            }),
+                        })
+                            .then(function (response) {
+                                if (!response.ok) {
+                                    throw new Error("Cart update failed: " + response.status);
+                                }
+                                return response.json();
+                            })
+                            .then(function (payload) {
+                                if (payload.error) {
+                                    throw new Error(payload.error.message || "Cart update failed");
+                                }
+                                applyCartUpdate(payload.result);
+                            })
+                            .catch(function (error) {
+                                console.error("Unable to update cart quantity", error);
+                            })
+                            .finally(function () {
+                                delete input.dataset.piliUpdating;
+                            });
+                    }
+
+                    function getQuantityInput(element) {
+                        var quantity = element.closest(".css_quantity");
+                        return quantity ? quantity.querySelector("input.js_quantity") : null;
+                    }
+
+                    window.piliCartSelectAll = function (event, input) {
+                        if (event) {
+                            event.stopPropagation();
+                        }
+                        var cart = getCartRoot();
+                        if (!cart) {
+                            return;
+                        }
+                        cart.querySelectorAll(".pili-cart-line__input").forEach(function (lineInput) {
+                            lineInput.checked = input.checked;
+                        });
+                        syncCartUI();
+                    };
+
+                    window.piliCartLineSelect = function (event) {
+                        if (event) {
+                            event.stopPropagation();
+                        }
+                        syncCartUI();
+                    };
+
+                    window.piliCartQuantityClick = function (event, button) {
+                        if (event) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        var input = getQuantityInput(button);
+                        if (!input) {
+                            return;
+                        }
+                        var oldQuantity = parseInt(input.value || "0", 10);
+                        if (isNaN(oldQuantity)) {
+                            oldQuantity = 1;
+                        }
+                        var maxQuantity = parseFloat(input.dataset.max || "Infinity");
+                        var isMinus = Boolean(button.querySelector(".oi-minus"));
+                        var newQuantity = isMinus
+                            ? Math.max(oldQuantity - 1, 0)
+                            : Math.min(oldQuantity + 1, maxQuantity);
+                        if (newQuantity !== oldQuantity) {
+                            input.value = newQuantity;
+                            callCartUpdate(input, newQuantity);
+                        }
+                    };
+
+                    window.piliCartQuantityChange = function (event, input) {
+                        if (event) {
+                            event.stopPropagation();
+                        }
+                        var quantity = parseInt(input.value || "0", 10);
+                        if (isNaN(quantity)) {
+                            quantity = 1;
+                            input.value = quantity;
+                        }
+                        callCartUpdate(input, quantity);
+                    };
+
+                    window.piliCartDeleteLine = function (event, link) {
+                        if (event) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        var article = link.closest(".o_cart_product");
+                        var input = article ? article.querySelector("input.js_quantity") : null;
+                        if (input) {
+                            input.value = 0;
+                            callCartUpdate(input, 0);
+                        }
+                    };
+
+                    function init() {
+                        var cart = getCartRoot();
+                        if (!cart || !getCartProducts(cart)) {
+                            return;
+                        }
+                        restoreSelection(cart);
+                        syncCartUI();
+                    }
+
+                    if (document.readyState === "loading") {
+                        document.addEventListener("DOMContentLoaded", init);
+                    } else {
+                        init();
+                    }
+                    window.addEventListener("pageshow", init);
+                })();
+                ]]>
+            </script>
+        </xpath>
+    </template>
+</odoo>

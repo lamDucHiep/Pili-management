@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_setting_config_admin,access.setting.config.admin,model_setting_config,base.group_system,1,1,1,1
+access_nhanh_warehouse_mapping_admin,access.nhanh.warehouse.mapping.admin,model_nhanh_warehouse_mapping,base.group_system,1,1,1,1
+access_nhanh_sync_quant_wizard,access.nhanh.sync.quant.wizard,model_nhanh_sync_quant_wizard,base.group_system,1,1,1,1
+access_nhanh_sync_quant_line_wizard,access.nhanh.sync.quant.line.wizard,model_nhanh_sync_quant_line_wizard,base.group_system,1,1,1,1
+access_nhanh_sync_depot_wizard_manager,nhanh.sync.depot.wizard.manager,model_nhanh_sync_depot_wizard,base.group_system,1,1,1,1
+access_nhanh_sync_depot_line_wizard_manager,nhanh.sync.depot.line.wizard.manager,model_nhanh_sync_depot_line_wizard,base.group_system,1,1,1,1

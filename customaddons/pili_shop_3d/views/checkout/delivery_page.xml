@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- /shop/checkout — PILI SPORT delivery step layout -->
+    <template id="pili_checkout_delivery_flow" inherit_id="website_sale.checkout" name="PILI Checkout Delivery Flow" priority="55">
+        <xpath expr="//t[@t-call='website_sale.checkout_layout']" position="before">
+            <t t-set="pili_checkout_delivery_page" t-value="True"/>
+        </xpath>
+        <xpath expr="//div[@id='shop_checkout']" position="attributes">
+            <attribute name="class" add="pili-flow-delivery pili-delivery-flow-body" separator=" "/>
+        </xpath>
+        <xpath expr="//div[@id='shop_checkout']" position="inside">
+            <div t-if="not pili_delivery_address_complete and pili_delivery_address_edit_url"
+                 class="alert alert-warning pili-address-incomplete-notice mb-3"
+                 role="alert">
+                Địa chỉ giao hàng đang chọn chưa đầy đủ
+                (thiếu Tỉnh/TP, Quận/Huyện hoặc Phường/Xã).
+                Vui lòng chọn địa chỉ khác hoặc
+                <a t-att-href="pili_delivery_address_edit_url">bổ sung thông tin</a>.
+            </div>
+        </xpath>
+        <!-- Strip Bootstrap margin wrappers that inflate section gaps -->
+        <xpath expr="//div[@id='shop_checkout']//div[hasclass('mb-4')]" position="attributes">
+            <attribute name="class" remove="mb-4" separator=" "/>
+        </xpath>
+    </template>
+</odoo>

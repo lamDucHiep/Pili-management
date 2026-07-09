@@ -1,0 +1,269 @@
+      @media (max-width: 900px) {
+        .nav-pill {
+          display: none;
+        }
+        .topbar {
+          align-items: flex-start;
+        }
+        .bag-pill {
+          font-size: 0;
+        }
+        .bag-pill::after {
+          content: "Bag";
+          font-size: 12px;
+        }
+        .section {
+          padding-inline: 18px;
+        }
+        .section-rail {
+          display: none;
+        }
+        .progress {
+          display: none;
+        }
+        .hero {
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-start;
+          align-items: center;
+          min-height: auto;
+          overflow: hidden;
+          padding-top: 104px;
+        }
+        .loader {
+          animation: loader-exit 0.7s cubic-bezier(0.16, 1, 0.3, 1) 2.4s
+            forwards;
+        }
+        .door-intro {
+          display: none;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+        .hero-copy {
+          order: 1;
+          padding-top: 0;
+          margin-top: 0;
+          translate: none;
+        }
+        .hero-photo-stack {
+          position: relative;
+          order: 2;
+          top: auto;
+          right: auto;
+          width: min(82vw, 360px);
+          margin: 34px auto 0;
+          gap: 48px;
+          padding-bottom: 0;
+          z-index: 1;
+        }
+        .hero-photo {
+          transform: translate3d(var(--drag-x), var(--drag-y), 0);
+          border-radius: 24px;
+          scale: 0.92;
+        }
+        .floating-look {
+          position: relative;
+          top: auto;
+          right: auto;
+          display: block;
+          width: min(82vw, 360px);
+          margin: 48px auto;
+          transform: none;
+        }
+        .floating-look-wrap {
+          min-height: auto;
+          padding: 48px 18px 80px;
+          justify-items: center;
+        }
+        .floating-look-note {
+          position: relative;
+          left: auto;
+          top: auto;
+          translate: none;
+          width: min(92vw, 620px);
+          margin-bottom: 24px;
+          text-align: center;
+        }
+        h2 {
+          font-size: clamp(34px, 9.5vw, 58px);
+          max-width: 17ch;
+        }
+        .floating-look-note h3 {
+          font-size: clamp(34px, 9.5vw, 58px);
+          max-width: 16ch;
+          margin-inline: auto;
+        }
+        .hero-layers {
+          position: absolute;
+          inset: 0;
+          perspective: 1400px;
+        }
+        .hero-atmosphere {
+          bottom: 18px;
+          width: 92vw;
+          opacity: 0.45;
+        }
+        .hero-atmosphere span {
+          font-size: clamp(36px, 14vw, 86px);
+        }
+        .hero-atmosphere i {
+          left: 12%;
+          right: 12%;
+        }
+        .float-label {
+          display: none;
+        }
+        .collection,
+        .story-pin,
+        .highlight {
+          grid-template-columns: 1fr;
+        }
+        .rail {
+          grid-auto-columns: minmax(245px, 76vw);
+        }
+        .ops-slider {
+          width: min(100%, 560px);
+          justify-self: center;
+        }
+        .ops-stage {
+          min-height: auto;
+          aspect-ratio: 4 / 5;
+          border-radius: 32px;
+        }
+        .ops-object-wrap {
+          inset: 7% 7% 19%;
+        }
+        .ops-object {
+          width: min(82%, 330px);
+        }
+        .ops-copy {
+          max-width: 280px;
+        }
+        .ops-copy h3 {
+          font-size: clamp(34px, 12vw, 58px);
+        }
+        .ops-copy p {
+          width: min(250px, 82%);
+        }
+        .ops-controls {
+          gap: 10px;
+        }
+        .ops-progress {
+          display: none;
+        }
+        .product-card {
+          min-height: 390px;
+        }
+        .story {
+          min-height: auto;
+        }
+        .story-pin {
+          position: relative;
+          padding-top: 110px;
+        }
+        .story-stack {
+          height: 520px;
+        }
+        .frame-one {
+          inset: 4% 18% 18% 0;
+        }
+        .frame-two {
+          inset: 26% 0 20% 38%;
+        }
+        .frame-three {
+          left: 8%;
+          right: 28%;
+          bottom: 3%;
+        }
+        .glass-stat {
+          right: 4%;
+          bottom: 11%;
+        }
+        .highlight {
+          min-height: 105vh;
+        }
+        .email-form {
+          border-radius: 24px;
+          flex-direction: column;
+          align-items: stretch;
+          padding: 10px;
+        }
+        .email-form input {
+          min-height: 48px;
+          text-align: center;
+        }
+        .email-form .btn {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .hero h1 {
+          font-size: clamp(34px, 9.5vw, 58px);
+          max-width: 17ch;
+        }
+        .hero-sub {
+          font-size: clamp(15px, 4vw, 17px);
+        }
+        .story-stack {
+          height: 440px;
+        }
+        .glass-stat {
+          width: 172px;
+          padding: 14px 15px;
+        }
+        .door-logo {
+          width: min(228px, 74vw);
+          height: 148px;
+          border-radius: 26px;
+        }
+        .door-logo-mark {
+          width: 46px;
+          height: 46px;
+        }
+        .door-logo-word {
+          font-size: 28px;
+        }
+        .door-panel::before {
+          background:
+            linear-gradient(
+              90deg,
+              transparent,
+              oklch(100% 0 0 / 0.42),
+              transparent
+            ),
+            repeating-linear-gradient(
+              90deg,
+              oklch(44% 0.04 260 / 0.035) 0 1px,
+              transparent 1px 46px
+            );
+        }
+        .section-rail {
+          display: none;
+        }
+        .progress {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.001ms !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+        .door-intro {
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+        }
+      }

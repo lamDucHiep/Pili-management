@@ -1,0 +1,69 @@
+/* =====================================================================
+   PILI Checkout — responsive breakpoints
+   Scope:   body.o_website_sale_checkout @media max-width
+   ===================================================================== */
+
+@media (max-width: 1199.98px) {
+    body.o_website_sale_checkout #wrapwrap .o_website_sale_checkout_container > .row {
+        --bs-gutter-x: 28px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    body.o_website_sale_checkout #wrapwrap .o_website_sale_checkout_container {
+        padding-left: var(--pili-space-4) !important;
+        padding-right: var(--pili-space-4) !important;
+    }
+
+    body.o_website_sale_checkout #wrapwrap .o_wsale_shorter_cart_summary {
+        width: 100% !important;
+    }
+
+    body.o_website_sale_checkout #wrapwrap .pili-thread-wizard {
+        margin-bottom: var(--pili-space-8);
+    }
+
+    body.o_website_sale_checkout #wrapwrap #goship_delivery_method,
+    body.o_website_sale_checkout #wrapwrap #payment_method,
+    body.o_website_sale_checkout #wrapwrap .s_pili_goship_address_page .pili-goship-address-main,
+    body.o_website_sale_checkout #wrapwrap .o_total_card > .card-body,
+    body.o_website_sale_checkout #wrapwrap #o_cart_summary {
+        padding: var(--pili-space-5) !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    body.o_website_sale_checkout #wrapwrap .o_cart_product {
+        flex-direction: column;
+    }
+
+    body.o_website_sale_checkout #wrapwrap .o_cart_product_image img,
+    body.o_website_sale_checkout #wrapwrap .o_cart_product_image .img,
+    body.o_website_sale_checkout #wrapwrap .o_cart_product_image span > img {
+        aspect-ratio: 1 / 1;
+        height: auto !important;
+        width: 100% !important;
+    }
+
+    body.o_website_sale_checkout #wrapwrap .goship-rate-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: var(--pili-space-3);
+    }
+
+    body.o_website_sale_checkout #wrapwrap .goship-rate-fee {
+        margin-left: 34px;
+    }
+
+    body.o_website_sale_checkout #wrapwrap .coupon_form .input-group,
+    body.o_website_sale_checkout #wrapwrap .care-redeem-input-group {
+        flex-direction: column;
+    }
+
+    body.o_website_sale_checkout #wrapwrap .coupon_form .btn,
+    body.o_website_sale_checkout #wrapwrap .care-redeem-input-group .btn,
+    body.o_website_sale_checkout #wrapwrap .pili-goship-address-actions .btn {
+        width: 100% !important;
+    }
+}
+

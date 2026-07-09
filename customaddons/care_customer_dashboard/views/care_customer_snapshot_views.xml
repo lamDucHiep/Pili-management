@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_care_customer_snapshot_tree" model="ir.ui.view">
+        <field name="name">care.customer.loyalty.snapshot.tree</field>
+        <field name="model">care.customer.loyalty.snapshot</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="snapshot_date"/>
+                <field name="partner_id"/>
+                <field name="tier_id"/>
+                <field name="points"/>
+                <field name="coin_balance"/>
+                <field name="lifetime_spent"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_care_customer_snapshot_form" model="ir.ui.view">
+        <field name="name">care.customer.loyalty.snapshot.form</field>
+        <field name="model">care.customer.loyalty.snapshot</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="snapshot_date"/>
+                        <field name="partner_id"/>
+                        <field name="profile_id"/>
+                        <field name="tier_id"/>
+                        <field name="points"/>
+                        <field name="coin_balance"/>
+                        <field name="lifetime_spent"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_care_customer_snapshots" model="ir.actions.act_window">
+        <field name="name">Loyalty Snapshots</field>
+        <field name="res_model">care.customer.loyalty.snapshot</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

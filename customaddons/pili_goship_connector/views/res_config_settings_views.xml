@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_pili_goship" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.pili.goship</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="90"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="GoShip Connector" string="GoShip Connector" name="pili_goship_connector">
+                    <block title="GoShip API" name="pili_goship_api_container" groups="base.group_system">
+                        <setting id="pili_goship_enabled" string="Enable GoShip">
+                            <field name="pili_goship_enabled"/>
+                        </setting>
+                        <setting id="pili_goship_gateway_user" string="Gateway Service User" help="Dedicated Odoo user configured in the gateway's existing ODOO_SERVICE_USERNAME setting.">
+                            <field name="pili_goship_gateway_user_id" options="{'no_create': True}"/>
+                        </setting>
+                        <setting id="pili_goship_api_url" string="GoShip API Base URL">
+                            <field name="pili_goship_api_base_url" placeholder="https://sandbox.goship.io/api/v2"/>
+                        </setting>
+                        <setting id="pili_goship_api_token" string="GoShip API Token">
+                            <field name="pili_goship_api_token" password="True"/>
+                        </setting>
+                        <setting id="pili_goship_use_mock" string="Use Mock Rates">
+                            <field name="pili_goship_use_mock"/>
+                        </setting>
+                        <setting id="pili_goship_webhook_secret" string="Webhook Secret">
+                            <field name="pili_goship_webhook_secret" password="True"/>
+                        </setting>
+                    </block>
+                    <block title="GoShip Warehouse" name="pili_goship_warehouse_container" groups="base.group_system">
+                        <setting id="pili_goship_warehouse_identity" string="Warehouse">
+                            <div class="content-group">
+                                <field name="pili_goship_warehouse_name" placeholder="PILI"/>
+                                <field name="pili_goship_warehouse_phone" placeholder="Phone"/>
+                            </div>
+                        </setting>
+                        <setting id="pili_goship_warehouse_address" string="Pickup Address">
+                            <div class="content-group">
+                                <field name="pili_goship_warehouse_street" placeholder="Street"/>
+                                <field name="pili_goship_warehouse_city" placeholder="Province/City"/>
+                                <field name="pili_goship_warehouse_district" placeholder="District"/>
+                                <field name="pili_goship_warehouse_ward" placeholder="Ward"/>
+                            </div>
+                        </setting>
+                        <setting id="pili_goship_parcel_defaults" string="Default Parcel Size">
+                            <div class="content-group">
+                                <field name="pili_goship_default_weight"/>
+                                <field name="pili_goship_default_width"/>
+                                <field name="pili_goship_default_height"/>
+                                <field name="pili_goship_default_length"/>
+                            </div>
+                        </setting>
+                        <setting id="pili_goship_rate_cache_ttl" string="Rate Cache Lifetime">
+                            <field name="pili_goship_rate_cache_ttl"/>
+                        </setting>
+                        <setting id="pili_goship_fee_diff_abs" string="Re-quote Threshold (VND)"
+                                 help="Absolute VND drift that pushes a shipment into Needs Review when the gateway re-quotes a stale rate.">
+                            <field name="pili_goship_fee_diff_abs_vnd"/>
+                        </setting>
+                        <setting id="pili_goship_fee_diff_percent" string="Re-quote Threshold (%)"
+                                 help="Percentage drift that pushes a shipment into Needs Review.">
+                            <field name="pili_goship_fee_diff_percent"/>
+                        </setting>
+                    </block>
+                    <block title="Gateway Connection" name="pili_goship_gateway_container">
+                        <setting id="pili_goship_gateway_url" string="Gateway Base URL" help="Base URL only; API paths are appended automatically.">
+                            <field name="pili_goship_gateway_base_url" placeholder="https://piligateway.fusiondream.tech"/>
+                        </setting>
+                        <setting id="pili_goship_internal_token" string="Internal Token" help="Shared secret sent as x-pili-internal-token. Must match the gateway's PILI_INTERNAL_API_SECRET.">
+                            <field name="pili_goship_internal_token" password="True"/>
+                        </setting>
+                        <setting id="pili_goship_timeout" string="Request Timeout" help="Seconds to wait for the gateway before giving up.">
+                            <field name="pili_goship_request_timeout"/>
+                        </setting>
+                    </block>
+                    <block title="Automation" name="pili_goship_automation_container">
+                        <setting id="pili_goship_auto_create" string="Auto-create on Confirm" help="When enabled, confirming a sale order automatically creates the GoShip shipment. Failures never block order confirmation.">
+                            <field name="pili_goship_auto_create_on_confirm"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="pili_goship_config_settings_action" model="ir.actions.act_window">
+        <field name="name">GoShip Connector Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module' : 'pili_goship_connector', 'bin_size': False}</field>
+    </record>
+</odoo>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_care_customer" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.care.customer</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="90"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Customer Care" string="Customer Care" name="care_customer_dashboard">
+                    <block title="Points &amp; Coins Settings" name="care_loyalty_settings_container">
+                        <setting id="care_points_base" string="Point Calculation" help="Base mode to earn loyalty points and point multiplier per currency spent">
+                            <div class="content-group">
+                                <div class="mt16 row">
+                                    <label for="care_points_base_mode" class="col-lg-4 o_light_label"/>
+                                    <field name="care_points_base_mode"/>
+                                </div>
+                                <div class="mt8 row">
+                                    <label for="care_points_per_currency" class="col-lg-4 o_light_label"/>
+                                    <field name="care_points_per_currency"/>
+                                </div>
+                            </div>
+                        </setting>
+                        
+                        <setting id="care_points_redeem" string="Point Redemption" help="Value of points when redeeming as a discount (VND per point)">
+                            <div class="content-group">
+                                <div class="mt16 row">
+                                    <label for="care_point_redeem_rate" class="col-lg-4 o_light_label"/>
+                                    <field name="care_point_redeem_rate"/>
+                                </div>
+                            </div>
+                        </setting>
+
+                        <setting id="care_coins_earn" string="Coin Earning" help="VND spent to earn 1 Coin (default is 1000 VND)">
+                            <div class="content-group">
+                                <div class="mt16 row">
+                                    <label for="care_coin_earn_rate" class="col-lg-4 o_light_label"/>
+                                    <field name="care_coin_earn_rate"/>
+                                </div>
+                            </div>
+                        </setting>
+
+                        <setting id="care_coins_redeem" string="Coin Redemption" help="Value of coins and maximum allowed discount percent">
+                            <div class="content-group">
+                                <div class="mt16 row">
+                                    <label for="care_coin_redeem_rate" class="col-lg-4 o_light_label"/>
+                                    <field name="care_coin_redeem_rate"/>
+                                </div>
+                                <div class="mt8 row">
+                                    <label for="care_coin_max_percent" class="col-lg-4 o_light_label"/>
+                                    <field name="care_coin_max_percent"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="Inactivity &amp; Follow-up" name="care_followup_settings_container">
+                        <setting id="care_inactive_setting" string="Inactivity" help="Days to classify active/inactive customer status">
+                            <div class="content-group">
+                                <div class="mt16 row">
+                                    <label for="care_inactive_days" class="col-lg-4 o_light_label"/>
+                                    <field name="care_inactive_days"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="care_winback_setting" string="Win-back &amp; Followups" help="Number of days for customer follow-up actions">
+                            <div class="content-group">
+                                <div class="mt16 row">
+                                    <label for="care_post_purchase_days" class="col-lg-4 o_light_label"/>
+                                    <field name="care_post_purchase_days"/>
+                                </div>
+                                <div class="mt8 row">
+                                    <label for="care_first_purchase_followup_days" class="col-lg-4 o_light_label"/>
+                                    <field name="care_first_purchase_followup_days"/>
+                                </div>
+                                <div class="mt8 row">
+                                    <label for="care_winback_days" class="col-lg-4 o_light_label"/>
+                                    <field name="care_winback_days"/>
+                                </div>
+                                <div class="mt8 row">
+                                    <label for="care_return_followup_days" class="col-lg-4 o_light_label"/>
+                                    <field name="care_return_followup_days"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="care_birthday_setting" string="Birthday Rewards" help="Loyalty points awarded on customer's birthday">
+                            <div class="content-group">
+                                <div class="mt16 row">
+                                    <label for="care_birthday_reward_points" class="col-lg-4 o_light_label"/>
+                                    <field name="care_birthday_reward_points"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Thêm action cho Settings để truy cập trực tiếp -->
+    <record id="care_customer_config_settings_action" model="ir.actions.act_window">
+        <field name="name">Configuration Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module' : 'care_customer_dashboard', 'bin_size': False}</field>
+    </record>
+</odoo>
+

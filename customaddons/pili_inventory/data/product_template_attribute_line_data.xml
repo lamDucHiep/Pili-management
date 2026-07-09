@@ -1,0 +1,2853 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- TÃªn sáº£n pháº©m theo pt_1 -->
+        <record id="pt_1_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_1" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_white'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_green'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_1_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_1" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_2 -->
+        <record id="pt_2_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_2" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_navy'),
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_2_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_2" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_3 -->
+        <record id="pt_3_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_3" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_3_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_3" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_4 -->
+        <record id="pt_4_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_4" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white')])]" />
+        </record>
+        <record id="pt_4_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_4" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_7 -->
+        <record id="pt_7_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_7" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_mint'),
+                    ref('pili_inventory.pav_color_yellow'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_8 -->
+        <record id="pt_8_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_8" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_9 -->
+        <record id="pt_9_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_9" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_red'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_10 -->
+        <record id="pt_10_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_10" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_red'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_navy'),
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_11 -->
+        <record id="pt_11_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_11" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_red'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_navy'),
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_black'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_12 -->
+        <record id="pt_12_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_12" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white')])]" />
+        </record>
+        <record id="pt_12_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_12" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_13 -->
+        <record id="pt_13_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_13" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white')])]" />
+        </record>
+        <record id="pt_13_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_13" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_15 -->
+        <record id="pt_15_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_15" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_15_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_15" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_16 -->
+        <record id="pt_16_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_16" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_white_brown_stripe'),
+                    ref('pili_inventory.pav_color_white_navy_stripe'),
+                    ref('pili_inventory.pav_color_white_green_stripe'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_16_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_16" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_17 -->
+        <record id="pt_17_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_17" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink')])]" />
+        </record>
+        <record id="pt_17_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_17" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_xxl'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_18 -->
+        <record id="pt_18_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_18" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_navy'),
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_18_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_18" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_329 -->
+        <record id="pt_330_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_330" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_mint'),
+                    ref('pili_inventory.pav_color_ocean_blue'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_330_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_330" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_19 -->
+        <record id="pt_19_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_19" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_navy')])]" />
+        </record>
+        <record id="pt_19_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_19" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_20 -->
+        <record id="pt_20_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_20" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pastel_pink')])]" />
+        </record>
+        <record id="pt_20_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_20" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_s'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_xl'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_21 -->
+        <record id="pt_21_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_21" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_dark_red'),
+                    ref('pili_inventory.pav_color_white'),
+                    ref('pili_inventory.pav_color_beige'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_21_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_21" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_22 -->
+        <record id="pt_22_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_22" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_navy'),
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_22_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_22" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_23 -->
+        <record id="pt_23_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_23" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_navy_white_mix'),
+                    ref('pili_inventory.pav_color_white_black_mix'),
+                    ref('pili_inventory.pav_color_white_pink_mix'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_23_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_23" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_24 -->
+        <record id="pt_24_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_24" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_navy'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_24_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_24" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_25 -->
+        <record id="pt_25_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_25" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white')])]" />
+        </record>
+        <record id="pt_25_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_25" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- TÃªn sáº£n pháº©m theo pt_26 -->
+        <record id="pt_26_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_26" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_com_green'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_blue_purple'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_26_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_26" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_27: ChÃ¢n vÃ¡y A phá»‘i viá»n lÃ© -->
+        <record id="pt_27_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_27" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_27_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_27" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_28: MÅ© lÆ°á»¡i trai Tennis 4P -->
+        <record id="pt_28_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_28" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_29: MÅ© lÆ°á»¡i trai full Ä‘áº§u 4P -->
+        <record id="pt_29_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_29" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_30: SHORT dÃ¹ nhÄƒn nam 2 lá»›p -->
+        <record id="pt_30_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_30" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_light_gray'),
+                    ref('pili_inventory.pav_color_com_green'),
+                    ref('pili_inventory.pav_color_ocean_blue'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_30_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_30" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_31: Quáº§n báº£o há»™ ná»¯ -->
+        <record id="pt_31_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_31" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_com_green'),
+                    ref('pili_inventory.pav_color_navy'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_31_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_31" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_32: SHORT dÃ¹ trÆ¡n nam 2 lá»›p -->
+        <record id="pt_32_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_32" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_white'),
+                    ref('pili_inventory.pav_color_black'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_32_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_32" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_33: SHORT nam 2 lá»›p, lá»›p trong ngáº¯n -->
+        <record id="pt_33_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_33" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_light_gray'),
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_33_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_33" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_34: SHORT nam 2 lá»›p, báº£n lÆ°ng Ä‘en -->
+        <record id="pt_34_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_34" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_brown'),
+                    ref('pili_inventory.pav_color_light_gray'),
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_34_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_34" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_35: Short ná»¯ 2 lá»›p, lá»›p trong ngáº¯n -->
+        <record id="pt_35_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_35" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_light_gray'),
+                    ref('pili_inventory.pav_color_teal'),
+                    ref('pili_inventory.pav_color_pink_purple'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_35_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_35" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_36: Short ná»¯ 2 lá»›p, báº£n lÆ°ng Ä‘en -->
+        <record id="pt_36_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_36" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_white'),
+                    ref('pili_inventory.pav_color_ocean_blue'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_36_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_36" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_38: Äáº§m POLO cÃ³ hoáº¡ tiáº¿t -->
+        <record id="pt_38_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_38" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_navy'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_38_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_38" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_39: POLO ná»¯ form croptop -->
+        <record id="pt_39_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_39" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_navy'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_39_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_39" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_40: POLO nam sá»c, cá»• phá»‘i -->
+        <record id="pt_40_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_40" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_light_gray'),
+                    ref('pili_inventory.pav_color_com_green'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_40_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_40" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_41: POLO nam navy sá»c ngang -->
+        <record id="pt_41_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_41" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_navy_white'),
+                    ref('pili_inventory.pav_color_white_navy'),
+                    ref('pili_inventory.pav_color_white_green'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_41_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_41" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_42_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_42" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_green_red_stripe'),
+                    ref('pili_inventory.pav_color_green'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_42_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_42" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_43: POLO nam sá»c lÆ°ng -->
+        <record id="pt_43_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_43" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_43_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_43" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_44: POLO nam basic, Ä‘Ã¡nh chÃ¢n bá» -->
+        <record id="pt_44_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_44" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_light_gray'),
+                    ref('pili_inventory.pav_color_brown'),
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_44_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_44" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_45: TSHIRT ná»¯ basic hoáº¡ tiáº¿t chá»¯ V -->
+        <record id="pt_45_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_45" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_brown'),
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_45_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_45" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_46: TSHIRT nam basic logo báº¡n to -->
+        <record id="pt_46_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_46" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_46_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_46" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_47: TSHIRT nam basic logo trÆ°á»›c ngá»±c -->
+        <record id="pt_47_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_47" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_brown'),
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_47_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_47" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_48: TSHIRT nam hoáº¡ tiáº¿t chá»¯ V -->
+        <record id="pt_48_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_48" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_brown'),
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_48_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_48" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_49: TSHIRT nam hoáº¡ tiáº¿t ngang -->
+        <record id="pt_49_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_49" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_49_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_49" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_51: Polo nam cá»• vai chÃ­nh Limited -->
+        <record id="pt_51_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_51" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_white_rice'),
+                    ref('pili_inventory.pav_color_red_11'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_51_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_51" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_52: Polo ná»¯ cá»• vai chÃ­nh Limited -->
+        <record id="pt_52_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_52" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_white_rice'),
+                    ref('pili_inventory.pav_color_red_11'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_52_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_52" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_54: Ão Tanktop nam báº£n vai to - 4 colors Ã— 4 sizes -->
+        <record id="pt_54_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_54" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_blue_purple'),
+                    ref('pili_inventory.pav_color_lemon_yellow'),
+                    ref('pili_inventory.pav_color_light_blue'),
+                    ref('pili_inventory.pav_color_light_yellow'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_54_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_54" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_55: Ão Tshirt nam tay thÆ°á»ng - 4 colors Ã— 4 sizes -->
+        <record id="pt_55_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_55" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_blue_purple'),
+                    ref('pili_inventory.pav_color_lemon_yellow'),
+                    ref('pili_inventory.pav_color_light_blue'),
+                    ref('pili_inventory.pav_color_light_yellow'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_55_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_55" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_56: Ão Tshirt ná»¯ tay thÆ°á»ng - 4 colors Ã— 4 sizes -->
+        <record id="pt_56_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_56" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_blue_purple'),
+                    ref('pili_inventory.pav_color_lemon_yellow'),
+                    ref('pili_inventory.pav_color_light_blue'),
+                    ref('pili_inventory.pav_color_light_yellow'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_56_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_56" />
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_57: Ba lÃ´ - 3 colors -->
+        <record id="pt_57_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_57" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_bright_green'),
+                    ref('pili_inventory.pav_color_dark_green'),
+                    ref('pili_inventory.pav_color_light_gray'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_58: Vá»£t Pickleball Power Tour - 6 colors -->
+        <record id="pt_58_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_58" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_white'),
+                    ref('pili_inventory.pav_color_blue'),
+                    ref('pili_inventory.pav_color_light_gray'),
+                    ref('pili_inventory.pav_color_red'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_59: Vá»£t Pickleball V1 Pro Tour - 3 colors -->
+        <record id="pt_59_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_59" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_black_new'),
+                    ref('pili_inventory.pav_color_red_new'),
+                    ref('pili_inventory.pav_color_red'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_60: Vá»£t Pickleball PR03 - 12 colors -->
+        <record id="pt_60_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_60" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_dark_green_new'),
+                    ref('pili_inventory.pav_color_pink_new'),
+                    ref('pili_inventory.pav_color_red_new'),
+                    ref('pili_inventory.pav_color_green_new'),
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_yellow'),
+                    ref('pili_inventory.pav_color_white'),
+                    ref('pili_inventory.pav_color_light_blue_new'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_red'),
+                    ref('pili_inventory.pav_color_blue'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_61: 3K Beginner - 5 colors -->
+        <record id="pt_61_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_61" />
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_white_basic'),
+                    ref('pili_inventory.pav_color_white_flower_leaf'),
+                    ref('pili_inventory.pav_color_white_p_letter'),
+                    ref('pili_inventory.pav_color_mint'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_62 Attribute Lines: Color (5 colors) + Size (4 sizes) -->
+        <record id="pt_62_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_62"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_black'),
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_blue'),
+                    ref('pili_inventory.pav_color_pink_orange'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_62_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_62"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_63 Attribute Lines: Color (3 colors) + Size (4 sizes) -->
+        <record id="pt_63_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_63"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_blue'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_63_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_63"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_64 Attribute Lines: Color (3 colors) + Size (4 sizes) -->
+        <record id="pt_64_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_64"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_light_blue'),
+                    ref('pili_inventory.pav_color_green'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_64_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_64"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_65 Attribute Lines: Color (3 colors) + Size (4 sizes) -->
+        <record id="pt_65_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_65"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_pink_purple'),
+                    ref('pili_inventory.pav_color_blue_purple'),
+                    ref('pili_inventory.pav_color_green'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_65_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_65"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_66 Attribute Lines: Color (2 colors) + Size (4 sizes) -->
+        <record id="pt_66_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_66"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_dark_blue_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_66_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_66"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_67 Attribute Lines: Color (3 colors) + Size (4 sizes XXL/XL/L/M) -->
+        <record id="pt_67_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_67"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_pink_purple'),
+                    ref('pili_inventory.pav_color_blue_purple'),
+                    ref('pili_inventory.pav_color_green'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_67_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_67"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_68 Attribute Lines: Color (3 colors) + Size (4 sizes XXL/XL/L/M) -->
+        <record id="pt_68_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_68"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_pink_purple'),
+                    ref('pili_inventory.pav_color_blue_purple'),
+                    ref('pili_inventory.pav_color_green'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_68_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_68"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_69 Attribute Lines: Color (2 colors) + Size (4 sizes XXL/XL/L/M) -->
+        <record id="pt_69_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_69"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_dark_blue_black'),
+                    ref('pili_inventory.pav_color_white'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_69_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_69"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_72 Attribute Lines: Color (2 colors) + Size (4 sizes XL/L/M/S) -->
+        <record id="pt_72_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_72"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_orange'),
+                    ref('pili_inventory.pav_color_blue'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_72_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_72"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_73 Attribute Lines: Color (3 colors) + Size (4 sizes XXL/XL/L/M) -->
+        <record id="pt_73_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_73"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_blue'),
+                    ref('pili_inventory.pav_color_beige'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_73_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_73"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_74 Attribute Lines: Color (2 colors) + Size (4 sizes XXL/XL/L/M) -->
+        <record id="pt_74_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_74"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_orange'),
+                    ref('pili_inventory.pav_color_green'),
+                   ])]"
+            />
+        </record>
+
+        <record id="pt_74_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_74"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_75 Attribute Lines: Color only (2 colors, no size) -->
+        <record id="pt_75_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_75"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_white_indigo'),
+                    ref('pili_inventory.pav_color_white_sky_blue'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_81 Attribute Lines: Color only (2 colors, no size) -->
+        <record id="pt_81_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_81"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_red'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_82 Attribute Lines: Color + Size -->
+        <record id="pt_82_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_82"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_black'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_82_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_82"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_83 Attribute Lines: Color + Size -->
+        <record id="pt_83_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_83"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_black'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_83_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_83"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                    ref('pili_inventory.pav_size_s'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_84 Attribute Lines: Color + Size -->
+        <record id="pt_84_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_84"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_black'),
+                   ])]"
+            />
+        </record>
+        <record id="pt_84_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_84"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_size_xxl'),
+                    ref('pili_inventory.pav_size_xl'),
+                    ref('pili_inventory.pav_size_l'),
+                    ref('pili_inventory.pav_size_m'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_94 Attribute Lines: Color only (2 colors, no size) -->
+        <record id="pt_94_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_94"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_red'),
+                    ref('pili_inventory.pav_color_blue'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_95 Attribute Lines: Color only (2 colors, no size) -->
+        <record id="pt_95_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_95"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_blue'),
+                    ref('pili_inventory.pav_color_pink'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_96 Attribute Lines: Color only (2 colors, no size) -->
+        <record id="pt_96_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_96"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_black'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_97 Attribute Lines: Color only (2 colors, no size) -->
+        <record id="pt_97_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_97"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_red'),
+                    ref('pili_inventory.pav_color_blue'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_98 Attribute Lines: Color only (1 color, no size) -->
+        <record id="pt_98_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_98"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_green'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_99 Attribute Lines: Color only (3 colors, no size) -->
+        <record id="pt_99_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_99"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_blue'),
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_red'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_100 Attribute Lines: Color only (2 colors, no size) -->
+        <record id="pt_100_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_100"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_red'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_101 Attribute Lines: Color only (3 colors, no size) -->
+        <record id="pt_101_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_101"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_white'),
+                    ref('pili_inventory.pav_color_black'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_102 Attribute Lines: Color only (3 colors, no size) -->
+        <record id="pt_102_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_102"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_white'),
+                    ref('pili_inventory.pav_color_red'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_103 Attribute Lines: Color only (5 colors, no size) -->
+        <record id="pt_103_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_103"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_yellow'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_blue'),
+                    ref('pili_inventory.pav_color_dark_gray'),
+                    ref('pili_inventory.pav_color_black'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_106 Attribute Lines: Color only (2 colors, no size) -->
+        <record id="pt_106_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_106"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_blue'),
+                    ref('pili_inventory.pav_color_dark_gray'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_107 Attribute Lines: Color only (3 colors, no size) -->
+        <record id="pt_107_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_107"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_blue'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_dark_gray'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_108 Attribute Lines: Color only (4 colors, no size) -->
+        <record id="pt_108_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_108"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_white'),
+                    ref('pili_inventory.pav_color_gold'),
+                    ref('pili_inventory.pav_color_pink'),
+                    ref('pili_inventory.pav_color_purple'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_109 Attribute Lines: Color only (2 colors, no size) -->
+        <record id="pt_109_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_109"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_usa'),
+                    ref('pili_inventory.pav_color_white_yellow'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_110 Attribute Lines: Color only (5 colors, no size) -->
+        <record id="pt_110_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_110"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_usa'),
+                    ref('pili_inventory.pav_color_blue_purple'),
+                    ref('pili_inventory.pav_color_camouflage'),
+                    ref('pili_inventory.pav_color_white_yellow'),
+                    ref('pili_inventory.pav_color_white_green'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_111 Attribute Lines: Color only (2 colors, no size) -->
+        <record id="pt_111_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_111"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids"
+                   eval="[Command.set([
+                    ref('pili_inventory.pav_color_green'),
+                    ref('pili_inventory.pav_color_purple'),
+                   ])]"
+            />
+        </record>
+
+        <!-- pt_123: Polo ná»¯ cá»• chÃ­nh tay thÆ°á»ng -->
+        <record id="pt_123_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_123"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white_rice')])]"/>
+        </record>
+        <record id="pt_123_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_123"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xxl'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_124:  -->
+        <!-- pt:124: Polo nam tay thường -->
+        <record id="pt_124_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_124"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white_rice')])]"/>
+        </record>
+        <record id="pt_124_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_124"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xxl'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_125: Đầm Polo có cổ -->
+        <record id="pt_125_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_125"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_green'), ref('pili_inventory.pav_color_white'), ref('pili_inventory.pav_color_pink')])]"/>
+        </record>
+        <record id="pt_125_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_125"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_126: Đầm nữ - xếp ly 2 bên -->
+        <record id="pt_126_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_126"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_green'), ref('pili_inventory.pav_color_white')])]"/>
+        </record>
+        <record id="pt_126_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_126"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_127: Chân váy xếp ly -->
+        <record id="pt_127_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_127"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_green_white'), ref('pili_inventory.pav_color_blue_white'), ref('pili_inventory.pav_color_pink_white'), ref('pili_inventory.pav_color_white_green')])]"/>
+        </record>
+        <record id="pt_127_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_127"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_128: Chân váy Nữ in logo Pili -->
+        <record id="pt_128_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_128"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white_navy'), ref('pili_inventory.pav_color_navy_white'), ref('pili_inventory.pav_color_green_white'), ref('pili_inventory.pav_color_white_green')])]"/>
+        </record>
+        <record id="pt_128_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_128"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_129: Short Nữ 1 lớp - mổ túi thân sau -->
+        <record id="pt_129_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_129"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_white'), ref('pili_inventory.pav_color_black')])]"/>
+        </record>
+        <record id="pt_129_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_129"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_130: Quần Short Nam 1 lớp-Logo Pili -->
+        <record id="pt_130_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_130"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white_rice'), ref('pili_inventory.pav_color_light_gray'), ref('pili_inventory.pav_color_moss_green'), ref('pili_inventory.pav_color_black')])]"/>
+        </record>
+        <record id="pt_130_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_130"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xxl'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_131: Áo polo nữ - Trắng phối xanh dương -->
+        <record id="pt_131_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_131"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white_blue'), ref('pili_inventory.pav_color_white_pink_mix'), ref('pili_inventory.pav_color_white_green')])]"/>
+        </record>
+        <record id="pt_131_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_131"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_133: Quần Short Nữ 2 lớp -->
+        <record id="pt_133_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_133"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_blue'), ref('pili_inventory.pav_color_white')])]"/>
+        </record>
+        <record id="pt_133_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_133"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_134: Quần Short Nam 2 lớp -->
+        <record id="pt_134_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_134"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_light_gray'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_white')])]"/>
+        </record>
+        <record id="pt_134_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_134"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xxl'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m')])]"/>
+        </record>
+
+        <!-- pt_135: T-shirt nam rã phối màu -->
+        <record id="pt_135_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_135"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white')])]"/>
+        </record>
+        <record id="pt_135_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_135"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xxl'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m')])]"/>
+        </record>
+
+        <!-- pt_136: T-shirt nam in sọc vai -->
+        <record id="pt_136_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_136"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white')])]"/>
+        </record>
+        <record id="pt_136_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_136"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xxl'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m')])]"/>
+        </record>
+
+        <!-- pt_137: TSHIRT CỖ TRÒN Nữ -->
+        <record id="pt_137_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_137"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_purple'), ref('pili_inventory.pav_color_blue'), ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_orange'), ref('pili_inventory.pav_color_white')])]"/>
+        </record>
+        <record id="pt_137_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_137"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_138: TSHIRT CỖ TRÒN Nam -->
+        <record id="pt_138_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_138"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_navy'), ref('pili_inventory.pav_color_beige'), ref('pili_inventory.pav_color_light_gray'), ref('pili_inventory.pav_color_blue'), ref('pili_inventory.pav_color_orange'), ref('pili_inventory.pav_color_white')])]"/>
+        </record>
+        <record id="pt_138_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_138"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xxl'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m')])]"/>
+        </record>
+
+        <!-- pt_139: POLO nam -->
+        <record id="pt_139_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_139"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white_blue'), ref('pili_inventory.pav_color_white_red'), ref('pili_inventory.pav_color_white_green'), ref('pili_inventory.pav_color_blue_white'), ref('pili_inventory.pav_color_pink_white'), ref('pili_inventory.pav_color_green_white')])]"/>
+        </record>
+        <record id="pt_139_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_139"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xxl'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_140: Polo nữ cổ chính tay thường -->
+        <record id="pt_140_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_140"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_beige')])]"/>
+        </record>
+        <record id="pt_140_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_140"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xxl'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_141: Polo nam cổ chính tay thường -->
+        <record id="pt_141_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_141"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_beige')])]"/>
+        </record>
+        <record id="pt_141_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_141"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xxl'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_s')])]"/>
+        </record>
+
+        <!-- pt_143: Áo thun Tshirt 2 sọc Staff -->
+        <record id="pt_143_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_143"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white')])]"/>
+        </record>
+        <record id="pt_143_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_143"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m')])]"/>
+        </record>
+
+        <!-- pt_144: Áo polo Staff -->
+        <record id="pt_144_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_144"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_black')])]"/>
+        </record>
+        <record id="pt_144_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_144"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_m')])]"/>
+        </record>
+
+        <!-- pt_146: Combo 3 vớ cao xù -->
+        <record id="pt_146_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_146"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink_p'),
+            ref('pili_inventory.pav_color_pink_01'),
+            ref('pili_inventory.pav_color_cobalt_p'),
+            ref('pili_inventory.pav_color_cobalt_01'),
+            ref('pili_inventory.pav_color_moss_green_p'),
+            ref('pili_inventory.pav_color_moss_green_01'),
+            ref('pili_inventory.pav_color_blue_p'),
+            ref('pili_inventory.pav_color_blue_01'),
+            ref('pili_inventory.pav_color_white_p'),
+            ref('pili_inventory.pav_color_white_01')])]"/>
+
+        </record>
+
+        <!-- pt_147: Combo 3 vớ trung xù -->
+        <record id="pt_147_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_147"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink_p'), ref('pili_inventory.pav_color_pink_01'), ref('pili_inventory.pav_color_cobalt_p'), ref('pili_inventory.pav_color_cobalt_01'), ref('pili_inventory.pav_color_moss_green_p'), ref('pili_inventory.pav_color_moss_green_01'), ref('pili_inventory.pav_color_blue_p'), ref('pili_inventory.pav_color_blue_01'), ref('pili_inventory.pav_color_white_p'), ref('pili_inventory.pav_color_white_01')])]"/>
+        </record>
+
+        <!-- pt_148: Combo 3 vớ ngắn xù -->
+        <record id="pt_148_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_148"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink_p'), ref('pili_inventory.pav_color_pink_01'), ref('pili_inventory.pav_color_cobalt_p'), ref('pili_inventory.pav_color_cobalt_01'), ref('pili_inventory.pav_color_moss_green_p'), ref('pili_inventory.pav_color_moss_green_01'), ref('pili_inventory.pav_color_blue_p'), ref('pili_inventory.pav_color_blue_01'), ref('pili_inventory.pav_color_white_p'), ref('pili_inventory.pav_color_white_01')])]"/>
+        </record>
+
+        <!-- pt_149: Polo nữ cổ vai chính -->
+        <record id="pt_149_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_149"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_mint')])]" />
+        </record>
+
+        <record id="pt_149_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_149"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_150: Polo nam cổ chính tay thường -->
+        <record id="pt_150_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_150"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_mint')])]" />
+        </record>
+        <record id="pt_150_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_150"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_151: Combo 2 Bằng tay PILI -->
+        <record id="pt_151_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_151"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_green'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_152: Combo 2 headband -->
+        <record id="pt_152_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_152"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_green_cobalt'), ref('pili_inventory.pav_color_black_cobalt'), ref('pili_inventory.pav_color_black_green'), ref('pili_inventory.pav_color_white_cobalt'), ref('pili_inventory.pav_color_white_green'), ref('pili_inventory.pav_color_white_black_mix')])]" />
+        </record>
+
+        <!-- pt_153: Bằng đầu -->
+        <record id="pt_153_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_153"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_cobalt'), ref('pili_inventory.pav_color_green'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_155: Khăn thể thao Pili -->
+        <record id="pt_155_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_155"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_green'), ref('pili_inventory.pav_color_white'), ref('pili_inventory.pav_color_red')])]" />
+        </record>
+
+        <!-- pt_156: Nón nữa đầu -->
+        <record id="pt_156_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_156"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_white_green'),
+            ref('pili_inventory.pav_color_pink')])]" />
+        </record>
+
+        <!-- pt_157: Nón kết -->
+        <record id="pt_157_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_157"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_green'), ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_black')])]" />
+        </record>
+
+        <!-- pt_162: Chân váy form xoè xếp ly -->
+        <record id="pt_162_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_162"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue_7'), ref('pili_inventory.pav_color_pink_19')])]" />
+        </record>
+
+        <record id="pt_162_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_162"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_164: Đầm nữ form xoè - Bản vai nhỏ -->
+        <record id="pt_164_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_164"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue')])]" />
+        </record>
+
+        <record id="pt_164_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_164"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_165: Chân váy form chữ A -->
+        <record id="pt_165_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_165"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue_16')])]" />
+        </record>
+
+        <record id="pt_165_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_165"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_166: PSHO008 - Khaki/Xám - Áo sơ mi nữ -->
+        <record id="pt_166_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_166"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_gray_17')])]" />
+        </record>
+
+        <record id="pt_166_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_166"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_167: PSHO007 - Khaki/Xám - Áo sơ mi nữ -->
+        <record id="pt_167_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_167"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_gray_17')])]" />
+        </record>
+
+        <record id="pt_167_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_167"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_168: PTS012 - T-shirt - 3 màu x 5 size -->
+        <record id="pt_168_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_168"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue_22'), ref('pili_inventory.pav_color_green_6'), ref('pili_inventory.pav_color_orange_4')])]" />
+        </record>
+
+        <record id="pt_168_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_168"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_169: PPL009 - Tank top - 3 màu x 5 size -->
+        <record id="pt_169_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_169"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_gray_17'), ref('pili_inventory.pav_color_green_4'), ref('pili_inventory.pav_color_red_11')])]" />
+        </record>
+
+        <record id="pt_169_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_169"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_170: PTT023 - T-shirt nữ -->
+        <record id="pt_170_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_170"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue_12')])]" />
+        </record>
+
+        <record id="pt_170_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_170"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_171: PTT020 - T-top nam bản vai to - 3 màu x 5 size -->
+        <record id="pt_171_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_171"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue_22'), ref('pili_inventory.pav_color_green_6'), ref('pili_inventory.pav_color_orange_4')])]" />
+        </record>
+
+        <record id="pt_171_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_171"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_172: PTS022 - T-shirt nam raglan -->
+        <record id="pt_172_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_172"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_yellow_9')])]" />
+        </record>
+
+        <record id="pt_172_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_172"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_173: PTS003 - T-shirt nam thường - 3 màu x 5 size -->
+        <record id="pt_173_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_173"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue_22'), ref('pili_inventory.pav_color_green_6'), ref('pili_inventory.pav_color_orange_4')])]" />
+        </record>
+
+        <record id="pt_173_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_173"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_174: PPL01 - Polo nam - 3 màu x 5 size -->
+        <record id="pt_174_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_174"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_gray_17'), ref('pili_inventory.pav_color_green_4'), ref('pili_inventory.pav_color_red_11')])]" />
+        </record>
+
+        <record id="pt_174_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_174"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_176: PSOCB3 - CB 3 Võ Nam Cao Xứ -->
+        <record id="pt_176_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_176"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink'),
+            ref('pili_inventory.pav_color_sky_blue'),
+            ref('pili_inventory.pav_color_light_gray'),
+            ref('pili_inventory.pav_color_black'),
+            ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_177: PSOCB3 - CB 3 Võ Nam Trung Xứ -->
+        <record id="pt_177_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_177"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_light_gray'), ref('pili_inventory.pav_color_sky_blue'), ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_178: PSOCB3 - CB 3 Võ Nam Ngắn Xứ -->
+        <record id="pt_178_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_178"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_light_gray'), ref('pili_inventory.pav_color_sky_blue'), ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_179: PSOCB3 - CB 3 Võ Nam Cao Trọn -->
+        <record id="pt_179_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_179"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_light_gray'), ref('pili_inventory.pav_color_sky_blue'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_180: PSOCB3 - CB 3 Võ Nam Trung Trọn -->
+        <record id="pt_180_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_180"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_sky_blue'), ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_light_gray'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_181: PSOCB3 - CB 3 Võ Nam Ngắn Trọn -->
+        <record id="pt_181_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_181"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_sky_blue'), ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_light_gray'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_184: PTT011 - Áo t-top croptop nữ -->
+        <record id="pt_184_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_184"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([
+            ref('pili_inventory.pav_color_blue_11'),
+            ref('pili_inventory.pav_color_pink_5'),
+            ref('pili_inventory.pav_color_orange_3'),
+            ref('pili_inventory.pav_color_white_2')])]" />
+        </record>
+
+        <record id="pt_184_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_184"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'),
+            ref('pili_inventory.pav_size_m'),
+            ref('pili_inventory.pav_size_l'),
+            ref('pili_inventory.pav_size_xl'),
+            ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_185: PTT010 - Áo t-top nữ khoét sâu -->
+        <record id="pt_185_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_185"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue_5'),
+            ref('pili_inventory.pav_color_light_gray'), ref('pili_inventory.pav_color_white_1')])]" />
+        </record>
+
+        <record id="pt_185_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_185"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_186: PTS012 - T-shirt nữ có tròn tay thưởng -->
+        <record id="pt_186_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_186"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue_pastel_15'), ref('pili_inventory.pav_color_purple_11'), ref('pili_inventory.pav_color_pastel_pink_18'), ref('pili_inventory.pav_color_white_10')])]" />
+        </record>
+
+        <record id="pt_186_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_186"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_187: PPL009 - Polo nữ có vai chính -->
+        <record id="pt_187_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_187"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_sky_blue'), ref('pili_inventory.pav_color_brown_13'), ref('pili_inventory.pav_color_white_2')])]" />
+        </record>
+
+        <record id="pt_187_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_187"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_188: PDRE024 - Đầm nữ form xoè -->
+        <record id="pt_188_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_188"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_purple_11'), ref('pili_inventory.pav_color_pink_20'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <record id="pt_188_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_188"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_189: PDRE025 - Dress form xoè bản vai kin -->
+        <record id="pt_189_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_189"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue_23'), ref('pili_inventory.pav_color_blue_16'), ref('pili_inventory.pav_color_white_11')])]" />
+        </record>
+
+        <record id="pt_189_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_189"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_190: PSKI019 - Chân váy form xoè xếp ly -->
+        <record id="pt_190_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_190"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue_23'), ref('pili_inventory.pav_color_blue_16'), ref('pili_inventory.pav_color_white_11')])]" />
+        </record>
+
+        <record id="pt_190_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_190"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_191: PSKI018 - Chân váy form chữ A -->
+        <record id="pt_191_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_191"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink_20'), ref('pili_inventory.pav_color_purple_11'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <record id="pt_191_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_191"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_192: PSHO017 - Quần short nữ running -->
+        <record id="pt_192_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_192"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_dark_gray_2'), ref('pili_inventory.pav_color_green_grass'), ref('pili_inventory.pav_color_black')])]" />
+        </record>
+
+        <record id="pt_192_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_192"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_193: PTT023 - T-top nam bản vai nhỏ lưng kin -->
+        <record id="pt_193_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_193"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_khaki_10'), ref('pili_inventory.pav_color_blue_4'), ref('pili_inventory.pav_color_white_1')])]" />
+        </record>
+
+        <record id="pt_193_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_193"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_194: PTT020 - T-top nam bản vai to -->
+        <record id="pt_194_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_194"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue_pastel_15'), ref('pili_inventory.pav_color_purple_11'), ref('pili_inventory.pav_color_pastel_pink_18'), ref('pili_inventory.pav_color_white_10')])]" />
+        </record>
+
+        <record id="pt_194_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_194"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_195: PTS022 - T-shirt nam có trồn tay raglan -->
+        <record id="pt_195_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_195"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_orange_3'), ref('pili_inventory.pav_color_khaki_10'), ref('pili_inventory.pav_color_white_2')])]" />
+        </record>
+
+        <record id="pt_195_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_195"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_196: PSHO008 - Quần short nam running 2 lớp -->
+        <record id="pt_196_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_196"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_green_grass'), ref('pili_inventory.pav_color_black')])]" />
+        </record>
+
+        <record id="pt_196_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_196"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_197: PSHO007 - Quần short nam running ống nhỏ xé tà -->
+        <record id="pt_197_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_197"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_green_grass'), ref('pili_inventory.pav_color_black')])]" />
+        </record>
+
+        <record id="pt_197_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_197"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_198: PTS003 - T-shirt nam có trồn tay thương -->
+        <record id="pt_198_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_198"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue_pastel_15'), ref('pili_inventory.pav_color_purple_11'), ref('pili_inventory.pav_color_pastel_pink_18'), ref('pili_inventory.pav_color_white_10')])]" />
+        </record>
+
+        <record id="pt_198_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_198"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_199: PPL01 - Polo nam có cổ chính tay thường -->
+        <record id="pt_199_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_199"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_sky_blue'), ref('pili_inventory.pav_color_brown_13'), ref('pili_inventory.pav_color_white_2')])]" />
+        </record>
+
+        <record id="pt_199_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_199"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_200: PTS021 - Tshirt nam có trồn tay thường -->
+        <record id="pt_200_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_200"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue_5'), ref('pili_inventory.pav_color_gray_3'), ref('pili_inventory.pav_color_black_12'), ref('pili_inventory.pav_color_white_1')])]" />
+        </record>
+
+        <record id="pt_200_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_200"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_202: PSOCB3 - CB 3 Võ Nam Cao Xù - Color only -->
+        <record id="pt_202_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_202"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_sky_blue'), ref('pili_inventory.pav_color_gray_3'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_203: CB 3 Võ Nam Trung Xù - Color only -->
+        <record id="pt_203_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_203"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_sky_blue'), ref('pili_inventory.pav_color_gray_3'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_204: CB 3 Võ Nam Ngắn Xù - Color only -->
+        <record id="pt_204_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_204"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_sky_blue'), ref('pili_inventory.pav_color_gray_3'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_205: CB 3 Võ Nam Cao Trơn - Color only -->
+        <record id="pt_205_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_205"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_sky_blue'), ref('pili_inventory.pav_color_gray_3'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_206: CB 3 Võ Nam Trung Trơn - Color only -->
+        <record id="pt_206_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_206"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_sky_blue'), ref('pili_inventory.pav_color_gray_3'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_207: CB 3 Võ Nam Ngắn Trơn - Color only -->
+        <record id="pt_207_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_207"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_sky_blue'), ref('pili_inventory.pav_color_gray_3'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <!-- pt_312: MOVE-Đầm ballerina dây kéo -->
+        <record id="pt_312_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_312"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_mint'), ref('pili_inventory.pav_color_blue')])]" />
+        </record>
+
+        <record id="pt_312_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_312"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl')])]" />
+        </record>
+
+        <!-- pt_313: MOVE-Áo Polo nam viền cổ -->
+        <record id="pt_313_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_313"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue'), ref('pili_inventory.pav_color_black')])]" />
+        </record>
+
+        <record id="pt_313_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_313"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl'), ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_314: ESS-Quần short legging nữ basic -->
+        <record id="pt_314_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_314"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_brown')])]" />
+        </record>
+
+        <record id="pt_314_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_314"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl')])]" />
+        </record>
+
+        <!-- pt_315: ESS-Quần legging nữ basic -->
+        <record id="pt_315_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_315"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_brown')])]" />
+        </record>
+
+        <record id="pt_315_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_315"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl')])]" />
+        </record>
+
+        <!-- pt_316: ESS-Áo sport bra basic có tay -->
+        <record id="pt_316_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_316"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue'), ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_brown')])]" />
+        </record>
+
+        <record id="pt_316_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_316"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl')])]" />
+        </record>
+
+        <!-- pt_317: ESS-V1-Áo tshirt nam basic -->
+        <record id="pt_317_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_317"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <record id="pt_317_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_317"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_xxl')])]" />
+        </record>
+
+        <!-- pt_318: ESS-Chân Váy Thể Thao quả trám -->
+        <record id="pt_318_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_318"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_navy'), ref('pili_inventory.pav_color_pink')])]" />
+        </record>
+
+        <record id="pt_318_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_318"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l')])]" />
+        </record>
+
+        <!-- pt_319: ESS-Polo croptop nữ quả trám -->
+        <record id="pt_319_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_319"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_navy'), ref('pili_inventory.pav_color_pink')])]" />
+        </record>
+
+        <record id="pt_319_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_319"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l')])]" />
+        </record>
+
+        <!-- pt_320: ESS-Chân Váy Thể Thao chữ A -->
+        <record id="pt_320_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_320"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_navy'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <record id="pt_320_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_320"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl')])]" />
+        </record>
+
+        <!-- pt_321: ESS-Áo polo croptop nữ basic -->
+        <record id="pt_321_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_321"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_navy'), ref('pili_inventory.pav_color_green'), ref('pili_inventory.pav_color_pink')])]" />
+        </record>
+
+        <record id="pt_321_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_321"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l')])]" />
+        </record>
+
+        <!-- pt_322: ESS-Chân Váy Thể Thao Form Xòe -->
+        <record id="pt_322_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_322"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_navy'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <record id="pt_322_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_322"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl')])]" />
+        </record>
+
+        <!-- pt_323: ESS-Đầm Form Xoè Bản Vai Kín -->
+        <record id="pt_323_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_323"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_navy'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <record id="pt_323_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_323"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl')])]" />
+        </record>
+
+        <!-- pt_325: ESS-Áo Ttop croptop nữ khoét sâu -->
+        <record id="pt_325_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_325"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_blue'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <record id="pt_325_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_325"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl')])]" />
+        </record>
+
+        <!-- pt_326: ESS-V1-Áo tshirt nam basic -->
+        <record id="pt_326_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_326"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <record id="pt_326_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_326"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl')])]" />
+        </record>
+
+        <!-- pt_327: ESS-V1-Áo tshirt nữ basic -->
+        <record id="pt_327_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_327"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_black'), ref('pili_inventory.pav_color_pink'), ref('pili_inventory.pav_color_white')])]" />
+        </record>
+
+        <record id="pt_327_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_327"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_s'), ref('pili_inventory.pav_size_m'), ref('pili_inventory.pav_size_l'), ref('pili_inventory.pav_size_xl')])]" />
+        </record>
+
+        <!-- pt_235: JOOLA Essential Cap -->
+        <record id="pt_235_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_235"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_club_green'), ref('pili_inventory.pav_color_gravity_gray'), ref('pili_inventory.pav_color_navy'), ref('pili_inventory.pav_color_white'), ref('pili_inventory.pav_color_black')])]" />
+        </record>
+
+        <record id="pt_235_attribute_size" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_235"/>
+            <field name="attribute_id" ref="pili_inventory.pa_size"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_size_sm'), ref('pili_inventory.pav_size_lxl')])]" />
+        </record>
+
+        <!-- pt_242: JOOLA Tour Elite Pickleball Bag -->
+        <record id="pt_242_attribute_color" model="product.template.attribute.line" context="{'create_product_product': False, 'update_product_template_attribute_values': False}">
+            <field name="product_tmpl_id" ref="pili_inventory.pt_242"/>
+            <field name="attribute_id" ref="pili_inventory.pa_color"/>
+            <field name="value_ids" eval="[Command.set([ref('pili_inventory.pav_color_navy'), ref('pili_inventory.pav_color_black')])]" />
+        </record>
+
+    </data>
+</odoo>
+

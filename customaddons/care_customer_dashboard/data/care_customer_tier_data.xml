@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="care_customer_tier_bronze" model="care.customer.tier">
+        <field name="name">Bronze</field>
+        <field name="code">BRONZE</field>
+        <field name="sequence">10</field>
+        <field name="min_points">0</field>
+        <field name="min_spend">0</field>
+        <field name="default_discount_pct">0</field>
+        <field name="point_multiplier">1</field>
+        <field name="birthday_reward_points">100</field>
+    </record>
+    <record id="care_customer_tier_silver" model="care.customer.tier">
+        <field name="name">Silver</field>
+        <field name="code">SILVER</field>
+        <field name="sequence">20</field>
+        <field name="min_points">1000</field>
+        <field name="min_spend">2000000</field>
+        <field name="default_discount_pct">3</field>
+        <field name="point_multiplier">1.2</field>
+        <field name="birthday_reward_points">200</field>
+    </record>
+    <record id="care_customer_tier_gold" model="care.customer.tier">
+        <field name="name">Gold</field>
+        <field name="code">GOLD</field>
+        <field name="sequence">30</field>
+        <field name="min_points">5000</field>
+        <field name="min_spend">8000000</field>
+        <field name="default_discount_pct">5</field>
+        <field name="point_multiplier">1.5</field>
+        <field name="birthday_reward_points">300</field>
+    </record>
+    <record id="care_customer_tier_platinum" model="care.customer.tier">
+        <field name="name">Platinum</field>
+        <field name="code">PLATINUM</field>
+        <field name="sequence">40</field>
+        <field name="min_points">12000</field>
+        <field name="min_spend">15000000</field>
+        <field name="default_discount_pct">8</field>
+        <field name="point_multiplier">2</field>
+        <field name="birthday_reward_points">500</field>
+    </record>
+
+</odoo>

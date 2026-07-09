@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Checkout step labels are noupdate=1 records, AND they are
+        per-website copies (no stable XML ID).  We override them via
+        the post_init_hook in __init__.py instead.  This file is kept
+        intentionally empty so the manifest data list stays valid.
+    -->
+</odoo>

@@ -1,0 +1,1274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="inventory_custom.InventoryCustomDashboard" owl="1">
+        <div class="o_inventory_custom_client_action">
+            <t t-if="state.loading">
+                <div class="inventory_dashboard_loading">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="inventory_dashboard_page">
+                    <section class="inventory_dashboard_header">
+                        <div>
+                            <span class="inventory_dashboard_kicker">Inventory Custom</span>
+                            <h1>Dashboard vận hành kho theo warehouse</h1>
+                            <p>
+                                Chọn một warehouse để xem số liệu, thống kê theo kệ, và quản lý bước khởi tạo kệ/tầng
+                                bằng panel thao tác riêng.
+                            </p>
+                        </div>
+                        <div class="inventory_dashboard_header_actions">
+                            <div class="inventory_header_filter">
+                                <label>Warehouse hiển thị</label>
+                                <select class="form-select" t-att-value="state.selectedWarehouseId" t-on-change="onWarehouseChange">
+                                    <t t-foreach="state.data.warehouse_options" t-as="warehouseOption" t-key="warehouseOption.id">
+                                        <option t-att-value="warehouseOption.id" t-att-selected="state.selectedWarehouseId == warehouseOption.id">
+                                            <t t-esc="warehouseOption.name"/> - <t t-esc="warehouseOption.role"/>
+                                        </option>
+                                    </t>
+                                </select>
+                            </div>
+                            <button class="btn btn-light" t-on-click="toggleCreatePanel">
+                                <i class="fa fa-plus me-2"/>
+                                <t t-esc="state.createPanelOpen ? 'Đóng panel tạo kệ' : 'Tạo kệ / tầng'"/>
+                            </button>
+                            <button class="btn btn-primary" t-on-click="onRefresh">
+                                <i class="fa fa-refresh me-2"/>Làm mới
+                            </button>
+                        </div>
+                    </section>
+
+                    <section class="inventory_dashboard_summary_grid">
+                        <article class="inventory_summary_card">
+                            <span>Kho đang xem</span>
+                            <strong><t t-esc="selectedWarehouse.name"/></strong>
+                            <small><t t-esc="selectedWarehouse.role"/> - <t t-esc="selectedWarehouse.stock_location"/></small>
+                        </article>
+                        <article class="inventory_summary_card">
+                            <span>Kệ</span>
+                            <strong><t t-esc="summary.shelf_count"/></strong>
+                            <small>Số kệ và tầng của kho hiện tại</small>
+                        </article>
+                        <article class="inventory_summary_card">
+                            <span>Hiện có / Đang giữ </span>
+                            <strong><t t-esc="formatNumber(summary.total_on_hand)"/> / <t t-esc="formatNumber(summary.total_reserved)"/></strong>
+                            <small>Tồn tổng hợp của kho đang xem</small>
+                        </article>
+                        <article class="inventory_summary_card inventory_summary_card--alert inventory_focus_card_button" t-on-click="openLowStockReorderViewer">
+                            <span>Sản phẩm sắp hết</span>
+                            <strong><t t-esc="summary.replenishment_needed_count || summary.low_stock_count"/></strong>
+                            <small>Sản phẩm dưới min hoặc chưa được nhập bù theo rule reorder</small>
+                        </article>
+                    </section>
+
+                    <t t-if="state.createPanelOpen">
+                        <div class="inventory_modal_backdrop" t-on-click="toggleCreatePanel">
+                            <section class="inventory_action_panel inventory_modal_card" t-on-click.stop="() => {}">
+                                <div class="inventory_action_panel_header">
+                                    <div>
+                                        <h2>Khởi tạo cấu trúc lưu trữ</h2>
+                                        <p>Chọn tạo kệ hoặc tạo tầng. Tầng sẽ tự tăng tiếp từ số tầng đang có của kệ.</p>
+                                    </div>
+                                    <button class="inventory_modal_close" type="button" aria-label="Đóng popup" t-on-click="toggleCreatePanel">
+                                        <i class="fa fa-times"/>
+                                    </button>
+                                </div>
+                                <div class="inventory_action_form">
+                                    <div class="inventory_form_field">
+                                        <label>Warehouse</label>
+                                        <input class="form-control" type="text" t-att-value="selectedWarehouse.name" readonly="readonly"/>
+                                    </div>
+                                    <div class="inventory_form_field">
+                                        <label>Loại tạo</label>
+                                        <select class="form-select" t-att-value="state.createForm.createType" t-on-change="updateCreateType">
+                                            <option value="shelf">Tạo kệ</option>
+                                            <option value="floor">Tạo tầng</option>
+                                        </select>
+                                    </div>
+                                    <t t-if="state.createForm.createType === 'shelf'">
+                                        <div class="inventory_form_field inventory_form_field--wide">
+                                            <label>Tên kệ</label>
+                                            <input class="form-control" type="text" placeholder="Ví dụ: Kệ A-01" t-att-value="state.createForm.shelfName" t-on-input="updateCreateShelfName"/>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="inventory_form_field">
+                                            <label>Chọn kệ</label>
+                                            <select class="form-select" t-att-value="state.createForm.shelfId" t-on-change="updateCreateShelf">
+                                                <t t-foreach="selectedWarehouse.shelves" t-as="shelfOption" t-key="shelfOption.id">
+                                                    <option t-att-value="shelfOption.id"><t t-esc="shelfOption.name"/></option>
+                                                </t>
+                                            </select>
+                                        </div>
+                                        <div class="inventory_form_field">
+                                            <label>Số tầng cần tạo</label>
+                                            <input class="form-control" type="number" min="1" t-att-value="state.createForm.floorCount" t-on-input="updateCreateFloorCount"/>
+                                        </div>
+                                    </t>
+                                    <div class="inventory_form_actions">
+                                        <button class="btn btn-primary" t-on-click="createStorageUnit">
+                                            <i class="fa fa-save me-2"/>Xác nhận tạo
+                                        </button>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+
+                    <t t-if="state.assignPanel.open">
+                        <div class="inventory_modal_backdrop" t-on-click="closeAssignPanel">
+                            <section class="inventory_action_panel inventory_modal_card" t-on-click.stop="() => {}">
+                                <div class="inventory_action_panel_header">
+                                    <div>
+                                        <h2>Đưa sản phẩm vào kệ / tầng</h2>
+                                        <p>Sản phẩm đang nằm ở stock root của warehouse. Sau thao tác này hệ thống sẽ tạo internal transfer putaway.</p>
+                                    </div>
+                                    <button class="inventory_modal_close" type="button" aria-label="Đóng popup" t-on-click="closeAssignPanel">
+                                        <i class="fa fa-times"/>
+                                    </button>
+                                </div>
+                                <div class="inventory_action_form">
+                                    <div class="inventory_form_field inventory_form_field--wide">
+                                        <label>Sản phẩm</label>
+                                        <input class="form-control" type="text" t-att-value="state.assignPanel.productName" readonly="readonly"/>
+                                    </div>
+                                    <div class="inventory_form_field">
+                                        <label>Số lượng khả dụng</label>
+                                        <input class="form-control" type="text" t-att-value="formatNumber(state.assignPanel.availableQty)" readonly="readonly"/>
+                                    </div>
+                                    <div class="inventory_form_field">
+                                        <label>Chọn kệ</label>
+                                        <select class="form-select" t-att-value="state.assignPanel.shelfId" t-on-change="updateAssignShelf">
+                                            <t t-foreach="assignShelfOptions" t-as="shelfOption" t-key="shelfOption.id">
+                                                <option t-att-value="shelfOption.id"><t t-esc="shelfOption.name"/></option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div class="inventory_form_field">
+                                        <label>Chọn tầng</label>
+                                        <select class="form-select" t-att-value="state.assignPanel.floorId" t-on-change="updateAssignFloor">
+                                            <option value="">Để ở cấp kệ</option>
+                                            <t t-foreach="assignFloorOptions" t-as="floorOption" t-key="floorOption.id">
+                                                <option t-att-value="floorOption.id"><t t-esc="floorOption.name"/></option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div class="inventory_form_field">
+                                        <label>Số lượng đưa vào</label>
+                                        <input class="form-control" type="number" min="0.01" step="0.01" t-att-value="state.assignPanel.quantity" t-on-input="updateAssignQty"/>
+                                    </div>
+                                    <div class="inventory_form_actions">
+                                        <button class="btn btn-primary" t-on-click="assignProductToStorage">
+                                            <i class="fa fa-sign-in me-2"/>Đưa vào kệ / tầng
+                                        </button>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+
+                    <section class="inventory_dashboard_step_layout inventory_dashboard_step_layout--single">
+                        <article class="inventory_dashboard_panel inventory_dashboard_panel--wide">
+                            <div class="inventory_panel_header">
+                                <div>
+                                    <h2><t t-esc="state.data.step_1.title"/></h2>
+                                </div>
+                                <div class="inventory_quick_buttons">
+                                    <button class="btn btn-light border" t-on-click="openInventory">
+                                        <i class="fa fa-check-square-o me-2"/>Kiểm kê
+                                    </button>
+                                    <button class="btn btn-light border" t-on-click="openReorderViewer">
+                                        <i class="fa fa-sliders me-2"/>Set rule reorder
+                                    </button>
+                                    <button t-att-class="unassignedToggleButtonClass" t-on-click="openUnassignedViewer">
+                                        <i class="fa fa-search me-2"/>Kiểm tra hàng chưa vào kệ
+                                        <span class="inventory_button_badge" t-if="hasUnassignedProducts">
+                                            <t t-esc="unassignedProductCount"/> SP
+                                        </span>
+                                    </button>
+                                    <button t-att-class="receivableTransferButtonClass" t-on-click="openReceivableTransferViewer">
+                                        <i class="fa fa-inbox me-2"/>Nhận hàng
+                                        <span class="inventory_button_badge" t-if="hasReceivableTransfers">
+                                            <t t-esc="receivableTransferCount"/> đơn
+                                        </span>
+                                    </button>
+                                    <t t-if="selectedWarehouse.can_transfer">
+                                        <button class="btn btn-primary" t-att-data-warehouse-id="selectedWarehouse.id" t-on-click="openTransferClick">
+                                            <i class="fa fa-exchange me-2"/>Vận chuyển từ kho tổng
+                                        </button>
+                                    </t>
+                                </div>
+                            </div>
+                            <p class="inventory_panel_intro"><t t-esc="state.data.step_1.description"/></p>
+                            <div class="inventory_focus_grid" t-att-class="showPendingTransferCard ? '' : 'inventory_focus_grid--two'">
+                                <div class="inventory_focus_card">
+                                    <span>Warehouse</span>
+                                    <strong><t t-esc="selectedWarehouse.name"/></strong>
+                                    <small>Code: <t t-esc="selectedWarehouse.code"/> | Stock: <t t-esc="selectedWarehouse.stock_location"/></small>
+                                </div>
+                                <div class="inventory_focus_card">
+                                    <span><t t-esc="supplyCardLabel"/></span>
+                                    <strong><t t-esc="selectedWarehouse.supplied_by.length ? selectedWarehouse.supplied_by.join(', ') : 'Kho tự cấp'"/></strong>
+                                    <small><t t-esc="supplyCardNote"/></small>
+                                </div>
+                                <button t-if="showPendingTransferCard" class="inventory_focus_card inventory_focus_card_button" t-on-click="openPendingTransferViewer">
+                                    <span>Dịch chuyển đang chờ</span>
+                                    <strong><t t-esc="pendingTransferCount"/></strong>
+                                    <small>Click để xem phiếu điều chuyển nội bộ và sản phẩm đang chờ xử lý</small>
+                                </button>
+                            </div>
+
+                            <div class="inventory_warehouse_body inventory_warehouse_body--split">
+                                <div class="inventory_table_wrapper">
+                                    <h3>Cây location / shelf / rack / floor</h3>
+                                    <table class="table table-sm inventory_table">
+                                        <thead>
+                                            <tr>
+                                                <th>Location</th>
+                                                <th>Usage</th>
+                                                <th>Active</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="selectedWarehouse.locations" t-as="location" t-key="location.id">
+                                                <tr>
+                                                    <td>
+                                                        <div t-att-style="indentStyle(location.depth)">
+                                                            <t t-esc="location.complete_name"/>
+                                                        </div>
+                                                    </td>
+                                                    <td><t t-esc="location.usage"/></td>
+                                                    <td><t t-esc="location.active ? 'Yes' : 'No'"/></td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="inventory_table_wrapper">
+                                    <div class="inventory_shelf_panel_header">
+                                        <div>
+                                            <h3>Kệ của warehouse đang chọn</h3>
+                                            <p>Click vào một kệ để hệ thống hỏi có muốn xem sản phẩm hay không.</p>
+                                        </div>
+                                    </div>
+                                    <div class="inventory_shelf_grid inventory_shelf_grid--single">
+                                        <t t-foreach="selectedWarehouse.shelves" t-as="shelf" t-key="shelf.id">
+                                            <button class="inventory_shelf_card" t-on-click="() => this.requestOpenShelf(shelf.id)">
+                                                <span class="inventory_shelf_chip">Kệ</span>
+                                                <strong><t t-esc="shelf.name"/></strong>
+                                                <small><t t-esc="shelf.complete_name"/></small>
+                                                <div class="inventory_shelf_stats">
+                                                    <span><t t-esc="shelf.floor_count"/> tầng</span>
+                                                    <span><t t-esc="shelf.product_count"/> sản phẩm</span>
+                                                </div>
+                                                <div class="inventory_shelf_stats">
+                                                    <span><t t-esc="formatNumber(shelf.qty)"/> qty</span>
+                                                    <span><t t-esc="shelf.move_count"/> lượt dịch chuyển</span>
+                                                </div>
+                                                <div class="inventory_floor_badges" t-if="shelf.floors.length">
+                                                    <t t-foreach="shelf.floors" t-as="floor" t-key="floor.id">
+                                                        <span class="inventory_floor_badge"><t t-esc="floor.name"/></span>
+                                                    </t>
+                                                </div>
+                                            </button>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="inventory_dashboard_panel inventory_dashboard_panel--wide">
+                            <div class="inventory_panel_header">
+                                <div>
+                                    <h2><t t-esc="state.data.step_6.title"/></h2>
+                                </div>
+                            </div>
+                            <div class="inventory_chart_grid">
+                                <div class="inventory_chart_card">
+                                    <div class="inventory_chart_header">
+                                        <h3>Tồn theo từng kệ</h3>
+                                        <p>Biểu diễn on hand và số sản phẩm của từng kệ trong warehouse đang chọn.</p>
+                                    </div>
+                                    <div class="inventory_chart_canvas">
+                                        <canvas t-ref="stockChart"/>
+                                    </div>
+                                </div>
+                                <div class="inventory_chart_card">
+                                    <div class="inventory_chart_header">
+                                        <h3>Đơn hàng / dịch chuyển theo kệ</h3>
+                                        <p>Hiển thị số lượt dịch chuyển và các lượt đang chờ xử lý theo từng kệ.</p>
+                                    </div>
+                                    <div class="inventory_chart_canvas">
+                                        <canvas t-ref="orderChart"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="inventory_dual_tables">
+                                <div class="inventory_table_wrapper">
+                                    <h3>Tồn của warehouse hiện tại</h3>
+                                    <table class="table table-sm inventory_table">
+                                        <thead>
+                                            <tr>
+                                                <th>Warehouse</th>
+                                                <th class="text-end">On Hand</th>
+                                                <th class="text-end">Reserved</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="state.data.step_6.warehouse_rows" t-as="row" t-key="row.id">
+                                                <tr>
+                                                    <td><t t-esc="row.name"/></td>
+                                                    <td class="text-end"><t t-esc="formatNumber(row.on_hand)"/></td>
+                                                    <td class="text-end"><t t-esc="formatNumber(row.reserved)"/></td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="inventory_table_wrapper">
+                                    <h3>Sản phẩm cần nhập hàng</h3>
+                                    <table class="table table-sm inventory_table">
+                                        <thead>
+                                            <tr>
+                                                <th>Sản phẩm</th>
+                                                <th class="text-end">Đang có</th>
+                                                <th class="text-end">Cần nhập</th>
+                                                <th class="text-end">SKU</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="state.data.step_6.low_stock_rows" t-as="row" t-key="row.template_id">
+                                                <tr>
+                                                    <td><t t-esc="row.name"/></td>
+                                                    <td class="text-end"><t t-esc="formatNumber(row.qty)"/></td>
+                                                    <td class="text-end"><t t-esc="formatNumber(row.replenish_qty || 0)"/></td>
+                                                    <td class="text-end"><t t-esc="row.sku_count"/></td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </article>
+                    </section>
+
+                    <t t-if="state.inventoryViewer.open">
+                        <div class="inventory_modal_backdrop inventory_modal_backdrop--viewer" t-on-click="closeInventoryViewer">
+                            <section class="inventory_viewer_panel inventory_modal_card inventory_modal_card--wide inventory_modal_card--xwide" t-on-click.stop="() => {}">
+                                <div class="inventory_panel_header">
+                                    <div>
+                                        <h2>Kiểm kê kho <t t-esc="selectedWarehouse.name"/></h2>
+                                        <p>Chọn sản phẩm để xem SKU, nhập số lượng đếm thực tế và áp dụng trực tiếp cho warehouse đang xem.</p>
+                                    </div>
+                                    <div class="inventory_quick_buttons">
+                                        <button class="btn btn-primary" t-on-click="applyInventoryCounts">
+                                            <i class="fa fa-save me-2"/>Áp dụng kiểm kê
+                                        </button>
+                                        <button class="inventory_modal_close" type="button" aria-label="Đóng popup" t-on-click="closeInventoryViewer">
+                                            <i class="fa fa-times"/>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="inventory_viewer_filters inventory_viewer_filters--dual">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fa fa-search"/></span>
+                                        <input class="form-control" type="text" placeholder="Lọc theo tên sản phẩm hoặc SKU..." t-att-value="state.inventoryViewer.query" t-on-input="updateInventoryProductQuery"/>
+                                    </div>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fa fa-barcode"/></span>
+                                        <input class="form-control" type="text" placeholder="Lọc SKU trong sản phẩm đang chọn..." t-att-value="state.inventoryViewer.skuQuery" t-on-input="updateInventorySkuQuery"/>
+                                    </div>
+                                </div>
+                                <div class="inventory_viewer_summary_bar">
+                                    <span class="inventory_metric_chip inventory_metric_chip--neutral"><t t-esc="inventoryCountProductCount"/> sản phẩm</span>
+                                    <span class="inventory_metric_chip inventory_metric_chip--primary">Warehouse: <t t-esc="selectedWarehouse.name"/></span>
+                                </div>
+                                <div class="inventory_table_wrapper">
+                                    <table class="table table-hover mb-0 inventory_table inventory_product_table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 64px;">Ảnh</th>
+                                                <th>Sản phẩm</th>
+                                                <th>Vị trí</th>
+                                                <th class="text-end">On hand</th>
+                                                <th class="text-end">SKU</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="filteredInventoryProducts" t-as="product" t-key="product.row_id">
+                                                <tr t-att-class="isSelectedInventoryTemplate(product.row_id) ? 'is-selected' : ''" t-on-click="() => this.selectInventoryTemplate(product.row_id)">
+                                                    <td><img t-att-src="product.image_url" class="inventory_product_image"/></td>
+                                                    <td><div class="inventory_product_name"><t t-esc="product.name"/></div></td>
+                                                    <td><span class="inventory_location_meta"><t t-esc="product.location_summary"/></span></td>
+                                                    <td class="text-end"><t t-esc="formatNumber(product.qty)"/></td>
+                                                    <td class="text-end"><t t-esc="product.sku_count"/></td>
+                                                </tr>
+                                                <tr t-if="isSelectedInventoryTemplate(product.row_id)">
+                                                    <td colspan="5" class="inventory_inline_detail_cell">
+                                                        <div class="inventory_inline_detail">
+                                                            <div class="inventory_inline_detail_header">
+                                                                <strong>SKU kiểm kê của <t t-esc="product.name"/></strong>
+                                                                <span><t t-esc="filteredInventorySkus.length"/> SKU</span>
+                                                            </div>
+                                                            <div class="inventory_variant_filter_bar" t-if="inventorySkuBadgeOptions.length">
+                                                                <span class="inventory_variant_filter_label">Lọc theo badge:</span>
+                                                                <t t-foreach="inventorySkuBadgeOptions" t-as="badge" t-key="badge">
+                                                                    <button
+                                                                        class="btn btn-sm"
+                                                                        t-att-class="isSelectedInventorySkuBadge(badge) ? 'btn-primary' : 'btn-outline-secondary'"
+                                                                        t-on-click="() => this.toggleInventorySkuBadgeFilter(badge)"
+                                                                    >
+                                                                        <t t-esc="badge"/>
+                                                                    </button>
+                                                                </t>
+                                                            </div>
+                                                            <table class="table table-sm mb-0 inventory_inline_sku_table">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>SKU</th>
+                                                                        <th>Biến thể</th>
+                                                                        <th>Vị trí</th>
+                                                                        <th class="text-end">On hand</th>
+                                                                        <th class="text-end">Số đếm thực tế</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <t t-foreach="filteredInventorySkus" t-as="sku" t-key="sku.id">
+                                                                        <tr>
+                                                                            <td><span class="inventory_monospace"><t t-esc="sku.sku"/></span></td>
+                                                                            <td>
+                                                                                <div class="inventory_variant_badges">
+                                                                                    <t t-foreach="sku.variant_values" t-as="variantValue" t-key="sku.id + '-' + variantValue">
+                                                                                        <span class="inventory_variant_badge"><t t-esc="variantValue"/></span>
+                                                                                    </t>
+                                                                                </div>
+                                                                            </td>
+                                                                            <td><span class="inventory_location_meta"><t t-esc="sku.location_summary"/></span></td>
+                                                                            <td class="text-end"><t t-esc="formatNumber(sku.qty)"/></td>
+                                                                            <td class="text-end">
+                                                                                <input
+                                                                                    class="form-control inventory_count_input"
+                                                                                    type="number"
+                                                                                    step="0.01"
+                                                                                    min="0"
+                                                                                    t-att-value="getInventoryCountedQty(sku.product_id, sku.qty)"
+                                                                                    t-on-click.stop="() => {}"
+                                                                                    t-on-input="(ev) => this.updateInventoryCountedQty(sku.product_id, ev)"
+                                                                                />
+                                                                            </td>
+                                                                        </tr>
+                                                                    </t>
+                                                                    <tr t-if="filteredInventorySkus.length === 0">
+                                                                        <td colspan="5" class="text-center text-muted">Không có SKU khớp bộ lọc.</td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                            <tr t-if="filteredInventoryProducts.length === 0">
+                                                <td colspan="5" class="text-center text-muted">Warehouse này hiện chưa có sản phẩm để kiểm kê.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+
+                    <t t-if="state.reorderViewer.open">
+                        <div class="inventory_modal_backdrop inventory_modal_backdrop--viewer" t-on-click="closeReorderViewer">
+                            <section class="inventory_viewer_panel inventory_modal_card inventory_modal_card--wide inventory_modal_card--xwide" t-on-click.stop="() => {}">
+                                <div class="inventory_panel_header">
+                                    <div>
+                                        <h2><t t-esc="reorderViewerTitle"/></h2>
+                                    </div>
+                                    <div class="inventory_quick_buttons">
+                                        <button class="btn btn-primary" t-if="state.reorderViewer.mode !== 'replenish'" t-on-click="applyReorderRules">
+                                            <i class="fa fa-save me-2"/>Áp dụng min/max
+                                        </button>
+                                        <button class="btn btn-primary" t-if="state.reorderViewer.mode === 'replenish'" t-on-click="quickApproveSelectedReplenishments">
+                                            <i class="fa fa-check-square-o me-2"/>Phê duyệt nhanh
+                                        </button>
+                                        <button class="inventory_modal_close" type="button" aria-label="Đóng popup" t-on-click="closeReorderViewer">
+                                            <i class="fa fa-times"/>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="inventory_viewer_filters inventory_viewer_filters--dual">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fa fa-search"/></span>
+                                        <input class="form-control" type="text" placeholder="Lọc theo tên sản phẩm hoặc SKU..." t-att-value="state.reorderViewer.query" t-on-input="updateReorderProductQuery"/>
+                                    </div>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fa fa-barcode"/></span>
+                                        <input class="form-control" type="text" placeholder="Lọc variant của sản phẩm đang chọn..." t-att-value="state.reorderViewer.skuQuery" t-on-input="updateReorderSkuQuery"/>
+                                    </div>
+                                </div>
+                                <div class="inventory_viewer_summary_bar">
+                                    <span class="inventory_metric_chip inventory_metric_chip--neutral"><t t-esc="reorderViewerCountLabel"/></span>
+                                    <span class="inventory_metric_chip inventory_metric_chip--primary">Trigger: hỏi duyệt</span>
+                                    <span class="inventory_metric_chip inventory_metric_chip--accent" t-if="state.reorderViewer.mode === 'replenish' and selectedReplenishSummary.variantCount">
+                                        Đã chọn <t t-esc="selectedReplenishSummary.variantCount"/> SKU / <t t-esc="formatNumber(selectedReplenishSummary.totalQty)"/>
+                                    </span>
+                                </div>
+                                <div class="inventory_table_wrapper inventory_reorder_table_wrapper">
+                                    <div class="inventory_reorder_table_header">
+                                        <div>
+                                            <h3><t t-esc="state.reorderViewer.mode === 'replenish' ? 'Danh sách cần nhập hàng' : 'Bảng thiết lập reorder theo SKU'"/></h3>
+                                        </div>
+                                    </div>
+                                    <table class="table table-hover mb-0 inventory_table inventory_product_table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 40px;" t-if="state.reorderViewer.mode === 'replenish'"></th>
+                                                <th style="width: 64px;">Ảnh</th>
+                                                <th>Sản phẩm</th>
+                                                <th class="text-end" t-if="state.reorderViewer.mode !== 'replenish'">Tồn hiện tại</th>
+                                                <th class="text-end" t-if="state.reorderViewer.mode !== 'replenish'">Variant có rule</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="filteredReorderProducts" t-as="product" t-key="product.row_id">
+                                                <tr t-att-class="isSelectedReorderProduct(product.row_id) ? 'is-selected' : ''" t-on-click="() => this.selectReorderProduct(product.row_id)">
+                                                    <td t-if="state.reorderViewer.mode === 'replenish'" t-on-click.stop="() => {}">
+                                                        <input type="checkbox" t-att-checked="isSelectedReorderProductRow(product.row_id)" t-on-change="() => this.toggleReorderProductSelection(product.row_id)"/>
+                                                    </td>
+                                                    <td><img t-att-src="product.image_url" class="inventory_product_image"/></td>
+                                                    <td><div class="inventory_product_name"><t t-esc="product.name"/></div></td>
+                                                    <td class="text-end" t-if="state.reorderViewer.mode !== 'replenish'"><t t-esc="formatNumber(product.on_hand)"/></td>
+                                                    <td class="text-end" t-if="state.reorderViewer.mode !== 'replenish'"><t t-esc="product.variant_count"/></td>
+                                                </tr>
+                                                <tr t-if="isSelectedReorderProduct(product.row_id)">
+                                                    <td t-att-colspan="state.reorderViewer.mode === 'replenish' ? 3 : 4" class="inventory_inline_detail_cell">
+                                                        <div class="inventory_inline_detail">
+                                                            <div class="inventory_inline_detail_header">
+                                                                <strong><t t-esc="state.reorderViewer.mode === 'replenish' ? 'SKU cần nhập của ' : 'Thiết lập rule theo SKU của '"/><t t-esc="product.name"/></strong>
+                                                                <span><t t-esc="filteredReorderVariants.length"/> variant</span>
+                                                            </div>
+                                                            <table class="table table-sm mb-0 inventory_inline_sku_table">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th style="width: 40px;" t-if="state.reorderViewer.mode === 'replenish'"></th>
+                                                                        <th>SKU</th>
+                                                                        <th>Biến thể</th>
+                                                                        <th class="text-end">Đang có</th>
+                                                                        <th class="text-end" t-if="state.reorderViewer.mode !== 'replenish'">Bán 7 ngày</th>
+                                                                        <th class="text-end" t-if="state.reorderViewer.mode !== 'replenish'">Bán 30 ngày</th>
+                                                                        <th class="text-end" t-if="state.reorderViewer.mode !== 'replenish'">Min</th>
+                                                                        <th class="text-end" t-if="state.reorderViewer.mode !== 'replenish'">Max</th>
+                                                                        <th class="text-end">Cần nhập</th>
+                                                                        <th t-if="state.reorderViewer.mode === 'replenish'">Số lượng nhập</th>
+                                                                        <th t-if="state.reorderViewer.mode === 'replenish'">Nguồn nhập</th>
+                                                                        <th t-if="state.reorderViewer.mode === 'replenish'">Phê duyệt</th>
+                                                                        <th>Location</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <t t-foreach="filteredReorderVariants" t-as="variant" t-key="variant.id">
+                                                                        <tr>
+                                                                            <td t-if="state.reorderViewer.mode === 'replenish'" t-on-click.stop="() => {}">
+                                                                                <input type="checkbox" t-att-checked="isSelectedReorderVariant(variant.product_id)" t-on-change="() => this.toggleReorderVariantSelection(variant.product_id)"/>
+                                                                            </td>
+                                                                            <td><span class="inventory_monospace"><t t-esc="variant.sku"/></span></td>
+                                                                            <td>
+                                                                                <div class="inventory_variant_badges">
+                                                                                    <t t-foreach="variant.variant_values" t-as="variantValue" t-key="variant.id + '-' + variantValue">
+                                                                                        <span class="inventory_variant_badge"><t t-esc="variantValue"/></span>
+                                                                                    </t>
+                                                                                </div>
+                                                                            </td>
+                                                                            <td class="text-end"><t t-esc="formatNumber(variant.on_hand)"/></td>
+                                                                            <td class="text-end" t-if="state.reorderViewer.mode !== 'replenish'"><t t-esc="formatNumber(variant.sold_qty_7)"/></td>
+                                                                            <td class="text-end" t-if="state.reorderViewer.mode !== 'replenish'"><t t-esc="formatNumber(variant.sold_qty_30)"/></td>
+                                                                            <td class="text-end" t-if="state.reorderViewer.mode !== 'replenish'">
+                                                                                <input
+                                                                                    class="form-control inventory_count_input"
+                                                                                    type="number"
+                                                                                    step="0.01"
+                                                                                    min="0"
+                                                                                    t-att-value="getReorderMinValue(variant)"
+                                                                                    t-on-click.stop="() => {}"
+                                                                                    t-on-input="(ev) => this.updateReorderMin(variant.product_id, ev)"
+                                                                                />
+                                                                            </td>
+                                                                            <td class="text-end" t-if="state.reorderViewer.mode !== 'replenish'">
+                                                                                <input
+                                                                                    class="form-control inventory_count_input"
+                                                                                    type="number"
+                                                                                    step="0.01"
+                                                                                    min="0"
+                                                                                    t-att-value="getReorderMaxValue(variant)"
+                                                                                    t-on-click.stop="() => {}"
+                                                                                    t-on-input="(ev) => this.updateReorderMax(variant.product_id, ev)"
+                                                                                />
+                                                                            </td>
+                                                                            <td class="text-end">
+                                                                                <t t-if="getRequiredReplenishQty(variant) > 0">
+                                                                                    <span class="inventory_metric_chip inventory_metric_chip--alert"><t t-esc="getReplenishmentStatusLabel(variant)"/></span>
+                                                                                </t>
+                                                                                <t t-else=""><span class="inventory_empty_value">Đủ tồn</span></t>
+                                                                            </td>
+                                                                            <td t-if="state.reorderViewer.mode === 'replenish'">
+                                                                                <input
+                                                                                    class="form-control inventory_count_input"
+                                                                                    type="number"
+                                                                                    step="0.01"
+                                                                                    min="0"
+                                                                                    t-att-value="getEnteredReplenishQty(variant)"
+                                                                                    t-on-click.stop="() => {}"
+                                                                                    t-on-input="(ev) => this.updateReplenishmentQty(variant.product_id, ev)"
+                                                                                />
+                                                                            </td>
+                                                                            <td t-if="state.reorderViewer.mode === 'replenish'">
+                                                                                <t t-if="getRequiredReplenishQty(variant) > 0 and variant.replenishment_mode === 'transfer'">
+                                                                                    <span class="inventory_location_meta">Điều chuyển từ <t t-esc="variant.source_warehouse_name"/></span>
+                                                                                </t>
+                                                                                <t t-elif="getRequiredReplenishQty(variant) > 0 and variant.replenishment_mode === 'purchase'">
+                                                                                    <select
+                                                                                        class="form-select form-select-sm"
+                                                                                        t-att-value="getReorderVendorId(variant)"
+                                                                                        t-on-change="(ev) => this.updateReorderVendor(variant.product_id, ev)"
+                                                                                    >
+                                                                                        <option value="">Chọn nhà cung cấp</option>
+                                                                                        <t t-foreach="variant.vendor_options" t-as="vendor" t-key="vendor.id">
+                                                                                            <option t-att-value="vendor.id"><t t-esc="vendor.name"/></option>
+                                                                                        </t>
+                                                                                    </select>
+                                                                                </t>
+                                                                                <t t-elif="getRequiredReplenishQty(variant) > 0">
+                                                                                    <span class="inventory_empty_value">Chưa có nhà cung cấp</span>
+                                                                                </t>
+                                                                                <t t-else=""><span class="inventory_empty_value">Không cần nhập</span></t>
+                                                                            </td>
+                                                                            <td t-if="state.reorderViewer.mode === 'replenish'">
+                                                                                <t t-if="state.reorderViewer.mode === 'replenish' and getRequiredReplenishQty(variant) > 0 and variant.replenishment_mode === 'transfer'">
+                                                                                    <button class="btn btn-sm btn-primary" t-on-click="() => this.createReplenishment(variant)">
+                                                                                        Phê duyệt
+                                                                                    </button>
+                                                                                </t>
+                                                                                <t t-elif="state.reorderViewer.mode === 'replenish' and getRequiredReplenishQty(variant) > 0 and variant.replenishment_mode === 'purchase'">
+                                                                                    <button
+                                                                                        class="btn btn-sm btn-primary"
+                                                                                        t-att-disabled="!canCreatePurchaseReplenishment(variant)"
+                                                                                        t-on-click="() => this.createReplenishment(variant)"
+                                                                                    >
+                                                                                        Phê duyệt
+                                                                                    </button>
+                                                                                </t>
+                                                                                <t t-elif="state.reorderViewer.mode === 'replenish' and getRequiredReplenishQty(variant) > 0">
+                                                                                    <span class="inventory_empty_value">Thiếu NCC</span>
+                                                                                </t>
+                                                                                <t t-else=""><span class="inventory_empty_value">Không cần</span></t>
+                                                                            </td>
+                                                                            <td><span class="inventory_location_meta"><t t-esc="variant.location_name"/></span></td>
+                                                                        </tr>
+                                                                    </t>
+                                                                    <tr t-if="filteredReorderVariants.length === 0">
+                                                                        <td t-att-colspan="state.reorderViewer.mode === 'replenish' ? 9 : 9" class="text-center text-muted">Không có variant khớp bộ lọc.</td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                            <tr t-if="filteredReorderProducts.length === 0">
+                                                <td t-att-colspan="state.reorderViewer.mode === 'replenish' ? 3 : 4" class="text-center text-muted">
+                                                    <t t-esc="state.reorderViewer.mode === 'replenish' ? 'Warehouse này hiện chưa có sản phẩm nào cần nhập thêm.' : 'Warehouse này hiện chưa có sản phẩm tồn trong kho để set reorder.'"/>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+
+                    <t t-if="state.unassignedViewer.open">
+                        <div class="inventory_modal_backdrop inventory_modal_backdrop--viewer" t-on-click="closeUnassignedViewer">
+                            <section class="inventory_viewer_panel inventory_modal_card inventory_modal_card--wide" t-on-click.stop="() => {}">
+                                <div class="inventory_panel_header">
+                                    <div>
+                                        <h2>Hàng chưa vào kệ</h2>
+                                        <p>Danh sách sản phẩm đang nằm trực tiếp ở stock location của warehouse.</p>
+                                    </div>
+                                    <button class="inventory_modal_close" type="button" aria-label="Đóng popup" t-on-click="closeUnassignedViewer">
+                                        <i class="fa fa-times"/>
+                                    </button>
+                                </div>
+                                <div class="inventory_viewer_filters inventory_viewer_filters--single">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fa fa-search"/></span>
+                                        <input class="form-control" type="text" placeholder="Lọc theo tên sản phẩm hoặc SKU..." t-att-value="state.unassignedViewer.query" t-on-input="updateUnassignedQuery"/>
+                                    </div>
+                                </div>
+                                <div class="inventory_table_wrapper">
+                                    <table class="table table-hover mb-0 inventory_table inventory_product_table">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 64px;">Ảnh</th>
+                                                <th>Sản phẩm</th>
+                                                <th>Ngày nhập kho</th>
+                                                <th class="text-end">Số lượng</th>
+                                                <th class="text-end">SKU</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="filteredUnassignedProducts" t-as="product" t-key="product.row_id">
+                                                <tr t-att-class="isSelectedUnassignedTemplate(product.row_id) ? 'is-selected' : ''" t-on-click="() => this.selectUnassignedTemplate(product.row_id)">
+                                                    <td><img t-att-src="product.image_url" class="inventory_product_image"/></td>
+                                                    <td><div class="inventory_product_name"><t t-esc="product.name"/></div></td>
+                                                    <td><span class="inventory_location_meta"><t t-esc="product.in_date_summary"/></span></td>
+                                                    <td class="text-end"><t t-esc="formatNumber(product.qty)"/></td>
+                                                    <td class="text-end"><t t-esc="product.sku_count"/></td>
+                                                </tr>
+                                                <tr t-if="isSelectedUnassignedTemplate(product.row_id)">
+                                                    <td colspan="5" class="inventory_inline_detail_cell">
+                                                        <div class="inventory_inline_detail">
+                                                            <div class="inventory_inline_detail_header">
+                                                                <strong>SKU của <t t-esc="product.name"/></strong>
+                                                                <span><t t-esc="filteredUnassignedSkus.length"/> SKU chưa vào kệ</span>
+                                                            </div>
+                                                            <div class="inventory_viewer_filters inventory_viewer_filters--single">
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text"><i class="fa fa-barcode"/></span>
+                                                                    <input class="form-control" type="text" placeholder="Lọc theo SKU..." t-att-value="state.unassignedViewer.skuQuery" t-on-input="updateUnassignedSkuQuery"/>
+                                                                </div>
+                                                            </div>
+                                                            <div class="inventory_variant_filter_bar" t-if="unassignedSkuBadgeOptions.length">
+                                                                <span class="inventory_variant_filter_label">Lọc theo badge:</span>
+                                                                <t t-foreach="unassignedSkuBadgeOptions" t-as="badge" t-key="badge">
+                                                                    <button
+                                                                        class="btn btn-sm"
+                                                                        t-att-class="isSelectedUnassignedSkuBadge(badge) ? 'btn-primary' : 'btn-outline-secondary'"
+                                                                        t-on-click="() => this.toggleUnassignedSkuBadgeFilter(badge)"
+                                                                    >
+                                                                        <t t-esc="badge"/>
+                                                                    </button>
+                                                                </t>
+                                                            </div>
+                                                            <table class="table table-sm mb-0 inventory_inline_sku_table">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>SKU</th>
+                                                                        <th>Biến thể</th>
+                                                                        <th>Ngày nhập kho</th>
+                                                                        <th class="text-end">Số lượng</th>
+                                                                        <th class="text-end">Thao tác</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <t t-foreach="filteredUnassignedSkus" t-as="sku" t-key="sku.id">
+                                                                        <tr>
+                                                                            <td><span class="inventory_monospace"><t t-esc="sku.sku"/></span></td>
+                                                                            <td>
+                                                                                <div class="inventory_variant_badges">
+                                                                                    <t t-foreach="sku.variant_values" t-as="variantValue" t-key="sku.id + '-' + variantValue">
+                                                                                        <span class="inventory_variant_badge"><t t-esc="variantValue"/></span>
+                                                                                    </t>
+                                                                                </div>
+                                                                            </td>
+                                                                            <td><span class="inventory_location_meta"><t t-esc="sku.in_date_summary"/></span></td>
+                                                                            <td class="text-end"><t t-esc="formatNumber(sku.qty)"/></td>
+                                                                            <td class="text-end">
+                                                                                <button class="btn btn-sm btn-primary" t-on-click="() => this.openAssignPanel(sku)">
+                                                                                    Thêm vào kệ / tầng
+                                                                                </button>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </t>
+                                                                    <tr t-if="filteredUnassignedSkus.length === 0">
+                                                                        <td colspan="5" class="text-center text-muted">Không có SKU khớp bộ lọc.</td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                            <tr t-if="filteredUnassignedProducts.length === 0">
+                                                <td colspan="5" class="text-center text-muted">Không có sản phẩm khớp bộ lọc.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+
+                    <t t-if="state.receivableTransferViewer.open">
+                        <div class="inventory_modal_backdrop inventory_modal_backdrop--viewer" t-on-click="closeReceivableTransferViewer">
+                            <section class="inventory_viewer_panel inventory_modal_card inventory_modal_card--wide inventory_modal_card--xwide" t-on-click.stop="() => {}">
+                                <div class="inventory_panel_header">
+                                    <div>
+                                        <h2>Phiếu chờ nhận hàng</h2>
+                                        <p>Gồm phiếu nhập từ nhà cung cấp và phiếu điều chuyển về warehouse đang chọn.</p>
+                                    </div>
+                                    <button class="inventory_modal_close" type="button" aria-label="Đóng popup" t-on-click="closeReceivableTransferViewer">
+                                        <i class="fa fa-times"/>
+                                    </button>
+                                </div>
+                                <div class="inventory_pending_transfer_layout">
+                                    <div class="inventory_pending_transfer_sidebar">
+                                        <h3>Danh sách phiếu</h3>
+                                        <div class="inventory_pending_transfer_list">
+                                            <t t-foreach="receivableTransfers" t-as="transfer" t-key="transfer.id">
+                                                <button
+                                                    class="inventory_pending_transfer_card"
+                                                    t-att-class="selectedReceivableTransfer and selectedReceivableTransfer.id == transfer.id ? 'is-active' : ''"
+                                                    t-on-click="() => this.selectReceivableTransfer(transfer.id)"
+                                                >
+                                                    <strong><t t-esc="transfer.name"/></strong>
+                                                    <small><t t-esc="transfer.origin"/></small>
+                                                    <span>Từ: <t t-esc="transfer.source_location"/></span>
+                                                    <span>Đến: <t t-esc="transfer.dest_location"/></span>
+                                                    <div class="inventory_pending_transfer_meta">
+                                                        <span><t t-esc="transfer.product_count"/> sản phẩm</span>
+                                                        <span><t t-esc="formatNumber(transfer.qty)"/> qty</span>
+                                                    </div>
+                                                </button>
+                                            </t>
+                                        </div>
+                                    </div>
+                                    <div class="inventory_pending_transfer_content" t-if="selectedReceivableTransfer">
+                                        <div class="inventory_pending_transfer_header">
+                                            <div>
+                                                <h3><t t-esc="selectedReceivableTransfer.name"/></h3>
+                                                <p>
+                                                    <strong>Từ:</strong> <t t-esc="selectedReceivableTransfer.source_location"/>
+                                                    <span class="inventory_pending_transfer_separator">|</span>
+                                                    <strong>Đến:</strong> <t t-esc="selectedReceivableTransfer.dest_location"/>
+                                                </p>
+                                            </div>
+                                            <div class="inventory_pending_transfer_totals">
+                                                <span><t t-esc="selectedReceivableTransfer.product_count"/> sản phẩm</span>
+                                                <span><t t-esc="formatNumber(selectedReceivableTransfer.qty)"/> qty</span>
+                                                <button class="btn btn-primary" t-on-click="() => this.receiveTransfer(selectedReceivableTransfer.id)">
+                                                    Nhận hàng
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="inventory_viewer_filters inventory_viewer_filters--dual">
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-search"/></span>
+                                                <input class="form-control" type="text" placeholder="Lọc theo sản phẩm..." t-att-value="state.receivableTransferViewer.productQuery" t-on-input="updateReceivableProductQuery"/>
+                                            </div>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-barcode"/></span>
+                                                <input class="form-control" type="text" placeholder="Lọc theo SKU..." t-att-value="state.receivableTransferViewer.skuQuery" t-on-input="updateReceivableSkuQuery"/>
+                                            </div>
+                                        </div>
+                                        <div class="inventory_table_wrapper">
+                                            <table class="table table-hover mb-0 inventory_table inventory_product_table">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width: 64px;">Ảnh</th>
+                                                        <th>Sản phẩm</th>
+                                                        <th>Từ kho</th>
+                                                        <th>Đến kho</th>
+                                                        <th>Ngày dự kiến</th>
+                                                        <th class="text-end">Số lượng</th>
+                                                        <th class="text-end">SKU</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <t t-foreach="filteredReceivableProducts" t-as="product" t-key="product.row_id">
+                                                        <tr t-att-class="isSelectedReceivableTemplate(product.row_id) ? 'is-selected' : ''" t-on-click="() => this.selectReceivableTemplate(product.row_id)">
+                                                            <td><img t-att-src="product.image_url" class="inventory_product_image"/></td>
+                                                            <td><div class="inventory_product_name"><t t-esc="product.name"/></div></td>
+                                                            <td><span class="inventory_location_meta"><t t-esc="product.source_location_summary"/></span></td>
+                                                            <td><span class="inventory_location_meta"><t t-esc="product.dest_location_summary"/></span></td>
+                                                            <td><span class="inventory_location_meta"><t t-esc="product.scheduled_date_summary"/></span></td>
+                                                            <td class="text-end"><t t-esc="formatNumber(product.qty)"/></td>
+                                                            <td class="text-end"><t t-esc="product.sku_count"/></td>
+                                                        </tr>
+                                                        <tr t-if="isSelectedReceivableTemplate(product.row_id)">
+                                                            <td colspan="7" class="inventory_inline_detail_cell">
+                                                                <div class="inventory_inline_detail">
+                                                                    <div class="inventory_inline_detail_header">
+                                                                        <strong>SKU của <t t-esc="product.name"/></strong>
+                                                                        <span><t t-esc="filteredReceivableSkus.length"/> SKU chờ nhận</span>
+                                                                    </div>
+                                                                    <div class="inventory_variant_filter_bar" t-if="receivableSkuBadgeOptions.length">
+                                                                        <span class="inventory_variant_filter_label">Lọc theo badge:</span>
+                                                                        <t t-foreach="receivableSkuBadgeOptions" t-as="badge" t-key="badge">
+                                                                            <button
+                                                                                class="btn btn-sm"
+                                                                                t-att-class="isSelectedReceivableSkuBadge(badge) ? 'btn-primary' : 'btn-outline-secondary'"
+                                                                                t-on-click="() => this.toggleReceivableSkuBadgeFilter(badge)"
+                                                                            >
+                                                                                <t t-esc="badge"/>
+                                                                            </button>
+                                                                        </t>
+                                                                    </div>
+                                                                    <table class="table table-sm mb-0 inventory_inline_sku_table">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>SKU</th>
+                                                                                <th>Biến thể</th>
+                                                                                <th>Từ kho</th>
+                                                                                <th>Đến kho</th>
+                                                                                <th>Ngày dự kiến</th>
+                                                                                <th class="text-end">Số lượng</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <t t-foreach="filteredReceivableSkus" t-as="sku" t-key="sku.id">
+                                                                                <tr>
+                                                                                    <td><span class="inventory_monospace"><t t-esc="sku.sku"/></span></td>
+                                                                                    <td>
+                                                                                        <div class="inventory_variant_badges">
+                                                                                            <t t-foreach="sku.variant_values" t-as="variantValue" t-key="sku.id + '-' + variantValue">
+                                                                                                <span class="inventory_variant_badge"><t t-esc="variantValue"/></span>
+                                                                                            </t>
+                                                                                        </div>
+                                                                                    </td>
+                                                                                    <td><span class="inventory_location_meta"><t t-esc="sku.source_location_summary"/></span></td>
+                                                                                    <td><span class="inventory_location_meta"><t t-esc="sku.dest_location_summary"/></span></td>
+                                                                                    <td><span class="inventory_location_meta"><t t-esc="sku.scheduled_date_summary"/></span></td>
+                                                                                    <td class="text-end"><t t-esc="formatNumber(sku.qty)"/></td>
+                                                                                </tr>
+                                                                            </t>
+                                                                            <tr t-if="filteredReceivableSkus.length === 0">
+                                                                                <td colspan="6" class="text-center text-muted">Không có SKU khớp bộ lọc.</td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </t>
+                                                    <tr t-if="filteredReceivableProducts.length === 0">
+                                                        <td colspan="7" class="text-center text-muted">Không có sản phẩm khớp bộ lọc.</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+
+                    <t t-if="state.pendingTransferViewer.open and selectedPendingTransfer">
+                        <div class="inventory_modal_backdrop inventory_modal_backdrop--viewer" t-on-click="closePendingTransferViewer">
+                            <section class="inventory_viewer_panel inventory_modal_card inventory_modal_card--wide inventory_modal_card--xwide" t-on-click.stop="() => {}">
+                                <div class="inventory_panel_header">
+                                    <div>
+                                        <h2>Dịch chuyển đang chờ</h2>
+                                        <p>Xem phiếu điều chuyển nội bộ, sản phẩm chuyển và SKU tương ứng.</p>
+                                    </div>
+                                    <button class="inventory_modal_close" type="button" aria-label="Đóng popup" t-on-click="closePendingTransferViewer">
+                                        <i class="fa fa-times"/>
+                                    </button>
+                                </div>
+                                <div class="inventory_pending_transfer_layout">
+                                    <div class="inventory_pending_transfer_sidebar">
+                                        <h3>Phiếu điều chuyển</h3>
+                                        <div class="inventory_pending_transfer_list">
+                                            <t t-foreach="pendingTransfers" t-as="picking" t-key="picking.id">
+                                                <button
+                                                    class="inventory_pending_transfer_card"
+                                                    t-att-class="selectedPendingTransfer.id == picking.id ? 'is-active' : ''"
+                                                    t-on-click="() => this.selectPendingTransfer(picking.id)"
+                                                >
+                                                    <strong><t t-esc="picking.name"/></strong>
+                                                    <small><t t-esc="picking.origin"/></small>
+                                                    <span>Từ: <t t-esc="picking.source_location"/></span>
+                                                    <span>Đến: <t t-esc="picking.dest_location"/></span>
+                                                    <div class="inventory_pending_transfer_meta">
+                                                        <span><t t-esc="picking.product_count"/> sản phẩm</span>
+                                                        <span><t t-esc="formatNumber(picking.qty)"/> qty</span>
+                                                    </div>
+                                                </button>
+                                            </t>
+                                        </div>
+                                    </div>
+                                    <div class="inventory_pending_transfer_content">
+                                        <div class="inventory_pending_transfer_header">
+                                            <div>
+                                                <h3><t t-esc="selectedPendingTransfer.name"/></h3>
+                                                <p>
+                                                    <strong>Từ:</strong> <t t-esc="selectedPendingTransfer.source_location"/>
+                                                    <span class="inventory_pending_transfer_separator">|</span>
+                                                    <strong>Đến:</strong> <t t-esc="selectedPendingTransfer.dest_location"/>
+                                                </p>
+                                            </div>
+                                            <div class="inventory_pending_transfer_totals">
+                                                <span><t t-esc="selectedPendingTransfer.product_count"/> sản phẩm</span>
+                                                <span><t t-esc="formatNumber(selectedPendingTransfer.qty)"/> qty</span>
+                                            </div>
+                                        </div>
+                                        <div class="inventory_viewer_filters inventory_viewer_filters--dual">
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-search"/></span>
+                                                <input class="form-control" type="text" placeholder="Lọc theo sản phẩm..." t-att-value="state.pendingTransferViewer.productQuery" t-on-input="updatePendingProductQuery"/>
+                                            </div>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-barcode"/></span>
+                                                <input class="form-control" type="text" placeholder="Lọc theo SKU..." t-att-value="state.pendingTransferViewer.skuQuery" t-on-input="updatePendingSkuQuery"/>
+                                            </div>
+                                        </div>
+                                        <div class="inventory_table_wrapper">
+                                            <table class="table table-hover mb-0 inventory_table inventory_product_table">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width: 64px;">Ảnh</th>
+                                                        <th>Sản phẩm</th>
+                                                        <th>Từ kho</th>
+                                                        <th>Đến kho</th>
+                                                        <th>Ngày dự kiến</th>
+                                                        <th class="text-end">Số lượng</th>
+                                                        <th class="text-end">SKU</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <t t-foreach="filteredPendingProducts" t-as="product" t-key="product.row_id">
+                                                        <tr t-att-class="isSelectedPendingTemplate(product.row_id) ? 'is-selected' : ''" t-on-click="() => this.selectPendingTemplate(product.row_id)">
+                                                            <td><img t-att-src="product.image_url" class="inventory_product_image"/></td>
+                                                            <td><div class="inventory_product_name"><t t-esc="product.name"/></div></td>
+                                                            <td><span class="inventory_location_meta"><t t-esc="product.source_location_summary"/></span></td>
+                                                            <td><span class="inventory_location_meta"><t t-esc="product.dest_location_summary"/></span></td>
+                                                            <td><span class="inventory_location_meta"><t t-esc="product.scheduled_date_summary"/></span></td>
+                                                            <td class="text-end"><t t-esc="formatNumber(product.qty)"/></td>
+                                                            <td class="text-end"><t t-esc="product.sku_count"/></td>
+                                                        </tr>
+                                                        <tr t-if="isSelectedPendingTemplate(product.row_id)">
+                                                            <td colspan="7" class="inventory_inline_detail_cell">
+                                                                <div class="inventory_inline_detail">
+                                                                    <div class="inventory_inline_detail_header">
+                                                                        <strong>SKU của <t t-esc="product.name"/></strong>
+                                                                        <span><t t-esc="filteredPendingSkus.length"/> SKU đang chờ chuyển</span>
+                                                                    </div>
+                                                                    <div class="inventory_variant_filter_bar" t-if="pendingSkuBadgeOptions.length">
+                                                                        <span class="inventory_variant_filter_label">Lọc theo badge:</span>
+                                                                        <t t-foreach="pendingSkuBadgeOptions" t-as="badge" t-key="badge">
+                                                                            <button
+                                                                                class="btn btn-sm"
+                                                                                t-att-class="isSelectedPendingSkuBadge(badge) ? 'btn-primary' : 'btn-outline-secondary'"
+                                                                                t-on-click="() => this.togglePendingSkuBadgeFilter(badge)"
+                                                                            >
+                                                                                <t t-esc="badge"/>
+                                                                            </button>
+                                                                        </t>
+                                                                    </div>
+                                                                    <table class="table table-sm mb-0 inventory_inline_sku_table">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>SKU</th>
+                                                                                <th>Biến thể</th>
+                                                                                <th>Từ kho</th>
+                                                                                <th>Đến kho</th>
+                                                                                <th>Ngày dự kiến</th>
+                                                                                <th class="text-end">Số lượng</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <t t-foreach="filteredPendingSkus" t-as="sku" t-key="sku.id">
+                                                                                <tr>
+                                                                                    <td><span class="inventory_monospace"><t t-esc="sku.sku"/></span></td>
+                                                                                    <td>
+                                                                                        <div class="inventory_variant_badges">
+                                                                                            <t t-foreach="sku.variant_values" t-as="variantValue" t-key="sku.id + '-' + variantValue">
+                                                                                                <span class="inventory_variant_badge"><t t-esc="variantValue"/></span>
+                                                                                            </t>
+                                                                                        </div>
+                                                                                    </td>
+                                                                                    <td><span class="inventory_location_meta"><t t-esc="sku.source_location_summary"/></span></td>
+                                                                                    <td><span class="inventory_location_meta"><t t-esc="sku.dest_location_summary"/></span></td>
+                                                                                    <td><span class="inventory_location_meta"><t t-esc="sku.scheduled_date_summary"/></span></td>
+                                                                                    <td class="text-end"><t t-esc="formatNumber(sku.qty)"/></td>
+                                                                                </tr>
+                                                                            </t>
+                                                                            <tr t-if="filteredPendingSkus.length === 0">
+                                                                                <td colspan="6" class="text-center text-muted">Không có SKU khớp bộ lọc.</td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    </t>
+                                                    <tr t-if="filteredPendingProducts.length === 0">
+                                                        <td colspan="7" class="text-center text-muted">Không có sản phẩm khớp bộ lọc.</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+
+                    <t t-if="state.shelfNotice.open and shelfNoticeRecord">
+                        <div class="inventory_modal_backdrop" t-on-click="closeShelfNotice">
+                            <section class="inventory_notice_panel inventory_modal_card" t-on-click.stop="() => {}">
+                                <button class="inventory_modal_close inventory_modal_close--notice" type="button" aria-label="Đóng popup" t-on-click="closeShelfNotice">
+                                    <i class="fa fa-times"/>
+                                </button>
+                                <div class="inventory_notice_icon">
+                                    <i class="fa fa-cubes"/>
+                                </div>
+                                <h2>Xem sản phẩm trong kệ?</h2>
+                                <p>
+                                    Anh đang chọn <strong><t t-esc="shelfNoticeRecord.name"/></strong>.
+                                    Hệ thống sẽ mở danh sách sản phẩm và SKU của kệ này, đồng thời cho phép lọc theo tầng.
+                                </p>
+                                <div class="inventory_notice_meta">
+                                    <span><t t-esc="shelfNoticeRecord.floor_count"/> tầng</span>
+                                    <span><t t-esc="shelfNoticeRecord.product_count"/> sản phẩm</span>
+                                    <span><t t-esc="formatNumber(shelfNoticeRecord.qty)"/> qty</span>
+                                </div>
+                                <div class="inventory_notice_actions">
+                                    <button class="btn btn-light border" t-on-click="closeShelfNotice">Để sau</button>
+                                    <button class="btn btn-primary" t-on-click="confirmOpenShelf">Đồng ý xem</button>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+
+                    <t t-if="state.shelfViewer.open and viewedShelf">
+                        <div class="inventory_modal_backdrop inventory_modal_backdrop--viewer" t-on-click="closeShelfViewer">
+                            <section class="inventory_viewer_panel inventory_modal_card inventory_modal_card--wide" t-on-click.stop="() => {}">
+                                <div class="inventory_panel_header">
+                                    <div>
+                                        <h2><t t-esc="viewedShelf.name"/></h2>
+                                    </div>
+                                    <button class="inventory_modal_close" type="button" aria-label="Đóng popup" t-on-click="closeShelfViewer">
+                                        <i class="fa fa-times"/>
+                                    </button>
+                                </div>
+                                <div class="inventory_viewer_filters">
+                                    <div class="inventory_form_field">
+                                        <label>Lọc theo tầng</label>
+                                        <select class="form-select" t-att-value="state.shelfViewer.selectedFloorId" t-on-change="updateFloorFilter">
+                                            <option value="all">Tất cả tầng</option>
+                                            <t t-foreach="viewedShelf.floors" t-as="floor" t-key="floor.id">
+                                                <option t-att-value="floor.id"><t t-esc="floor.name"/></option>
+                                            </t>
+                                        </select>
+                                    </div>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fa fa-search"/></span>
+                                        <input class="form-control" type="text" placeholder="Lọc theo tên sản phẩm..." t-att-value="state.shelfViewer.productQuery" t-on-input="updateProductQuery"/>
+                                    </div>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fa fa-barcode"/></span>
+                                        <input class="form-control" type="text" placeholder="Lọc theo SKU..." t-att-value="state.shelfViewer.skuQuery" t-on-input="updateSkuQuery"/>
+                                    </div>
+                                </div>
+
+                                <div class="inventory_viewer_layout">
+                                    <div class="inventory_table_wrapper">
+                                        <h3>Danh sách sản phẩm trong kệ</h3>
+                                        <table class="table table-hover mb-0 inventory_table inventory_product_table">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 64px;">Ảnh</th>
+                                                    <th>Sản phẩm</th>
+                                                    <th>Tầng</th>
+                                                    <th>Location</th>
+                                                    <th>Ngày nhập kho</th>
+                                                    <th class="text-end">Số lượng</th>
+                                                    <th class="text-end">SKU</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="filteredShelfProducts" t-as="product" t-key="product.row_id">
+                                                    <tr t-att-class="isSelectedTemplate(product.row_id) ? 'is-selected' : ''" t-on-click="() => this.selectTemplate(product.row_id)">
+                                                        <td>
+                                                            <img t-att-src="product.image_url" class="inventory_product_image"/>
+                                                        </td>
+                                                        <td>
+                                                            <div class="inventory_product_name"><t t-esc="product.name"/></div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="inventory_location_meta"><t t-esc="product.floor_summary"/></div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="inventory_location_meta"><t t-esc="product.location_summary"/></div>
+                                                        </td>
+                                                        <td>
+                                                            <div class="inventory_location_meta"><t t-esc="product.in_date_summary"/></div>
+                                                        </td>
+                                                        <td class="text-end"><t t-esc="formatNumber(product.qty)"/></td>
+                                                        <td class="text-end"><t t-esc="product.sku_count"/></td>
+                                                    </tr>
+                                                    <tr t-if="isSelectedTemplate(product.row_id)">
+                                                        <td colspan="7" class="inventory_inline_detail_cell">
+                                                            <div class="inventory_inline_detail">
+                                                                <div class="inventory_inline_detail_header">
+                                                                    <strong>SKU của <t t-esc="product.name"/></strong>
+                                                                    <span><t t-esc="filteredSkus.length"/> SKU có tồn</span>
+                                                                </div>
+                                                                <div class="inventory_variant_filter_bar" t-if="skuBadgeOptions.length">
+                                                                    <span class="inventory_variant_filter_label">Lọc theo badge:</span>
+                                                                    <t t-foreach="skuBadgeOptions" t-as="badge" t-key="badge">
+                                                                        <button
+                                                                            class="btn btn-sm"
+                                                                            t-att-class="isSelectedSkuBadge(badge) ? 'btn-primary' : 'btn-outline-secondary'"
+                                                                            t-on-click="() => this.toggleSkuBadgeFilter(badge)"
+                                                                        >
+                                                                            <t t-esc="badge"/>
+                                                                        </button>
+                                                                    </t>
+                                                                </div>
+                                                                <table class="table table-sm mb-0 inventory_inline_sku_table">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th>SKU</th>
+                                                                            <th>Biến thể</th>
+                                                                            <th>Tầng</th>
+                                                                            <th>Location</th>
+                                                                            <th>Ngày nhập kho</th>
+                                                                            <th class="text-end">Số lượng</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <t t-foreach="filteredSkus" t-as="sku" t-key="sku.id">
+                                                                            <tr>
+                                                                                <td><span class="inventory_monospace"><t t-esc="sku.sku"/></span></td>
+                                                                                <td>
+                                                                                    <div class="inventory_variant_badges">
+                                                                                        <t t-foreach="sku.variant_values" t-as="variantValue" t-key="sku.id + '-' + variantValue">
+                                                                                            <span class="inventory_variant_badge"><t t-esc="variantValue"/></span>
+                                                                                        </t>
+                                                                                    </div>
+                                                                                </td>
+                                                                                <td><span class="inventory_location_meta"><t t-esc="sku.floor_summary"/></span></td>
+                                                                                <td><span class="inventory_location_meta"><t t-esc="sku.location_summary"/></span></td>
+                                                                                <td><span class="inventory_location_meta"><t t-esc="sku.in_date_summary"/></span></td>
+                                                                                <td class="text-end"><t t-esc="formatNumber(sku.qty)"/></td>
+                                                                            </tr>
+                                                                        </t>
+                                                                        <tr t-if="filteredSkus.length === 0">
+                                                                            <td colspan="6" class="text-center text-muted">Không có SKU khớp bộ lọc.</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                                <tr t-if="filteredShelfProducts.length === 0">
+                                                    <td colspan="7" class="text-center text-muted">Không có sản phẩm khớp bộ lọc.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

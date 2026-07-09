@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_care_customer_interaction_list" model="ir.ui.view">
+        <field name="name">care.customer.interaction.list</field>
+        <field name="model">care.customer.interaction</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="channel"/>
+                <field name="summary"/>
+                <field name="user_id"/>
+                <field name="outcome"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_care_customer_interaction_form" model="ir.ui.view">
+        <field name="name">care.customer.interaction.form</field>
+        <field name="model">care.customer.interaction</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="partner_id"/>
+                        <field name="date"/>
+                        <field name="channel"/>
+                        <field name="user_id"/>
+                        <field name="summary"/>
+                        <field name="outcome"/>
+                        <field name="next_action_date"/>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_care_customer_interactions" model="ir.actions.act_window">
+        <field name="name">Customer Interactions</field>
+        <field name="res_model">care.customer.interaction</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_sku_type_manager,product.sku.type.manager,model_product_sku_type,sales_team.group_sale_manager,1,1,1,1
+access_product_sku_model_manager,product.sku.model.manager,model_product_sku_model,sales_team.group_sale_manager,1,1,1,1

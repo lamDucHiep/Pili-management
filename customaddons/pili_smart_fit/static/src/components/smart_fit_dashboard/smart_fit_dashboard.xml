@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="pili_smart_fit.SmartFitDashboard" owl="1">
+        <div class="psf_dashboard">
+            <div class="psf_dashboard_header">
+                <div>
+                    <h2>SmartFit Dashboard</h2>
+                    <p>Overview of try-on activity, credits used, and top tried products.</p>
+                </div>
+                <div class="psf_dashboard_actions">
+                    <button type="button" class="btn btn-light" t-att-class="state.period === '7' ? 'active' : ''" t-on-click="() => this.loadDashboard('7')">7D</button>
+                    <button type="button" class="btn btn-light" t-att-class="state.period === '30' ? 'active' : ''" t-on-click="() => this.loadDashboard('30')">30D</button>
+                    <button type="button" class="btn btn-light" t-att-class="state.period === '90' ? 'active' : ''" t-on-click="() => this.loadDashboard('90')">90D</button>
+                    <button type="button" class="btn btn-light" t-att-class="state.period === 'all' ? 'active' : ''" t-on-click="() => this.loadDashboard('all')">All</button>
+                    <button type="button" class="btn btn-primary" t-on-click="openLogs">Open Logs</button>
+                </div>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="psf_dashboard_loading">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="psf_kpi_grid">
+                    <div class="psf_kpi_card">
+                        <span class="psf_kpi_label">Total Try-On</span>
+                        <strong class="psf_kpi_value"><t t-esc="formatNumber(state.summary.total_tryons)"/></strong>
+                    </div>
+                    <div class="psf_kpi_card">
+                        <span class="psf_kpi_label">Credits Used</span>
+                        <strong class="psf_kpi_value"><t t-esc="formatCredits(state.summary.total_credits_used)"/></strong>
+                    </div>
+                    <div class="psf_kpi_card">
+                        <span class="psf_kpi_label">Completed</span>
+                        <strong class="psf_kpi_value"><t t-esc="formatNumber(state.summary.completed_tryons)"/></strong>
+                    </div>
+                    <div class="psf_kpi_card">
+                        <span class="psf_kpi_label">Failed</span>
+                        <strong class="psf_kpi_value"><t t-esc="formatNumber(state.summary.failed_tryons)"/></strong>
+                    </div>
+                </div>
+
+                <div class="psf_dashboard_grid">
+                    <section class="psf_panel psf_chart_panel">
+                        <div class="psf_panel_header">
+                            <h4>Try-On By Day</h4>
+                            <span><t t-esc="state.dailyTryons.length"/> day(s)</span>
+                        </div>
+                        <t t-if="state.dailyTryons.length">
+                            <div class="psf_chart">
+                                <svg viewBox="0 0 640 240" preserveAspectRatio="none">
+                                    <path t-att-d="areaPoints" class="psf_chart_area"/>
+                                    <path t-att-d="chartPoints" class="psf_chart_line"/>
+                                </svg>
+                                <div class="psf_chart_labels">
+                                    <t t-foreach="state.dailyTryons" t-as="item" t-key="item.date">
+                                        <span><t t-esc="formatDateLabel(item.date)"/></span>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="psf_empty_state">No try-on data in this period.</div>
+                        </t>
+                    </section>
+
+                    <section class="psf_panel">
+                        <div class="psf_panel_header">
+                            <h4>Top Products</h4>
+                            <span>Most tried products</span>
+                        </div>
+                        <t t-if="state.topProducts.length">
+                            <div class="psf_table">
+                                <div class="psf_table_head">
+                                    <span>Product</span>
+                                    <span>Try-On</span>
+                                    <span>Credits</span>
+                                </div>
+                                <t t-foreach="state.topProducts" t-as="item" t-key="item.product_id">
+                                    <div class="psf_table_row">
+                                        <span class="psf_product_name"><t t-esc="item.product_name"/></span>
+                                        <span><t t-esc="formatNumber(item.tryon_count)"/></span>
+                                        <span><t t-esc="formatCredits(item.credits_used)"/></span>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="psf_empty_state">No product try-on data yet.</div>
+                        </t>
+                    </section>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

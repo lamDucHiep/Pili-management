@@ -1,0 +1,83 @@
+/* ── PayOS Pending Payment Banner ──────────────────────────────── */
+
+.payos-pending-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--pili-space-4, 16px);
+    background: linear-gradient(135deg, #1a56db10, #1a56db08);
+    border: 1px solid #1a56db40;
+    border-radius: var(--pili-radius-md, 8px);
+    padding: var(--pili-space-5, 20px);
+    margin-bottom: var(--pili-space-5, 20px);
+}
+
+.payos-pending-banner__icon {
+    color: #1a56db;
+    flex-shrink: 0;
+    padding-top: 2px;
+}
+
+.payos-pending-banner__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.payos-pending-banner__body strong {
+    display: block;
+    color: var(--pili-ink, #1a1a1a);
+    font-family: var(--pili-font-body, inherit);
+    font-size: var(--pili-text-base, 15px);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.payos-pending-banner__timer {
+    display: block;
+    color: var(--pili-stone, #666);
+    font-family: var(--pili-font-mono, monospace);
+    font-size: var(--pili-text-sm, 13px);
+    margin-bottom: var(--pili-space-3, 12px);
+}
+
+.payos-pending-banner__timer.expiring {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.payos-pending-banner__actions {
+    display: flex;
+    gap: var(--pili-space-2, 8px);
+    flex-wrap: wrap;
+}
+
+.payos-pending-banner__actions .btn {
+    font-family: var(--pili-font-body, inherit);
+    font-size: var(--pili-text-xs, 12px);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 8px 16px;
+    border-radius: var(--pili-radius-sm, 4px);
+}
+
+.payos-pending-banner__actions .btn-primary {
+    background: #1a56db;
+    border-color: #1a56db;
+    color: #fff;
+}
+
+.payos-pending-banner__actions .btn-primary:hover {
+    background: #1e40af;
+    border-color: #1e40af;
+}
+
+.payos-pending-banner__actions .btn-outline-secondary {
+    background: transparent;
+    border-color: var(--pili-border, #ccc);
+    color: var(--pili-stone, #666);
+}
+
+.payos-pending-banner__actions .btn-outline-secondary:hover {
+    background: var(--pili-silk, #f5f5f5);
+    border-color: var(--pili-stone, #666);
+    color: var(--pili-ink, #1a1a1a);
+}

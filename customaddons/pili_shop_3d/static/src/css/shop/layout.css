@@ -1,0 +1,223 @@
+/* =====================================================================
+   PILI Shop — sub-header & category strip (/shop)
+   Markup:  Odoo #o_wsale_products_header
+   Scope:   #o_wsale_products_header, #o_wsale_categories_filmstrip
+   ===================================================================== */
+
+html body #wrapwrap header#o_wsale_products_header,
+html body #wrapwrap #o_wsale_products_header,
+#o_wsale_products_header {
+    position: relative !important;
+    top: auto !important;
+    z-index: 1 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+#o_wsale_products_header hr {
+    display: none !important;
+}
+
+/* 2. Hide demo English categories */
+#o_wsale_categories_filmstrip li:has(a[href*="/category/accessories"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/activewear"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/casual"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/footwear"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/outerwear"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/womenswear"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/women"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/apparel"]),
+#o_wsale_categories_filmstrip li:has(a[href*="/category/trends"]),
+#o_wsale_categories_filmstrip a[href*="/category/accessories"],
+#o_wsale_categories_filmstrip a[href*="/category/activewear"],
+#o_wsale_categories_filmstrip a[href*="/category/essentials"],
+#o_wsale_categories_filmstrip a[href*="/category/footwear"],
+#o_wsale_categories_filmstrip a[href*="/category/new-arrivals"],
+#o_wsale_categories_filmstrip a[href*="/category/outerwear"],
+#o_wsale_categories_filmstrip a[href*="/category/trends"] {
+    display: none !important;
+}
+
+/* -------------------------------------------------------------------------
+   3. SEARCH RESULT / CATEGORY TITLE — nhỏ, xám, không phô
+   ------------------------------------------------------------------------- */
+#o_wsale_products_header .o_wsale_category_title {
+    font-family: 'Hanken Grotesk', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    color: #999999 !important;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px !important;
+    text-transform: none !important;
+}
+
+/* ẩn h1 "All products" mặc định — pili có hero riêng */
+#o_wsale_products_header .o_wsale_shop_title {
+    display: none !important;
+}
+
+/* -------------------------------------------------------------------------
+   4. FILMSTRIP — text-only, underline hover/active, 1 hàng ngang
+   ------------------------------------------------------------------------- */
+.o_wsale_filmstrip_container {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.o_wsale_filmstrip_wrapper {
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+.o_wsale_filmstrip_wrapper::-webkit-scrollbar {
+    display: none !important;
+}
+
+.o_wsale_filmstrip {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+.o_wsale_filmstrip_item {
+    margin: 0 !important;
+    flex: none !important;
+    width: auto !important;
+    padding-right: 40px !important;
+}
+
+/* Ẩn ảnh category — text only */
+.o_wsale_filmstrip_image {
+    display: none !important;
+}
+
+/* Category link */
+.o_wsale_filmstrip_link {
+    display: inline-flex !important;
+    align-items: center !important;
+    background: transparent !important;
+    color: #1A1E24 !important;
+    text-transform: uppercase !important;
+    font-family: 'Hanken Grotesk', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.12em !important;
+    padding: 14px 0 !important;
+    border-radius: 0 !important;
+    white-space: nowrap !important;
+    position: relative;
+    transition: color 0.2s ease;
+    text-decoration: none !important;
+    border: none !important;
+    border-bottom: none !important;
+}
+
+/* Hover */
+.o_wsale_filmstrip_link:hover,
+.o_wsale_filmstrip_link:hover *,
+#o_wsale_categories_filmstrip .nav-link:hover {
+    color: #066B5A !important;
+    text-decoration: none !important;
+    border-bottom: none !important;
+}
+
+/* Active state */
+.o_wsale_filmstrip_item.active .o_wsale_filmstrip_link,
+.o_wsale_filmstrip_item.active .o_wsale_filmstrip_link *,
+#o_wsale_categories_filmstrip .nav-link.active {
+    color: #066B5A !important;
+    text-decoration: none !important;
+    border-bottom: none !important;
+}
+
+/* -------------------------------------------------------------------------
+   5. PRODUCTS HEADER (search + sort) — đường kẻ top, compact
+   Odoo đã render đây là flex-row, chỉ cần style lại
+   ------------------------------------------------------------------------- */
+#o_wsale_products_header .products_header,
+.products_header,
+.o_wsale_products_main_row,
+#products_grid,
+#products_grid_before,
+#products_grid .o_wsale_products_grid_table_wrapper {
+    border: none !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+#o_wsale_products_header .products_header {
+    padding-top: 12px !important;
+    padding-bottom: 4px !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+}
+
+/* Ẩn Search form container vì dùng search global ở menu */
+#o_wsale_products_header .o_wsale_products_header_search_form_container,
+#o_wsale_products_header .o_wsale_products_searchbar_form {
+    display: none !important;
+}
+
+/* -------------------------------------------------------------------------
+   6. SORT DROPDOWN — label nhỏ, uppercase, không border
+   ------------------------------------------------------------------------- */
+#o_wsale_products_header .o_sortby_dropdown .btn,
+#o_wsale_products_header .o_sortby_dropdown > .btn {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #888888 !important;
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 8px 0 !important;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+}
+#o_wsale_products_header .o_sortby_dropdown .btn:hover,
+#o_wsale_products_header .o_sortby_dropdown .btn:focus {
+    color: #1A1E24 !important;
+    background: transparent !important;
+}
+
+#o_wsale_products_header .o_sortby_dropdown .dropdown-menu {
+    border-radius: 0;
+    border: 1px solid #F0F0F0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+    font-family: 'Hanken Grotesk', sans-serif;
+    font-size: 13px;
+    min-width: 180px;
+}
+#o_wsale_products_header .o_sortby_dropdown .dropdown-item {
+    padding: 10px 16px;
+    color: #444;
+}
+#o_wsale_products_header .o_sortby_dropdown .dropdown-item.active,
+#o_wsale_products_header .o_sortby_dropdown .dropdown-item:active {
+    background-color: #F5F5F5;
+    color: #066B5A;
+    font-weight: 700;
+}
+
+/* -------------------------------------------------------------------------
+   7. RESPONSIVE
+   ------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+    .o_wsale_filmstrip_item {
+        padding-right: 24px !important;
+    }
+    .o_wsale_filmstrip_link {
+        font-size: 10px !important;
+        padding: 12px 0 !important;
+    }
+}

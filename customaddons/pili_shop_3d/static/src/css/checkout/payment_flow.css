@@ -1,0 +1,572 @@
+/* =====================================================================
+   PILI Checkout — /shop/payment — mockup layout (no bold)
+   Loads last in checkout layer
+   ===================================================================== */
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap *,
+body.o_website_sale_checkout:has(.pili-payment-flow__title) #wrapwrap,
+body.o_website_sale_checkout:has(.pili-payment-flow__title) #wrapwrap * {
+    font-weight: 400 !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap strong,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .fw-bold,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap b {
+    font-weight: 400 !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_website_sale_checkout_container:has(.pili-payment-flow__title) {
+    padding-bottom: 32px !important;
+    padding-top: 20px !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_mobile_summary {
+    display: none !important;
+}
+
+/* Wizard — payment step: outline current, full green line, caption labels */
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-flow-wizard-wrap {
+    margin-bottom: 16px !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-flow-wizard-wrap .pili-thread-wizard {
+    max-width: 768px !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-thread-list::before {
+    background: #066B5A !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-stitch {
+    background: #F5F6F8 !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-stitch-label,
+body.o_website_sale_checkout:has(.pili-payment-flow__title) #wrapwrap .pili-stitch-label {
+    font-size: 12px !important;
+    letter-spacing: 0 !important;
+    line-height: 16px !important;
+    text-transform: none !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-stitch.is-past .pili-stitch-label {
+    color: #5A6E6A !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-stitch.is-current .pili-stitch-label {
+    color: #066B5A !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-stitch.is-current .pili-stitch-num {
+    background: #FFFFFF !important;
+    border: 2px solid #066B5A !important;
+    color: #066B5A !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-stitch.is-past .pili-stitch-num,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-stitch.is-past .pili-stitch-num--done {
+    background: #066B5A !important;
+    border-color: #066B5A !important;
+    color: #FFFFFF !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-stitch.is-past .pili-stitch-num .material-symbols-outlined {
+    font-size: 16px !important;
+}
+
+@media (min-width: 992px) {
+    body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_website_sale_checkout_container > .row {
+        align-items: start !important;
+        column-gap: 24px !important;
+        grid-template-rows: auto auto !important;
+        row-gap: 16px !important;
+    }
+
+    body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_website_sale_checkout_container > .row > .pili-flow-wizard-wrap {
+        grid-column: 1 / -1 !important;
+        grid-row: 1 !important;
+    }
+
+    body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_website_sale_checkout_container > .row > .oe_cart {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        min-width: 0 !important;
+    }
+
+    body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_website_sale_checkout_container > .row > .col-lg-5,
+    body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_website_sale_checkout_container > .row > .col-xxl-4 {
+        align-self: start !important;
+        grid-column: 2 !important;
+        grid-row: 2 !important;
+        padding-top: 0 !important;
+        width: 360px !important;
+    }
+}
+
+/* Left column */
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .oe_cart {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-flow__section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-flow__title {
+    color: #181C1B;
+    font-family: "Lexend", var(--pili-font-body);
+    font-size: 24px;
+    line-height: 32px;
+    margin: 0;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-flow__methods {
+    margin: 0;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap #o_payment_form_options {
+    gap: 8px !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-flow__saved-heading {
+    color: #181C1B;
+    font-size: 20px;
+    line-height: 28px;
+    margin: 0 0 8px;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap #o_payment_methods .list-group,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap #o_payment_form_options > div .list-group {
+    border: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Payment option cards — mockup label > radio + card */
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-option {
+    list-style: none;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-option__wrap {
+    cursor: pointer;
+    display: block;
+    margin: 0;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-option__radio {
+    border: 0 !important;
+    clip: rect(0, 0, 0, 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-option__card {
+    align-items: center;
+    background: #FFFFFF;
+    border: 1px solid #E3E6EA;
+    border-radius: 8px;
+    box-shadow: none;
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-option__wrap:hover .pili-payment-option__card {
+    background: #FFFFFF;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-option__card.is-selected,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-option__radio:checked + .pili-payment-option__card {
+    background: #F7FAF7;
+    border-color: #066B5A;
+    box-shadow: none;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-option__ring {
+    align-items: center;
+    border: 1px solid #6F7975;
+    border-radius: 50%;
+    display: flex;
+    flex-shrink: 0;
+    height: 20px;
+    justify-content: center;
+    width: 20px;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-option__dot {
+    background: transparent;
+    border-radius: 50%;
+    height: 10px;
+    transition: background-color 0.15s ease;
+    width: 10px;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-option__card.is-selected .pili-payment-option__dot,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-option__radio:checked + .pili-payment-option__card .pili-payment-option__dot {
+    background: #066B5A;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-option__icon {
+    color: #5A6E6A;
+    flex-shrink: 0;
+    font-size: 24px;
+    font-variation-settings: "FILL" 0, "wght" 300;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-option__text {
+    color: #181C1B;
+    font-family: "Lexend", var(--pili-font-body);
+    font-size: 16px;
+    line-height: 24px;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap #o_payment_form .d-flex.justify-content-end,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap #payment_availability_report,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap a[href="#payment_availability_report"] {
+    display: none !important;
+}
+
+/* Shipping card */
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-shipping-wrap {
+    margin: 0;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-shipping-card {
+    background: #F7FAF8;
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-shipping-card__head {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-shipping-card__title {
+    color: #181C1B;
+    font-family: "Lexend", var(--pili-font-body);
+    font-size: 20px;
+    line-height: 28px;
+    margin: 0;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-shipping-card__change {
+    color: #066B5A;
+    font-size: 16px;
+    line-height: 24px;
+    text-decoration: none;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-shipping-card__change:hover {
+    text-decoration: underline;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-shipping-card__body {
+    color: #5A6E6A;
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+    gap: 4px;
+    line-height: 24px;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-shipping-card__name {
+    color: #181C1B;
+    margin: 0;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-shipping-card__body p {
+    margin: 0;
+}
+
+/* Sidebar summary card — synced with delivery (refinements + delivery_flow provide base) */
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_total_card {
+    margin-top: 0 !important;
+    position: sticky;
+    top: 72px;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_total_card > .card-body,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_total_card > .card-body.p-lg-4 {
+    padding: 16px !important;
+}
+
+/* Summary items + totals on payment now inherit compact delivery styles from delivery_flow.css */
+
+/* Hide secure badge on payment (same as delivery) */
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-flow-summary__secure,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_cta_navigation_container::after,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap #o_cart_summary::after {
+    display: none !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_cta_navigation_container {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-flow__place-order,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap button[name="o_payment_submit_button"],
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap form[name="o_wsale_confirm_order"] .btn-primary {
+    background: #066B5A !important;
+    border: none !important;
+    border-radius: 20px !important;
+    color: #FFFFFF !important;
+    font-family: "Lexend", var(--pili-font-body) !important;
+    font-size: 16px !important;
+    letter-spacing: 0 !important;
+    min-height: 48px !important;
+    text-transform: none !important;
+    width: 100% !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-flow__place-order:hover:not(:disabled),
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap button[name="o_payment_submit_button"]:hover:not(:disabled) {
+    background: #044A3E !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .pili-payment-flow__place-order:disabled,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap button[name="o_payment_submit_button"]:disabled {
+    background: #CCCFD7 !important;
+    color: #FFFFFF !important;
+    opacity: 1;
+}
+
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_cta_navigation_container .position-relative,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap #address_on_payment .card {
+    display: none !important;
+}
+
+@media (max-width: 991.98px) {
+    body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_mobile_summary {
+        display: block !important;
+    }
+
+    body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap .o_mobile_summary .btn-light[data-bs-toggle="offcanvas"] {
+        display: none !important;
+    }
+}
+
+/* Remove secure payment text + default chrome on confirmation (PILI success uses custom clean layout) */
+body.o_website_sale_checkout.pili-checkout-confirmation-page .pili-flow-summary__secure,
+body.o_website_sale_checkout.pili-checkout-payment-page .pili-flow-summary__secure,
+body.o_website_sale_checkout.pili-checkout-delivery-page .pili-flow-summary__secure {
+    display: none !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-confirmation-page #wrapwrap .o_website_sale_checkout_container,
+body.o_website_sale_checkout.pili-checkout-confirmation-page #order_name,
+body.o_website_sale_checkout.pili-checkout-confirmation-page .alert-success,
+body.o_website_sale_checkout.pili-checkout-confirmation-page .oe_structure {
+    display: none !important;
+}
+
+/* Redo product card in summary for confirmation and all checkout cards: image, qty, price reasonable */
+body.o_website_sale_checkout.pili-checkout-confirmation-page #wrapwrap table.pili-checkout-summary-items,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items,
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items {
+    border-spacing: 0 12px;
+}
+
+body.o_website_sale_checkout.pili-checkout-confirmation-page #wrapwrap table.pili-checkout-summary-items .td-img,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .td-img,
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .td-img {
+    width: 64px;
+}
+
+body.o_website_sale_checkout.pili-checkout-confirmation-page #wrapwrap table.pili-checkout-summary-items .o_cart_product_image,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .o_cart_product_image,
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .o_cart_product_image {
+    height: 64px;
+    width: 64px;
+}
+
+body.o_website_sale_checkout.pili-checkout-confirmation-page #wrapwrap table.pili-checkout-summary-items .td-img img,
+body.o_website_sale_checkout.pili-checkout-confirmation-page #wrapwrap table.pili-checkout-summary-items .td-img .img,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .td-img img,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .td-img .img,
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .td-img img,
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .td-img .img {
+    height: 64px !important;
+    width: 64px !important;
+    border-radius: 6px;
+}
+
+body.o_website_sale_checkout.pili-checkout-confirmation-page #wrapwrap table.pili-checkout-summary-items .td-product_name,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .td-product_name,
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .td-product_name {
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-confirmation-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-name,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-name,
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-name {
+    font-size: 14px;
+    line-height: 18px;
+    -webkit-line-clamp: 1;
+}
+
+body.o_website_sale_checkout.pili-checkout-confirmation-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-variant,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-variant,
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-variant {
+    font-size: 12px;
+    margin-top: 1px;
+}
+
+/* Make qty visible and reasonable, not absolute small */
+body.o_website_sale_checkout.pili-checkout-confirmation-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-qty,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-qty,
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-qty {
+    position: static;
+    display: inline-block;
+    font-size: 12px;
+    color: #5A6E6A;
+    margin-left: 4px;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+/* Price reasonable, right aligned */
+body.o_website_sale_checkout.pili-checkout-confirmation-page #wrapwrap table.pili-checkout-summary-items .td-price,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .td-price,
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .td-price {
+    position: static;
+    margin-left: auto;
+    font-size: 14px;
+    color: #181C1B;
+    white-space: nowrap;
+}
+
+
+
+/* =====================================================================
+   Improved product cards in order summaries (image + qty + price)
+   Applied to delivery, payment, cart summary sidebars
+   Reasonable size, qty inline/pill, clean price, no overlap
+   ===================================================================== */
+body.o_website_sale_checkout #wrapwrap table.o_cart_products_table.pili-checkout-summary-items,
+body.o_website_sale_checkout #wrapwrap table.pili-checkout-summary-items {
+    margin-bottom: 0 !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items tr,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items tr,
+body.o_website_sale_checkout #wrapwrap .o_total_card table.o_cart_products_table tr {
+    border-bottom: 1px solid #E8EBE9;
+}
+
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items tr:last-child,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items tr:last-child,
+body.o_website_sale_checkout #wrapwrap .o_total_card table.o_cart_products_table tr:last-child {
+    border-bottom: none;
+}
+
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .td-img,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .td-img,
+body.o_website_sale_checkout #wrapwrap .o_total_card .td-img {
+    width: 56px !important;
+    padding-right: 12px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .o_cart_product_image,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .o_cart_product_image,
+body.o_website_sale_checkout #wrapwrap .o_total_card .o_cart_product_image {
+    width: 56px !important;
+    height: 56px !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .td-img img,
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .td-img .img,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .td-img img,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .td-img .img,
+body.o_website_sale_checkout #wrapwrap .o_total_card .td-img img,
+body.o_website_sale_checkout #wrapwrap .o_total_card .td-img .img {
+    width: 56px !important;
+    height: 56px !important;
+    border-radius: 6px !important;
+    border: 1px solid #E5E8E6 !important;
+    object-fit: cover;
+}
+
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .td-product_name,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .td-product_name,
+body.o_website_sale_checkout #wrapwrap .o_total_card .td-product_name {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    vertical-align: middle !important;
+}
+
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-name,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-name,
+body.o_website_sale_checkout #wrapwrap .o_total_card .pili-checkout-summary-name {
+    font-size: 13px;
+    line-height: 17px;
+    font-weight: 500;
+    color: #181C1B;
+    display: block;
+}
+
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-variant,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-variant,
+body.o_website_sale_checkout #wrapwrap .o_total_card .pili-checkout-summary-variant {
+    font-size: 11px;
+    color: #5A6E6A;
+    margin-top: 1px;
+    line-height: 14px;
+}
+
+/* Qty as clean inline pill next to name */
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-qty,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .pili-checkout-summary-qty,
+body.o_website_sale_checkout #wrapwrap .o_total_card .pili-checkout-summary-qty {
+    display: inline-block;
+    position: static;
+    font-size: 11px;
+    line-height: 1;
+    color: #5A6E6A;
+    background: #F0F2F0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+/* Price clean and right */
+body.o_website_sale_checkout.pili-checkout-delivery-page #wrapwrap table.pili-checkout-summary-items .td-price,
+body.o_website_sale_checkout.pili-checkout-payment-page #wrapwrap table.pili-checkout-summary-items .td-price,
+body.o_website_sale_checkout #wrapwrap .o_total_card .td-price {
+    font-size: 13px;
+    font-weight: 500;
+    color: #181C1B;
+    white-space: nowrap;
+    vertical-align: middle !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+}

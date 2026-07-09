@@ -1,0 +1,2129 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* care_customer_dashboard
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20251222\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-23 09:53+0000\n"
+"PO-Revision-Date: 2026-02-23 09:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Accounting module is required to show invoices."
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__action_type
+msgid "Action Type"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_care_wizard_form
+msgid "Actions"
+msgstr "Hành động"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__active
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Add"
+msgstr "Thêm"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_coin_wizard__operation__earn
+msgid "Add coins"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_coin_tx__tx_type__adjust
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_coin_wizard__operation__adjust
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__loyalty_point__point_type__adjust
+msgid "Adjust"
+msgstr "Điều chỉnh"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_customer_type__agent
+msgid "Agent / Reseller"
+msgstr "Đại lý / CTV"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_preferred_season__all
+msgid "All season"
+msgstr "Mọi mùa"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "All time"
+msgstr "Toàn thời gian"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_program__care_allow_agent
+msgid "Allow Agent / Reseller"
+msgstr "Cho phép Đại lý / CTV"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_program__care_allow_member
+msgid "Allow Member"
+msgstr "Cho phép Thành viên"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_program__care_allow_retail
+msgid "Allow Retail"
+msgstr "Cho phép Khách lẻ"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_program__care_allow_vip
+msgid "Allow VIP"
+msgstr "Cho phép VIP"
+
+#. module: care_customer_dashboard
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_loyalty_program_form_inherit_care_customer
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_loyalty_program_gift_ewallet_form_inherit_care_customer
+msgid "Allowed Customer Types"
+msgstr "Loại khách được áp dụng"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_tx__amount
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_wizard__amount
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__amount
+msgid "Amount"
+msgstr "Số lượng"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__amount_to_next_tier
+msgid "Amount To Next Tier"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__mailing_mailing__care_template_category__apology
+msgid "Apology"
+msgstr "Xin lỗi"
+
+#. module: care_customer_dashboard
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_redeem_wizard_form
+msgid "Apply"
+msgstr "Áp dụng"
+
+#. module: care_customer_dashboard
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_profile_form
+msgid "Apply Tier"
+msgstr "Áp dụng hạng"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__auto_upgrade
+msgid "Auto Upgrade"
+msgstr "Tự động nâng hạng"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_preferred_season__autumn
+msgid "Autumn"
+msgstr "Mùa thu"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__available_coins
+msgid "Available coins"
+msgstr "Coin khả dụng"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Average deal"
+msgstr "Giá trị TB/giao dịch"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__award_points
+msgid "Award Points"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__award_points_amount
+msgid "Award Points Amount"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__balance_after
+msgid "Balance After"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Benchmarks"
+msgstr "Chỉ số chuẩn"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__birthday_reward_points
+msgid "Birthday Reward Points"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__care_birthday_reward_points
+msgid "Birthday reward points"
+msgstr "Điểm thưởng sinh nhật"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Bronze"
+msgstr "Đồng"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__loyalty_program__program_type__buy_x_get_y
+msgid "Buy X Get Y"
+msgstr "Mua X tặng Y"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "CRM"
+msgstr "CRM"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "CRM opportunities"
+msgstr "Cơ hội CRM"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "CRM, Loyalty overview"
+msgstr "Tổng quan CRM, Loyalty"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_interaction__channel__call
+msgid "Call"
+msgstr "Cuộc gọi"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Call Center"
+msgstr "Tổng đài"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Campaign:"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_care_wizard_form
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_coin_wizard_form
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_event_wizard_form
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_redeem_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_profile_form
+msgid "Care Action"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_behavior_tag
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_behavior_tag
+msgid "Care Behavior Tag"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_birthdate
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_birthdate
+msgid "Care Birthdate"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_churn_risk
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_churn_risk
+msgid "Care Churn Risk"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_pos_order__care_coin_earned
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_sale_order__care_coin_earned
+msgid "Care Coin Earned"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_pos_order__care_coin_redeemed
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_sale_order__care_coin_redeemed
+msgid "Care Coin Redeemed"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.ui.menu,name:care_customer_dashboard.menu_care_customer_root
+msgid "Care Customer"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_care_customer_coin_tx
+msgid "Care Customer Coin Transaction"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_care_customer_coin_wizard
+msgid "Care Customer Coin Wizard"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.actions.client,name:care_customer_dashboard.action_care_customer_dashboard
+msgid "Care Customer Dashboard"
+msgstr "Bảng điều khiển chăm sóc khách hàng"
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_care_customer_event
+msgid "Care Customer Event"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_care_customer_event_wizard
+msgid "Care Customer Event Wizard"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_care_customer_profile
+msgid "Care Customer Profile"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_care_customer_tier
+msgid "Care Customer Tier"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_customer_type
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_customer_type
+msgid "Care Customer Type"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.server,name:care_customer_dashboard.ir_cron_care_customer_birthday_ir_actions_server
+msgid "Care Customer: Birthday promotions"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.server,name:care_customer_dashboard.ir_cron_care_customer_loyalty_snapshot_ir_actions_server
+msgid "Care Customer: Daily loyalty snapshot"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.server,name:care_customer_dashboard.ir_cron_care_customer_first_purchase_ir_actions_server
+msgid "Care Customer: First purchase follow-up"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.server,name:care_customer_dashboard.ir_cron_care_customer_inactive_notify_ir_actions_server
+msgid "Care Customer: Inactive customer notify"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.server,name:care_customer_dashboard.ir_cron_care_customer_post_purchase_ir_actions_server
+msgid "Care Customer: Post-purchase follow-up"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.server,name:care_customer_dashboard.ir_cron_care_customer_reset_points_ir_actions_server
+msgid "Care Customer: Quarterly reset points"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.server,name:care_customer_dashboard.ir_cron_care_customer_return_followup_ir_actions_server
+msgid "Care Customer: Return follow-up"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.server,name:care_customer_dashboard.ir_cron_care_customer_winback_ir_actions_server
+msgid "Care Customer: Win-back activities"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:product.template,name:care_customer_dashboard.product_care_discount_product_template
+msgid "Care Discount"
+msgstr "Giảm giá CSKH"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_sale_order__care_discount_amount
+msgid "Care Discount Amount"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_sale_order_line__care_discount_line
+msgid "Care Discount Line"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_frequent_products
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_frequent_products
+msgid "Care Frequent Products"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_high_frequency
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_high_frequency
+msgid "Care High Frequency"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_high_value
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_high_value
+msgid "Care High Value"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_mailing_mailing__care_is_template
+msgid "Care Is Template"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_last_purchase_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_last_purchase_date
+msgid "Care Last Purchase Date"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_pos_order__care_loyalty_points_earned
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_sale_order__care_loyalty_points_earned
+msgid "Care Loyalty Points Earned"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_pos_order__care_loyalty_points_redeemed
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_sale_order__care_loyalty_points_redeemed
+msgid "Care Loyalty Points Redeemed"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_profile_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_profile_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_sale_order__care_profile_id
+msgid "Care Profile"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_recent_orders_90d
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_recent_orders_90d
+msgid "Care Recent Orders 90D"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_sale_order_line__care_reward_type
+msgid "Care Reward Type"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_segment
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_segment
+msgid "Care Segment"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_mailing_mailing__care_template_category
+msgid "Care Template Category"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_total_orders
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_total_orders
+msgid "Care Total Orders"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__lifetime_spent
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__lifetime_spent
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_total_spent
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_total_spent
+msgid "Care Total Spent"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__channel
+msgid "Channel"
+msgstr "Kênh"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_interaction__channel__chat
+msgid "Chat"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_event__event_group__click
+msgid "Click"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__code
+msgid "Code"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__sale_order_line__care_reward_type__coin
+msgid "Coin"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__coin_balance
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__coin_balance
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_coin_balance
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_coin_balance
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_sale_order__care_coin_balance
+msgid "Coin Balance"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.act_window,name:care_customer_dashboard.action_care_customer_coin_tx
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__coin_tx_ids
+#: model:ir.ui.menu,name:care_customer_dashboard.menu_care_customer_coin_tx
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_profile_form
+msgid "Coin Transactions"
+msgstr "Giao dịch coin"
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/care_customer_redeem_wizard.py:0
+msgid "Coin discount exceeds %s%% of the order."
+msgstr "Giảm coin vượt quá %s%% giá trị đơn hàng."
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/sale_order.py:0
+msgid "Coin discount exceeds %s%% of the order. Max coins: %s"
+msgstr "Giảm coin vượt quá %s%% giá trị đơn hàng. Coin tối đa: %s"
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/sale_order.py:0
+msgid "Coin redemption"
+msgstr "Đổi coin"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Coin transactions"
+msgstr "Giao dịch coin"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__coin_to_use
+msgid "Coins to use"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__company_id
+msgid "Company"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Conditions"
+msgstr "Điều kiện"
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_care_wizard_form
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_coin_wizard_form
+msgid "Confirm"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/mailing_mailing.py:0
+msgid "Copy of %s"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__loyalty_program__program_type__coupons
+msgid "Coupons"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__create_activity
+msgid "Create Activity"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__create_interaction
+msgid "Create Interaction"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model,website_form_label:care_customer_dashboard.model_res_partner
+msgid "Create a Customer"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__create_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_tx__create_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_wizard__create_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__create_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event_wizard__create_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__create_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__create_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__create_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__create_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__create_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__create_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_tx__create_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_wizard__create_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__create_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event_wizard__create_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__create_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__create_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__create_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__create_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__create_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__currency_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__currency_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__currency_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__care_coin_redeem_rate
+msgid "Currency per coin"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__care_coin_earn_rate
+msgid "Currency per coin earned"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__care_point_redeem_rate
+msgid "Currency per point"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Customer"
+msgstr "Khách hàng"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: code:addons/care_customer_dashboard/static/src/pos/care_pos.xml:0
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.pos_order_view_form_inherit_care_customer
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.res_config_settings_view_form_inherit_care_customer
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.res_partner_view_form_inherit_care_customer
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.sale_order_view_form_inherit_care_customer
+msgid "Customer Care"
+msgstr "Chăm sóc khách hàng"
+
+#. module: care_customer_dashboard
+#: model:res.groups,name:care_customer_dashboard.group_care_customer_admin
+msgid "Customer Care / Admin"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:res.groups,name:care_customer_dashboard.group_care_customer_pos
+msgid "Customer Care / POS"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:res.groups,name:care_customer_dashboard.group_care_customer_sales
+msgid "Customer Care / Sales"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_care_wizard_form
+msgid "Customer Care Action"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_care_customer_care_wizard
+msgid "Customer Care Action Wizard"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_care_customer_interaction
+msgid "Customer Interaction"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.act_window,name:care_customer_dashboard.action_care_customer_interactions
+#: model:ir.ui.menu,name:care_customer_dashboard.menu_care_customer_interactions
+msgid "Customer Interactions"
+msgstr "Tương tác khách hàng"
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_care_customer_loyalty_snapshot
+msgid "Customer Loyalty Snapshot"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.act_window,name:care_customer_dashboard.action_care_customer_profiles
+#: model:ir.ui.menu,name:care_customer_dashboard.menu_care_customer_profiles
+msgid "Customer Profiles"
+msgstr "Hồ sơ khách hàng"
+
+#. module: care_customer_dashboard
+#: model:ir.actions.act_window,name:care_customer_dashboard.action_care_customer_tiers
+msgid "Customer Tiers"
+msgstr "Hạng khách hàng"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Customer interactions"
+msgstr "Tương tác khách hàng"
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/care_customer_redeem_wizard.py:0
+msgid "Customer profile not found."
+msgstr "Không tìm thấy hồ sơ khách hàng."
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/sale_order.py:0
+msgid ""
+"Customer type '%(customer_type)s' is not eligible for these loyalty "
+"programs: %(programs)s"
+msgstr "Loại khách '%(customer_type)s' không đủ điều kiện cho các chương trình loyalty: %(programs)s"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Customers"
+msgstr "Khách hàng"
+
+#. module: care_customer_dashboard
+#: model:ir.ui.menu,name:care_customer_dashboard.menu_care_customer_dashboard
+msgid "Dashboard"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__date
+msgid "Date"
+msgstr "Ngày"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__default_discount_pct
+msgid "Default Discount (%)"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__amount_discount
+msgid "Discount amount (order curr)"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_tx__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_wizard__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event_wizard__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_program__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_mailing_mailing__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_pos_order__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_sale_order__display_name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_sale_order_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Due date"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__loyalty_program__program_type__ewallet
+msgid "E-Wallet"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_coin_tx__tx_type__earn
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__loyalty_point__point_type__earn
+msgid "Earn"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_interaction__channel__email
+msgid "Email"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/mailing_mailing.py:0
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Email Marketing"
+msgstr "Email Marketing"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "English"
+msgstr "Tiếng Anh"
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/care_customer_redeem_wizard.py:0
+msgid "Enter coins to use."
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__mailing_mailing__care_template_category__event
+msgid "Event"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__event_group
+msgid "Event Group"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event_wizard__json_payload
+msgid "Event JSON"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__event_time
+msgid "Event Time"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__event_type
+msgid "Event Type"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__loyalty_point__point_type__expire
+msgid "Expire"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Finance"
+msgstr "Tài chính"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__care_first_purchase_followup_days
+msgid "First purchase follow-up window (days)"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_care_wizard__action_type__followup
+msgid "Follow-up"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__mailing_mailing__care_template_category__general
+msgid "General"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__loyalty_program__program_type__gift_card
+msgid "Gift Card"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Gold"
+msgstr "Vàng"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_config_settings__care_points_base_mode__margin
+msgid "Gross Margin"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_tx__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_wizard__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event_wizard__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_program__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_mailing_mailing__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_pos_order__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_sale_order__id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_sale_order_line__id
+msgid "ID"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_interaction__channel__store
+msgid "In-store"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_behavior_tag__inactive
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_segment__inactive
+msgid "Inactive customer"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__care_inactive_days
+msgid "Inactive customer days"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_event__event_group__intent
+msgid "Intent"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__interaction_ids
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__interaction_ids
+msgid "Interaction"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.res_partner_view_form_inherit_care_customer
+msgid "Interactions"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_event__event_group__interest
+msgid "Interest"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__interest_score
+msgid "Interest Score"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Invoice"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Invoicing"
+msgstr "Hóa đơn"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Last 12 months"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Last 20"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__last_purchase_date
+msgid "Last Purchase Date"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__write_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_tx__write_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_wizard__write_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__write_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event_wizard__write_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__write_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__write_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__write_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__write_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__write_uid
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__write_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_tx__write_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_wizard__write_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__write_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event_wizard__write_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__write_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__write_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__write_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__write_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__write_date
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__last_upgrade_date
+msgid "Last Upgrade Date"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Last update"
+msgstr "Cập nhật gần nhất"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Leads"
+msgstr "Khách tiềm năng"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Leads & Pipeline"
+msgstr "Leads & Pipeline"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Leads by campaign"
+msgstr "Leads theo chiến dịch"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Leads by medium"
+msgstr "Leads theo kênh"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Leads by owner"
+msgstr "Leads theo phụ trách"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Leads by source"
+msgstr "Leads theo nguồn"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Loading..."
+msgstr "Đang tải..."
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Log interaction"
+msgstr "Ghi nhận tương tác"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_behavior_tag__loyal
+msgid "Loyal customer"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__loyalty_program__program_type__loyalty
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__mailing_mailing__care_template_category__loyalty
+msgid "Loyalty"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Loyalty & Discounts"
+msgstr "Loyalty & Giảm giá"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__loyalty_snapshot_ids
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_profile_form
+msgid "Loyalty History"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_loyalty_point
+msgid "Loyalty Point Ledger"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.act_window,name:care_customer_dashboard.action_loyalty_points
+#: model:ir.ui.menu,name:care_customer_dashboard.menu_care_customer_loyalty_points
+msgid "Loyalty Points"
+msgstr "Điểm tích lũy"
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_loyalty_program
+msgid "Loyalty Program"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.act_window,name:care_customer_dashboard.action_care_customer_snapshots
+#: model:ir.ui.menu,name:care_customer_dashboard.menu_care_customer_snapshots
+msgid "Loyalty Snapshots"
+msgstr "Ảnh chụp loyalty"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__point_tx_ids
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_profile_form
+msgid "Loyalty Transactions"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Manage tiers"
+msgstr "Quản lý hạng"
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_mailing_mailing
+msgid "Mass Mailing"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__care_coin_max_percent
+msgid "Max coin discount (%)"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__max_coins
+msgid "Max coins allowed"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__max_percent
+msgid "Max percent of order"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_customer_type__member
+msgid "Member"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.ui.menu,name:care_customer_dashboard.menu_care_customer_tiers
+msgid "Membership Tiers"
+msgstr "Hạng thành viên"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__meta_json
+msgid "Meta Json"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__min_points
+msgid "Min Points"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__min_spend
+msgid "Min Spend"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Monthly goal"
+msgstr "Mục tiêu tháng"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__name
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_interaction__outcome__negative
+msgid "Negative"
+msgstr "Tiêu cực"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_interaction__outcome__neutral
+msgid "Neutral"
+msgstr "Trung lập"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_behavior_tag__new
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_segment__new
+msgid "New customer"
+msgstr "Khách mới"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__next_action_date
+msgid "Next Action Date"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__loyalty_program__program_type__next_order_coupons
+msgid "Next Order Coupon"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__next_tier_id
+msgid "Next Tier"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No coin transactions found."
+msgstr "Không có giao dịch coin."
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No customer profiles yet."
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No data found."
+msgstr "Không có dữ liệu."
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No interactions found."
+msgstr "Không có tương tác."
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No invoices found."
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No loyalty programs found."
+msgstr "Không tìm thấy chương trình loyalty."
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No opportunities found."
+msgstr "Không tìm thấy cơ hội."
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No point transactions found."
+msgstr "Không có giao dịch điểm."
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No recent orders found."
+msgstr "Không có đơn hàng gần đây."
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No revenue data yet."
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No templates found."
+msgstr "Không tìm thấy mẫu."
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No tracking events yet."
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/care_customer_redeem_wizard.py:0
+#: code:addons/care_customer_dashboard/models/sale_order.py:0
+msgid "Not enough coin balance."
+msgstr "Không đủ số dư coin."
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/sale_order.py:0
+msgid "Not enough loyalty points."
+msgstr "Không đủ điểm tích lũy."
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__note
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_tx__note
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_wizard__note
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__note
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__note
+msgid "Note"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__mailing_mailing__care_template_category__notification
+msgid "Notification"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Open"
+msgstr "Mở"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Open app"
+msgstr "Mở ứng dụng"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_wizard__operation
+msgid "Operation"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__order_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__order_id
+msgid "Order"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/sale_order.py:0
+msgid "Order %s"
+msgstr "Đơn hàng %s"
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/care_customer_redeem_wizard.py:0
+msgid "Order not found."
+msgstr "Không tìm thấy đơn hàng."
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Origin:"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_event__event_group__other
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_interaction__channel__other
+msgid "Other"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__outcome
+msgid "Outcome"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Overdue"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Overview"
+msgstr "Tổng quan"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Owner:"
+msgstr "Người phụ trách:"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "POS"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Paid"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__partner_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_tx__partner_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__partner_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event_wizard__partner_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__partner_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__partner_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__partner_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__partner_id
+msgid "Partner"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Platinum"
+msgstr "Bạch kim"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__point_multiplier
+msgid "Point Multiplier"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__point_type
+msgid "Point Type"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__care_points_base_mode
+msgid "Point base mode"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_pos_order
+msgid "Point of Sale Orders"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Point transactions"
+msgstr "Giao dịch điểm"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__points
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__points
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_points
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_points
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__sale_order_line__care_reward_type__points
+msgid "Points"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__points_to_next_tier
+msgid "Points To Next Tier"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__care_points_per_currency
+msgid "Points per currency"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/sale_order.py:0
+msgid "Points redemption"
+msgstr "Đổi điểm"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__pos_order_id
+msgid "Pos Order"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_interaction__outcome__positive
+msgid "Positive"
+msgstr "Tích cực"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__care_post_purchase_days
+msgid "Post-purchase follow-up days"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_preferred_category_ids
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_preferred_category_ids
+msgid "Preferred categories"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_preferred_color
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_preferred_color
+msgid "Preferred colors"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_preferred_size
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_preferred_size
+msgid "Preferred size"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__product_id
+msgid "Product"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__mailing_mailing__care_template_category__product_intro
+msgid "Product intro"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__profile_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_tx__profile_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_wizard__profile_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__profile_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event_wizard__profile_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__profile_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__profile_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_point__profile_id
+msgid "Profile"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_loyalty_program__program_type
+msgid "Program Type"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__loyalty_program__program_type__promo_code
+msgid "Promo Code"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__mailing_mailing__care_template_category__promo_code
+msgid "Promo code"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__loyalty_program__program_type__promotion
+msgid "Promotion"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_event__event_group__purchase
+msgid "Purchase"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__raw_payload
+msgid "Raw Payload"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Recent Tracking Events"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Recent invoices"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Recent orders"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__loyalty_point__point_type__redeem
+msgid "Redeem"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.actions.act_window,name:care_customer_dashboard.action_care_redeem_wizard
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.sale_order_view_form_inherit_care_customer
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_redeem_wizard_form
+msgid "Redeem Coins"
+msgstr "Đổi coin"
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_care_customer_redeem_wizard
+msgid "Redeem Customer Coins"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/sale_order.py:0
+msgid "Redeem on order %s"
+msgstr "Đổi thưởng trên đơn %s"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__referrer
+msgid "Referrer"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Refresh"
+msgstr "Làm mới"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_customer_type__retail
+msgid "Retail"
+msgstr "Khách lẻ"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__care_return_followup_days
+msgid "Return follow-up lookback (days)"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_segment__returning
+msgid "Returning customer"
+msgstr "Khách quay lại"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_config_settings__care_points_base_mode__revenue
+msgid "Revenue"
+msgstr "Doanh thu"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Revenue by month"
+msgstr "Doanh thu theo tháng"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Last 12 months"
+msgstr "12 tháng qua"
+
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Revenue by segment"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Rewards"
+msgstr "Phần thưởng"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Sale"
+msgstr "Đơn bán"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Sales"
+msgstr "Bán hàng"
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__schedule_date
+msgid "Schedule Date"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Search templates..."
+msgstr "Tìm mẫu..."
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Search..."
+msgstr "Tìm kiếm..."
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_preferred_season
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_preferred_season
+msgid "Season preference"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Segment"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_event_wizard_form
+msgid "Send"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Send JSON"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_tier__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__session_id
+msgid "Session"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Silver"
+msgstr "Bạc"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__snapshot_date
+msgid "Snapshot Date"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__source
+msgid "Source"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_coin_tx__tx_type__spend
+msgid "Spend"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_preferred_season__spring
+msgid "Spring"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "State:"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__summary
+msgid "Summary"
+msgstr "Tóm tắt"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_preferred_season__summer
+msgid "Summer"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Target $"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/mailing_mailing.py:0
+msgid "Template"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-python
+#: code:addons/care_customer_dashboard/models/mailing_mailing.py:0
+msgid "Template not found."
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Templates"
+msgstr "Mẫu"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_care_wizard__action_type__thankyou
+msgid "Thank you"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Them du lieu mau"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_care_wizard__tier_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_loyalty_snapshot__tier_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__tier_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_partner__care_tier_id
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_users__care_tier_id
+msgid "Tier"
+msgstr "Hạng"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Time"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Tip: add \"email\" in JSON or use the email field above."
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Tiếng Việt"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Top 6"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Top customers by revenue"
+msgstr "Top khách theo doanh thu"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Top deals"
+msgstr "Giao dịch nổi bật"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Total"
+msgstr "Tổng tiền"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Total customers"
+msgstr "Tổng khách hàng"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Total deals"
+msgstr "Tổng giao dịch"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Total due"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Total invoice value"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Total points"
+msgstr "Tổng điểm"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Total templates"
+msgstr "Tổng mẫu"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.actions.act_window,name:care_customer_dashboard.action_care_customer_events
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_event_wizard_form
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_profile_form
+msgid "Tracking Customer"
+msgstr "Theo dõi khách hàng"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_profile__event_ids
+msgid "Tracking Events"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_coin_tx__tx_type
+msgid "Tx Type"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Type"
+msgstr "Loại"
+
+#. module: care_customer_dashboard
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_profile_form
+msgid "Update Coins"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_coin_wizard_form
+msgid "Update coins"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Updated 30 days"
+msgstr "Cập nhật 30 ngày"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_care_wizard__action_type__upsell
+msgid "Upsell"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_event__url
+msgid "Url"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/pos/care_pos.xml:0
+msgid "Use Coins"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_coin_wizard__operation__spend
+msgid "Use coins"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Use template"
+msgstr "Dùng mẫu"
+
+#. module: care_customer_dashboard
+#: model:ir.model,name:care_customer_dashboard.model_res_users
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_interaction__user_id
+msgid "User"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_customer_type__vip
+msgid "VIP"
+msgstr "VIP"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_segment__vip
+msgid "VIP customer"
+msgstr "Khách VIP"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__coin_value_company
+msgid "Value per coin (company curr)"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_care_customer_redeem_wizard__coin_value_order
+msgid "Value per coin (order curr)"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_event__event_group__view
+msgid "View"
+msgstr "Xem"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Win rate"
+msgstr "Tỷ lệ thắng"
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__care_customer_care_wizard__action_type__winback
+msgid "Win-back"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields,field_description:care_customer_dashboard.field_res_config_settings__care_winback_days
+msgid "Win-back inactivity days"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_preferred_season__winter
+msgid "Winter"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "With campaign"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_preferred_size__xl
+msgid "XL"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_preferred_size__xs
+msgid "XS"
+msgstr ""
+
+#. module: care_customer_dashboard
+#: model:ir.model.fields.selection,name:care_customer_dashboard.selection__res_partner__care_preferred_size__xxl
+msgid "XXL"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Xoa du lieu mau"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "customer@email.com"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+#: model_terms:ir.ui.view,arch_db:care_customer_dashboard.view_care_customer_event_wizard_form
+msgid ""
+"{\"event\":\"product_click\",\"event_group\":\"interest\",\"product_id\":1,\"url\":\"/product/sku-1\"}"
+msgstr ""
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Customer directory"
+msgstr "Danh sách khách hàng"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Purchases"
+msgstr "Số lần mua"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No customers found."
+msgstr "Chưa có khách hàng."
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Customers by type"
+msgstr "Khách hàng theo loại"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Purchase share"
+msgstr "Tỷ trọng mua hàng"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Top customers by purchases"
+msgstr "Top khách theo số lần mua"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "Top 8"
+msgstr "Top 8"
+
+#. module: care_customer_dashboard
+#. odoo-javascript
+#: code:addons/care_customer_dashboard/static/src/components/care_customer_dashboard/care_customer_dashboard.xml:0
+msgid "No chart data."
+msgstr "Chưa có dữ liệu biểu đồ."

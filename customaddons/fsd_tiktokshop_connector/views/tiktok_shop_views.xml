@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tiktok_shop_list" model="ir.ui.view">
+        <field name="name">tiktok.shop.list</field>
+        <field name="model">tiktok.shop</field>
+        <field name="arch" type="xml">
+            <list string="TikTok Shops">
+                <field name="name"/>
+                <field name="config_id"/>
+                <field name="shop_id"/>
+                <field name="seller_name"/>
+                <field name="region"/>
+                <field name="state"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tiktok_shop_form" model="ir.ui.view">
+        <field name="name">tiktok.shop.form</field>
+        <field name="model">tiktok.shop</field>
+        <field name="arch" type="xml">
+            <form string="TikTok Shop">
+                <header>
+                    <button name="action_sync_categories" string="Sync Categories" type="object"/>
+                    <button name="action_sync_category_attributes" string="Sync Category Attributes" type="object"/>
+                    <button name="action_sync_category_rules" string="Sync Category Rules" type="object"/>
+                    <button name="action_sync_warehouses" string="Sync Warehouses" type="object"/>
+                    <button name="action_import_products" string="Import Products" type="object" class="oe_highlight"/>
+                    <button name="action_sync_orders_now" string="Sync Orders Now" type="object"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_product_bindings" type="object" class="oe_stat_button" icon="fa-link">
+                            <field name="product_binding_count" string="Product Bindings" widget="statinfo"/>
+                        </button>
+                        <button name="action_view_import_batches" type="object" class="oe_stat_button" icon="fa-download">
+                            <field name="import_batch_count" string="Import Batches" widget="statinfo"/>
+                        </button>
+                        <button name="action_view_need_mapping_lines" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="need_mapping_line_count" string="Need Mapping" widget="statinfo"/>
+                        </button>
+                        <button name="action_view_order_bindings" type="object" class="oe_stat_button" icon="fa-shopping-cart">
+                            <field name="order_binding_count" string="Orders" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="config_id"/>
+                            <field name="company_id"/>
+                            <field name="state"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="shop_id" readonly="1"/>
+                            <field name="shop_cipher" readonly="1"/>
+                            <field name="seller_name"/>
+                            <field name="region"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="access_token" password="True" groups="base.group_system"/>
+                        <field name="refresh_token" password="True" groups="base.group_system"/>
+                    </group>
+                    <group>
+                        <field name="access_token_expire_at"/>
+                        <field name="refresh_token_expire_at"/>
+                        <field name="token_last_refreshed_at"/>
+                    </group>
+                    <notebook>
+                        <page string="Categories">
+                            <field name="category_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="tiktok_category_id"/>
+                                    <field name="parent_id"/>
+                                    <field name="is_leaf"/>
+                                    <field name="is_available"/>
+                                    <field name="last_attribute_sync_at"/>
+                                    <field name="last_rule_sync_at"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Category Attributes">
+                            <field name="attribute_ids" readonly="1">
+                                <list>
+                                    <field name="category_id"/>
+                                    <field name="name"/>
+                                    <field name="tiktok_attribute_id"/>
+                                    <field name="required"/>
+                                    <field name="attribute_scope"/>
+                                    <field name="input_type"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Category Rules">
+                            <field name="category_rule_ids" readonly="1">
+                                <list>
+                                    <field name="category_id"/>
+                                    <field name="requires_brand"/>
+                                    <field name="requires_package_weight"/>
+                                    <field name="requires_package_dimension"/>
+                                    <field name="requires_certification"/>
+                                    <field name="requires_size_chart"/>
+                                    <field name="last_sync_at"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Warehouses">
+                            <field name="warehouse_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="tiktok_warehouse_id"/>
+                                    <field name="warehouse_type"/>
+                                    <field name="region"/>
+                                    <field name="odoo_warehouse_id"/>
+                                    <field name="odoo_location_id"/>
+                                    <field name="active"/>
+                                    <field name="last_sync_at"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Logs">
+                            <field name="api_log_ids" readonly="1">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="name"/>
+                                    <field name="endpoint"/>
+                                    <field name="method"/>
+                                    <field name="status_code"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Import Batches">
+                            <field name="import_batch_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="state"/>
+                                    <field name="total_products"/>
+                                    <field name="created_bindings"/>
+                                    <field name="updated_bindings"/>
+                                    <field name="matched_skus"/>
+                                    <field name="unmatched_skus"/>
+                                    <field name="error_count"/>
+                                    <field name="started_at"/>
+                                    <field name="finished_at"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Import Lines">
+                            <field name="import_line_ids" readonly="1">
+                                <list>
+                                    <field name="tiktok_product_id"/>
+                                    <field name="tiktok_title"/>
+                                    <field name="tiktok_sku_id"/>
+                                    <field name="seller_sku"/>
+                                    <field name="matched_product_id"/>
+                                    <field name="match_method"/>
+                                    <field name="state"/>
+                                    <field name="error"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Order Sync">
+                            <group>
+                                <group>
+                                    <field name="order_sync_enabled"/>
+                                    <field name="order_sync_from_date"/>
+                                    <field name="last_order_sync_at" readonly="1"/>
+                                    <field name="last_order_cursor" readonly="1"/>
+                                    <field name="order_sync_batch_size"/>
+                                    <field name="order_sync_status_filter"/>
+                                </group>
+                                <group>
+                                    <field name="default_order_warehouse_id"/>
+                                    <field name="default_customer_id"/>
+                                    <field name="create_customer_from_tiktok_order"/>
+                                    <field name="auto_confirm_sale_order"/>
+                                    <field name="auto_create_invoice"/>
+                                    <field name="auto_create_delivery"/>
+                                    <field name="order_import_tax_policy"/>
+                                    <field name="order_import_discount_product_id"/>
+                                    <field name="order_import_shipping_product_id"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Orders">
+                            <field name="order_binding_ids" readonly="1">
+                                <list>
+                                    <field name="tiktok_order_id"/>
+                                    <field name="sale_order_id"/>
+                                    <field name="tiktok_order_status"/>
+                                    <field name="state"/>
+                                    <field name="sync_status"/>
+                                    <field name="amount_total"/>
+                                    <field name="currency"/>
+                                    <field name="last_sync_at"/>
+                                    <field name="last_error_message"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tiktok_shop" model="ir.actions.act_window">
+        <field name="name">Shops</field>
+        <field name="res_model">tiktok.shop</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

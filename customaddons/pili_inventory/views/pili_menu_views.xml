@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="inventory_custom_dashboard_client_action" model="ir.actions.client">
+            <field name="name">Inventory Dashboard</field>
+            <field name="tag">inventory_custom.dashboard</field>
+    </record>
+
+    <menuitem
+        id="menu_inventory_overview"
+        name="Overview"
+        parent="stock.stock_picking_type_menu"
+        action="stock.stock_picking_type_action"
+        sequence="40"
+    />
+
+    <menuitem
+        id="menu_inventory_control"
+        name="Inventory Dashboard"
+        parent="stock.stock_picking_type_menu"
+        action="inventory_custom_dashboard_client_action"
+        sequence="50"
+    />
+
+    <menuitem id="menu_hubs_operation_group"
+              name="Warehouse ⇌ Hub"
+              parent="stock.menu_stock_warehouse_mgmt"
+              sequence="2"/>
+
+    <menuitem
+        id="it_from_main_inventory"
+        name="Transfer to hub"
+        parent="menu_hubs_operation_group"
+        action="pili_inventory.it_from_main_inventory_action_server"
+        groups="stockaccount_group,stockoperator_group,stock.group_stock_user"
+        sequence="40"
+    />
+
+    <menuitem
+        id="rcpt_from_main_inventory"
+        name="Receipt from hub"
+        parent="menu_hubs_operation_group"
+        action="pili_inventory.rcpt_from_main_inventory_action_server"
+        groups="stockkeeper_group,stock.group_stock_user"
+        sequence="50"
+    />
+
+    <record id="stock.action_view_inventory_tree" model="ir.actions.server">
+            <field name="group_ids" eval="[(4, ref('stockkeeper_group'))]"/>
+    </record>
+
+    <record id="stock.in_picking" model="ir.ui.menu">
+            <field name="group_ids" eval="[(4, ref('stockkeeper_group'))]"/>
+    </record>
+
+     <record id="stock.menu_warehouse_report" model="ir.ui.menu">
+            <field name="group_ids" eval="[(4, ref('stockkeeper_group'))]"/>
+     </record>
+
+    <record id="stock.action_view_quants" model="ir.actions.server">
+            <field name="group_ids" eval="[(4, ref('stockkeeper_group'))]"/>
+    </record>
+
+    <record id="stock.menu_stock_config_settings" model="ir.ui.menu">
+            <field name="group_ids" eval="[(4, ref('stockkeeper_group'))]"/>
+    </record>
+
+    <record id="stock.menu_product_in_config_stock" model="ir.ui.menu">
+        <field name="group_ids" eval="[(4, ref('stockkeeper_group'))]"/>
+    </record>
+
+    <record id="stock.menu_warehouse_config" model="ir.ui.menu">
+        <field name="group_ids" eval="[(4, ref('stockkeeper_group'))]"/>
+    </record>
+
+    <record id="stock.out_picking" model="ir.ui.menu">
+            <field name="group_ids" eval="[(4, ref('stockaccount_group')), (4, ref('stockoperator_group'))]"/>
+    </record>
+
+    <record id="stock.menu_stock_root" model="ir.ui.menu">
+            <field name="group_ids" eval="[(4, ref('stockkeeper_group'))]"/>
+    </record>
+
+</odoo>

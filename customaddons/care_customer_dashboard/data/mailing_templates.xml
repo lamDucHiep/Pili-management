@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="care_mailing_template_event" model="mailing.mailing">
+        <field name="name">Event Invitation</field>
+        <field name="subject">You're invited: Spring Launch Event</field>
+        <field name="mailing_type">mail</field>
+        <field name="care_is_template">True</field>
+        <field name="care_template_category">event</field>
+        <field name="body_html"><![CDATA[
+            <div style="font-family:Arial,sans-serif;line-height:1.6;color:#1b1f2a;">
+                <h2 style="margin:0 0 12px;">Spring Launch Event</h2>
+                <p>Join us for an exclusive preview of our new collection.</p>
+                <p><strong>Date:</strong> March 20, 2026<br/>
+                   <strong>Time:</strong> 6:30 PM<br/>
+                   <strong>Location:</strong> Pili Boutique, District 1</p>
+                <p style="margin:20px 0;">
+                    <a href="https://example.com/rsvp" style="background:#5271ff;color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;">RSVP now</a>
+                </p>
+                <p>We look forward to seeing you.</p>
+            </div>
+        ]]></field>
+    </record>
+
+    <record id="care_mailing_template_loyalty" model="mailing.mailing">
+        <field name="name">Loyalty Update</field>
+        <field name="subject">Your loyalty balance is ready to use</field>
+        <field name="mailing_type">mail</field>
+        <field name="care_is_template">True</field>
+        <field name="care_template_category">loyalty</field>
+        <field name="body_html"><![CDATA[
+            <div style="font-family:Arial,sans-serif;line-height:1.6;color:#1b1f2a;">
+                <h2 style="margin:0 0 12px;">Thank you for being with Pili</h2>
+                <p>Your loyalty coins are waiting for you. Redeem them for a discount on your next order.</p>
+                <ul>
+                    <li>Available coins: <strong>{{ object.care_coin_balance or 0 }}</strong></li>
+                    <li>Reward value: <strong>1 coin = 100 VND</strong></li>
+                </ul>
+                <p style="margin:20px 0;">
+                    <a href="https://example.com/shop" style="background:#28c76f;color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;">Redeem now</a>
+                </p>
+            </div>
+        ]]></field>
+    </record>
+
+    <record id="care_mailing_template_promo_code" model="mailing.mailing">
+        <field name="name">Promo Code</field>
+        <field name="subject">Here is your special code: PILI10</field>
+        <field name="mailing_type">mail</field>
+        <field name="care_is_template">True</field>
+        <field name="care_template_category">promo_code</field>
+        <field name="body_html"><![CDATA[
+            <div style="font-family:Arial,sans-serif;line-height:1.6;color:#1b1f2a;">
+                <h2 style="margin:0 0 12px;">Your exclusive discount</h2>
+                <p>Use the code below at checkout for 10% off your next purchase.</p>
+                <div style="background:#f6f7fb;border:1px dashed #5271ff;padding:12px 16px;border-radius:8px;font-size:20px;font-weight:700;letter-spacing:1px;">
+                    PILI10
+                </div>
+                <p style="margin:20px 0;">
+                    <a href="https://example.com/shop" style="background:#5271ff;color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;">Shop now</a>
+                </p>
+            </div>
+        ]]></field>
+    </record>
+
+    <record id="care_mailing_template_product_intro" model="mailing.mailing">
+        <field name="name">Product Introduction</field>
+        <field name="subject">Meet the new Linen Collection</field>
+        <field name="mailing_type">mail</field>
+        <field name="care_is_template">True</field>
+        <field name="care_template_category">product_intro</field>
+        <field name="body_html"><![CDATA[
+            <div style="font-family:Arial,sans-serif;line-height:1.6;color:#1b1f2a;">
+                <h2 style="margin:0 0 12px;">Introducing the Linen Collection</h2>
+                <p>Breathe easy this season with lightweight linen essentials.</p>
+                <ul>
+                    <li>Soft neutral palette</li>
+                    <li>Breathable fabric for warm days</li>
+                    <li>Limited edition styles</li>
+                </ul>
+                <p style="margin:20px 0;">
+                    <a href="https://example.com/linen" style="background:#ff9f43;color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;">Explore the collection</a>
+                </p>
+            </div>
+        ]]></field>
+    </record>
+
+    <record id="care_mailing_template_apology" model="mailing.mailing">
+        <field name="name">Apology Message</field>
+        <field name="subject">We're sorry about your recent experience</field>
+        <field name="mailing_type">mail</field>
+        <field name="care_is_template">True</field>
+        <field name="care_template_category">apology</field>
+        <field name="body_html"><![CDATA[
+            <div style="font-family:Arial,sans-serif;line-height:1.6;color:#1b1f2a;">
+                <h2 style="margin:0 0 12px;">We apologize</h2>
+                <p>We are sorry that we did not meet your expectations. Your feedback helps us improve.</p>
+                <p>Our team is already reviewing the issue and will follow up shortly.</p>
+                <p style="margin:20px 0;">
+                    <a href="https://example.com/support" style="background:#ea5455;color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;">Contact support</a>
+                </p>
+            </div>
+        ]]></field>
+    </record>
+
+    <record id="care_mailing_template_notification" model="mailing.mailing">
+        <field name="name">Notification Update</field>
+        <field name="subject">Important update about your order</field>
+        <field name="mailing_type">mail</field>
+        <field name="care_is_template">True</field>
+        <field name="care_template_category">notification</field>
+        <field name="body_html"><![CDATA[
+            <div style="font-family:Arial,sans-serif;line-height:1.6;color:#1b1f2a;">
+                <h2 style="margin:0 0 12px;">Order update</h2>
+                <p>Your order status has changed. You can track the latest progress below.</p>
+                <p><strong>Order:</strong> {{ object.name or "SO000" }}<br/>
+                   <strong>Status:</strong> {{ object.state or "processing" }}</p>
+                <p style="margin:20px 0;">
+                    <a href="https://example.com/account" style="background:#00cfe8;color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;">View order</a>
+                </p>
+            </div>
+        ]]></field>
+    </record>
+</odoo>

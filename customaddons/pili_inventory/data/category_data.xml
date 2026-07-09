@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="pc_AONU" model="product.category">
+            <field name="name">ÁO NỮ</field>
+            <field name="pili_category_code">AONU</field>
+        </record>
+
+        <record id="pc_QUANNU" model="product.category">
+            <field name="name">QUẦN NỮ</field>
+            <field name="pili_category_code">QUANNU</field>
+        </record>
+
+        <record id="pc_KHAC" model="product.category">
+            <field name="name">KHÁC</field>
+            <field name="pili_category_code">KHAC</field>
+        </record>
+
+        <record id="pc_PASSION" model="product.category">
+            <field name="name">PASSION 002</field>
+            <field name="pili_category_code">PASSION</field>
+        </record>
+
+        <record id="pc_PHUKIEN" model="product.category">
+            <field name="name">PHỤ KIỆN</field>
+            <field name="pili_category_code">PHUKIEN</field>
+        </record>
+
+        <record id="pc_AONAM" model="product.category">
+            <field name="name">ÁO NAM</field>
+            <field name="pili_category_code">AONAM</field>
+        </record>
+
+        <record id="pc_QUANNAM" model="product.category">
+            <field name="name">QUẦN NAM</field>
+            <field name="pili_category_code">QUANNAM</field>
+        </record>
+
+        <record id="pc_COSMETIC" model="product.category">
+            <field name="name">COSMETIC</field>
+            <field name="pili_category_code">COSMETIC</field>
+        </record>
+
+        <record id="pc_LIMITED" model="product.category">
+            <field name="name">LIMITED</field>
+            <field name="pili_category_code">LMT</field>
+        </record>
+
+        <record id="pc_SMARTMAR" model="product.category">
+            <field name="name">SMART MARKETING</field>
+            <field name="pili_category_code">SMARTMAR</field>
+        </record>
+
+        <record id="pc_THETHAO" model="product.category">
+            <field name="name">PHỤ KIỆN THỂ THAO</field>
+            <field name="pili_category_code">THETHAO</field>
+        </record>
+
+        <record id="pc_NOIBO" model="product.category">
+            <field name="name">NỘI BỘ</field>
+            <field name="pili_category_code">NOIBO</field>
+        </record>
+
+        <record id="pc_SO" model="product.category">
+            <field name="name">SOCKS</field>
+            <field name="pili_category_code">SO</field>
+        </record>
+
+    </data>
+</odoo>

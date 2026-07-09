@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pili_delivery_address_card" inherit_id="website_sale.address_card" name="PILI Delivery Address Card" priority="55">
+        <xpath expr="//div[@name='address_card']" position="replace">
+            <t t-set="show_removal" t-value="can_be_edited and not selected and not is_user_address"/>
+            <t t-set="pili_address_complete"
+               t-value="'district_id' in contact._fields and contact._is_website_delivery_address_complete()"/>
+            <div name="address_card"
+                 t-attf-class="card o_address_card pili-address-card position-relative h-100 #{
+                     selected and 'bg-400 border border-primary'
+                 } #{
+                     not pili_address_complete and 'pili-address-card--incomplete'
+                 }"
+                 t-att-data-address-type="address_type"
+                 t-att-data-partner-id="contact.id"
+                 t-att-data-address-complete="'true' if pili_address_complete else 'false'">
+                <div class="pili-address-card__toolbar">
+                    <span t-if="is_user_address"
+                          class="pili-address-card__badge">
+                        Mặc định
+                    </span>
+                    <span t-elif="contact.type == 'delivery'"
+                          class="pili-address-card__badge">
+                        Địa chỉ giao hàng
+                    </span>
+                    <span t-elif="contact.type == 'invoice'"
+                          class="pili-address-card__badge">
+                        Địa chỉ thanh toán
+                    </span>
+                    <span t-if="address_type == 'delivery' and not pili_address_complete"
+                          class="pili-address-card__badge pili-address-card__badge--warning">
+                        Chưa đầy đủ
+                    </span>
+                    <div t-if="can_be_edited" class="pili-address-card__toolbar-actions">
+                        <t t-set="address_update_url"
+                           t-value="address_update_url or (new_address_url + '&amp;partner_id=' + str(contact.id))"/>
+                        <a name="card_address_ref"
+                           t-att-href="address_update_url"
+                           class="js_edit_address pili-address-card__edit"
+                           role="button"
+                           title="Sửa địa chỉ"
+                           aria-label="Sửa địa chỉ">
+                            Sửa
+                        </a>
+                        <a t-if="show_removal"
+                           class="o_remove_address pili-address-card__remove"
+                           role="button"
+                           t-att-data-partner-id="contact.id"
+                           title="Xóa địa chỉ"
+                           aria-label="Xóa địa chỉ">
+                            Xóa
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body pili-address-card__body">
+                    <span class="material-symbols-outlined pili-address-card__icon" aria-hidden="true">location_on</span>
+                    <div class="pili-address-card__details">
+                        <p class="pili-address-card__name" t-out="contact.name"/>
+                        <p t-if="contact.phone" class="pili-address-card__phone" t-out="contact.phone"/>
+                        <p class="pili-address-card__line">
+                            <t t-if="contact.street" t-out="contact.street"/>
+                            <t t-if="contact.street and ('ward_id' in contact._fields and contact.ward_id or 'district_id' in contact._fields and contact.district_id or contact.state_id)">, </t>
+                            <t t-if="'ward_id' in contact._fields and contact.ward_id" t-out="contact.ward_id.name"/>
+                            <t t-if="'ward_id' in contact._fields and contact.ward_id and ('district_id' in contact._fields and contact.district_id)">, </t>
+                            <t t-if="'district_id' in contact._fields and contact.district_id" t-out="contact.district_id.name"/>
+                            <t t-if="('district_id' in contact._fields and contact.district_id or 'ward_id' in contact._fields and contact.ward_id) and contact.state_id">, </t>
+                            <t t-if="contact.state_id" t-out="contact.state_id.name"/>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

@@ -1,0 +1,467 @@
+/* =====================================================================
+   Care Loyalty Card — overrides.
+   Base styling (background, border, padding, font) is owned by
+   pili_shop_3d/pili_flow.css so we don't double-pad the card.
+   This file owns: focus state, redeem button, status messaging.
+   ===================================================================== */
+
+.care-loyalty-card .form-control:focus {
+    border-color: var(--pili-forest, #1B4D3E);
+    box-shadow: 0 0 0 3px rgba(27, 77, 62, 0.12);
+    outline: none;
+}
+
+.care-redeem-points-btn, .care-redeem-coins-btn {
+    background-color: var(--pili-forest, #1B4D3E);
+    border: 1px solid var(--pili-forest, #1B4D3E);
+    border-radius: 0 var(--pili-radius-sm, 4px) var(--pili-radius-sm, 4px) 0;
+    color: #fff;
+    flex: 0 0 auto;
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif);
+    font-size: var(--pili-text-xs, 12px);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    min-width: 88px;
+    padding: 0 var(--pili-space-4, 16px);
+    text-transform: none;
+    transition: background var(--pili-duration-fast, 150ms) var(--pili-ease, ease);
+}
+
+.care-redeem-points-btn:hover, .care-redeem-coins-btn:hover {
+    background-color: var(--pili-forest-deep, #143A2F);
+    border-color: var(--pili-forest-deep, #143A2F);
+}
+
+.care-redeem-points-btn:disabled, .care-redeem-coins-btn:disabled {
+    background-color: var(--pili-stone-light, #9A938A);
+    border-color: var(--pili-stone-light, #9A938A);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.care-loyalty-status {
+    color: var(--pili-stone, #6B6660);
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif);
+    font-size: var(--pili-text-xs, 12px);
+    margin-top: var(--pili-space-2, 8px);
+    min-height: 1em;
+}
+
+.care-loyalty-status.is-error {
+    color: var(--pili-error, #B83A2A);
+}
+
+.care-loyalty-status.is-success {
+    color: var(--pili-success, #2D7A4F);
+}
+
+.care-portal-loyalty {
+    border: none;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%) !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-radius: 12px;
+}
+
+.care-portal-loyalty .h3 {
+    font-weight: 700;
+}
+
+.care-portal-loyalty .vr {
+    opacity: 0.1;
+    height: 50px;
+}
+
+/* Custom User Dropdown Toggle in Navbar */
+.care-user-dropdown-item {
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+}
+
+.care-user-dropdown-toggle {
+    font-weight: 500;
+    color: #495057 !important;
+    border-radius: 20px;
+    transition: all 0.2s ease;
+}
+
+.care-user-dropdown-toggle:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.care-username-text {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.care-points-divider {
+    opacity: 0.5;
+}
+
+.care-points-navbar-badge {
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffa500 !important; /* Gold text */
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.care-points-icon-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 900;
+    margin-right: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+.care-usermenu-dropdown {
+    width: 320px !important;
+    border-radius: 16px !important;
+    background-color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+    animation: careDropdownFadeIn 0.3s ease;
+    max-height: calc(100vh - 84px) !important; /* viewport - header height, fits fully */
+    overflow-y: auto !important;
+}
+
+@keyframes careDropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header Section */
+.care-usermenu-header {
+    background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 1px solid #dee2e6;
+}
+
+.care-usermenu-avatar-container img {
+    border: 3px solid #fff;
+}
+
+.care-usermenu-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #212529;
+}
+
+.care-usermenu-tier-badge {
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0,0,0,0.08);
+    font-size: 12px;
+    color: #495057;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.care-usermenu-tier-badge:hover {
+    background-color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Menu Items Row */
+.care-menu-row {
+    font-size: 14px;
+    font-weight: 500;
+    color: #495057 !important;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.care-menu-row:hover {
+    background-color: #f1f8ff !important;
+    color: #007bff !important;
+    border-left: 3px solid #007bff;
+}
+
+.care-menu-icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #e6f0fa;
+    color: #007bff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    margin-right: 12px;
+    transition: all 0.2s ease;
+}
+
+.care-menu-row:hover .care-menu-icon-box {
+    background-color: #007bff;
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* Gold points row icon box */
+.care-menu-icon-box-gold {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    margin-right: 12px;
+    box-shadow: 0 2px 5px rgba(255, 165, 0, 0.3);
+}
+
+/* New Badge */
+.care-new-badge {
+    background: linear-gradient(135deg, #ff9f43 0%, #ff5252 100%) !important;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    animation: carePulse 2s infinite;
+}
+
+@keyframes carePulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 82, 82, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 6px rgba(255, 82, 82, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 82, 82, 0);
+    }
+}
+
+/* Logout row styling */
+.care-menu-row-logout {
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+.care-menu-row-logout:hover {
+    background-color: #fff5f5 !important;
+    border-left: 3px solid #dc3545;
+}
+
+.care-menu-icon-box-logout {
+    background-color: #ffe8e8;
+    color: #dc3545;
+}
+
+.care-menu-row-logout:hover .care-menu-icon-box-logout {
+    background-color: #dc3545;
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* Premium Portal Loyalty Card */
+.care-portal-premium-card {
+    background: linear-gradient(135deg, #09172a 0%, #0d264a 50%, #061121 100%);
+    border-radius: 20px;
+    padding: 30px;
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(9, 23, 42, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle background glowing orb effect */
+.care-portal-premium-card::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0) 70%);
+    pointer-events: none;
+}
+
+.care-portal-premium-card::after {
+    content: "";
+    position: absolute;
+    bottom: -50px;
+    left: -50px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(139, 92, 246, 0) 70%);
+    pointer-events: none;
+}
+
+/* Header Section */
+.care-premium-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+}
+
+/* Glowing Avatar */
+.care-avatar-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #09172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 2.5px solid transparent;
+    background-image: linear-gradient(#09172a, #09172a), linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.care-avatar-letter {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+/* User Info */
+.care-user-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.care-user-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+}
+
+/* User Tier Pill Badge */
+.care-user-tier-badge {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 5px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.care-user-tier-badge:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+    cursor: pointer;
+}
+
+.care-shield-icon {
+    color: #f59e0b; /* Golden shield */
+    font-size: 13px;
+}
+
+/* Top-Right Points Pill Badge */
+.care-points-badge-top {
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fbbf24;
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.15);
+    transition: all 0.2s ease;
+}
+
+.care-points-badge-top:hover {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.4);
+    transform: scale(1.02);
+}
+
+.care-badge-star-icon {
+    color: #f59e0b;
+}
+
+/* Bottom Stats Section */
+.care-premium-stats {
+    width: 100%;
+}
+
+.care-stat-item {
+    padding: 5px 10px;
+}
+
+.care-stat-value {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+    transition: all 0.2s ease;
+}
+
+.care-stat-item:hover .care-stat-value {
+    transform: translateY(-2px);
+}
+
+.care-stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #94a3b8;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Stats Colors */
+.text-gold {
+    color: #fbbf24; /* Beautiful Gold */
+}
+
+.text-coin {
+    color: #38bdf8; /* Beautiful Light-Blue/Cyan */
+}
+
+.text-tier {
+    color: #c084fc; /* Beautiful Purple/Pink */
+}
+
+/* Dividers */
+.care-stat-divider {
+    width: 1px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Responsive Overrides */
+@media (max-width: 576px) {
+    .care-portal-premium-card {
+        padding: 20px;
+    }
+    .care-premium-header {
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+    .care-stat-value {
+        font-size: 20px;
+    }
+    .care-stat-label {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+    .care-stat-divider {
+        height: 35px;
+    }
+}

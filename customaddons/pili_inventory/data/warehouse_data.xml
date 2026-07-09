@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="wh_bd" model="stock.warehouse">
+            <field name="name">KBD - KHO BÌNH DƯƠNG</field>
+            <field name="code">WH_BD</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="partner_id" ref="base.main_partner"/>
+        </record>
+        <record id="wh_19_ndc" model="stock.warehouse">
+            <field name="name">19 NGUYỄN ĐÌNH CHIỂU</field>
+            <field name="code">WH_19</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="partner_id" ref="base.main_partner"/>
+        </record>
+        <record id="wh_td" model="stock.warehouse">
+            <field name="name">KHO THỦ ĐỨC</field>
+            <field name="code">WH_TD</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="partner_id" ref="base.main_partner"/>
+        </record>
+        <record id="wh_dn" model="stock.warehouse">
+            <field name="name">KHO ĐÀ NẴNG</field>
+            <field name="code">WH_DN</field>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="partner_id" ref="base.main_partner"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_shopee_refresh_token" model="ir.cron">
+        <field name="name">Shopee: Refresh Access Tokens</field>
+        <field name="model_id" ref="model_shopee_account"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_refresh_shopee_tokens()</field>
+        <field name="interval_number">30</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="ir_cron_shopee_sync_stock" model="ir.cron">
+        <field name="name">Shopee: Sync Stock</field>
+        <field name="model_id" ref="model_shopee_account"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sync_shopee_stock()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="False"/>
+    </record>
+</odoo>

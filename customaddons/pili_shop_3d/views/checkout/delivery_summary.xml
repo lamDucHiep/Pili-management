@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Delivery sidebar: mockup product cards inside order summary -->
+    <template id="pili_checkout_summary_items" inherit_id="website_sale.cart_summary_content" name="PILI Checkout Summary Items" priority="55">
+        <xpath expr="//table[hasclass('o_cart_products_table')]" position="attributes">
+            <attribute name="class" add="pili-checkout-summary-items" separator=" "/>
+        </xpath>
+        <xpath expr="//span[hasclass('o_cart_item_count')]" position="replace">
+            <span class="pili-checkout-summary-qty" t-out="'x' + str(int(line.product_uom_qty))"/>
+        </xpath>
+        <xpath expr="//td[@name='website_sale_cart_summary_product_name']/span[@class='text-wrap']" position="attributes">
+            <attribute name="class" add="pili-checkout-summary-name" separator=" "/>
+        </xpath>
+        <xpath expr="//td[@name='website_sale_cart_summary_product_name']/p[hasclass('text-muted')]" position="attributes">
+            <attribute name="class" add="pili-checkout-summary-variant" separator=" "/>
+        </xpath>
+    </template>
+
+    <!-- Checkout totals: Vietnamese labels + product count on delivery step -->
+    <template id="pili_delivery_checkout_total" inherit_id="pili_shop_3d.pili_cart_summary" name="PILI Delivery Checkout Total" priority="60">
+        <xpath expr="//p[@class='pili-flow-summary__hint']" position="attributes">
+            <attribute name="t-if">show_shorter_cart_summary</attribute>
+        </xpath>
+        <xpath expr="//h2[@class='pili-flow-summary__title']" position="attributes">
+            <attribute name="t-attf-class">pili-flow-summary__title #{pili_checkout_delivery_page and 'pili-flow-summary__title--delivery' or ''}</attribute>
+        </xpath>
+        <xpath expr="//tr[@id='order_total_untaxed']//td[@class='pili-flow-summary__label']" position="replace">
+            <td class="pili-flow-summary__label" colspan="2">
+                <t t-if="pili_checkout_delivery_page">
+                    Tạm tính (<t t-out="len(website_sale_order.website_order_line)"/> sản phẩm)
+                </t>
+                <t t-else="">Tạm tính</t>
+            </td>
+        </xpath>
+    </template>
+</odoo>

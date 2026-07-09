@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reusable single page layout for Pili Goods Dispatch (Phieu Xuat Kho) -->
+    <template id="report_pili_goods_dispatch_page">
+        <div class="page pili-receipt pili-dispatch" data-od-id="dispatch-container">
+            <!-- Browser-style top print header -->
+            <div class="pili-top-browser-header" style="display: flex; justify-content: space-between; font-size: 10px; color: #000; margin-bottom: 15px; width: 100%; border-bottom: none; padding-bottom: 0;">
+                <div class="pili-browser-time">
+                    <span t-out="context_timestamp(datetime.datetime.now()).strftime('%m/%d/%y, %H:%M')"/>
+                </div>
+                <div class="pili-browser-title" style="margin: 0 auto; text-align: center; font-weight: normal;"/>
+                <div class="pili-browser-empty" style="width: 100px;"/>
+            </div>
+
+            <!-- Load compiled custom report stylesheet bundle dynamically via Odoo's asset engine -->
+            <t t-call-assets="web.report_assets_common" t-js="False"/>
+
+            <!-- Row 1: Title + Copy Info (right) -->
+            <div class="pili-header-block" data-od-id="dispatch-header">
+                <div class="pili-title-area">
+                    <h1 class="pili-title">GOODS DISPATCH</h1>
+                </div>
+                <div class="pili-copy-area">
+                    <div class="pili-copy-label">
+                        <span>Copy 1</span>
+                    </div>
+                    <div class="pili-copy-date">
+                        Print Date: <span t-out="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%y')"/>
+                    </div>
+                    <div class="pili-copy-time">
+                        <span t-out="context_timestamp(datetime.datetime.now()).strftime('%H:%M:%S')"/>
+                    </div>
+                </div>
+            </div>
+
+                <!-- Row 2: Centered metadata block -->
+                <div class="pili-meta-center" data-od-id="dispatch-meta-center">
+                    <div>Type: <span t-field="o.picking_type_id.name"/></div>
+                    <div>Company: <span t-field="o.company_id.name"/></div>
+                    <div>Warehouse:
+                        <span t-if="o.picking_type_id.warehouse_id" t-field="o.picking_type_id.warehouse_id.name"/>
+                        <span t-else="" t-field="o.picking_type_id.name"/>
+                    </div>
+                </div>
+
+                <!-- Row 3: Single-line ID / Time / Prepared By -->
+                <div class="pili-id-line" data-od-id="dispatch-id-line">
+                    <span>Dispatch No: <span t-field="o.name"/></span>
+                    <span class="pili-id-sep"/>
+                    <span>Dispatch Date: <span t-out="o.date_done or o.scheduled_date" t-options='{"widget": "datetime", "format": "dd/MM/yyyy HH:mm:ss"}'/></span>
+                    <span class="pili-id-sep"/>
+                    <span>Prepared By: <span t-field="o.create_uid.name"/></span>
+                </div>
+
+                <div class="pili-divider"/>
+
+                <!-- Row 4: Notes -->
+                <div class="pili-notes-line" data-od-id="dispatch-notes">
+                    <span class="pili-notes-label">Notes: </span>
+                    <span class="pili-notes-content">
+                        <t t-if="o.note">
+                            <span t-field="o.note"/>
+                        </t>
+                        <t t-else="">
+                            <span>...</span>
+                        </t>
+                    </span>
+                </div>
+
+                <!-- Product Lines Table -->
+                <table class="pili-table" data-od-id="dispatch-lines-table">
+                    <colgroup>
+                        <col style="width: 5%;"/>
+                        <col style="width: 15%;"/>
+                        <col style="width: 17%;"/>
+                        <col style="width: 38%;"/>
+                        <col style="width: 15%;"/>
+                        <col style="width: 10%;"/>
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th class="col-seq">No.</th>
+                            <th class="col-barcode">Barcode</th>
+                            <th class="col-sku">SKU</th>
+                            <th class="col-name">Product Name</th>
+                            <th class="col-imei">IMEI</th>
+                            <th class="col-qty" style="text-align: right;">Qty</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-set="total_qty" t-value="0.0"/>
+                        <t t-foreach="o.move_ids.filtered(lambda m: m.quantity > 0)" t-as="move">
+                            <t t-set="total_qty" t-value="total_qty + move.quantity"/>
+                            <tr>
+                                <td class="center"><span t-esc="move_index + 1"/></td>
+                                <td class="center">
+                                    <span t-field="move.product_id.barcode"/>
+                                </td>
+                                <td class="center">
+                                    <span t-field="move.product_id.default_code"/>
+                                </td>
+                                <td>
+                                    <span t-field="move.product_id.display_name"/>
+                                </td>
+                                <td class="center">
+                                    <span t-esc="', '.join(move.move_line_ids.filtered(lambda ml: ml.lot_id or ml.lot_name).mapped(lambda ml: ml.lot_id.name or ml.lot_name))"/>
+                                </td>
+                                <td class="center">
+                                    <span t-out="move.quantity" t-options='{"widget": "float", "precision": 0}'/>
+                                </td>
+                            </tr>
+                        </t>
+                        <!-- Total Row -->
+                        <tr class="pili-total-row">
+                            <td colspan="5" class="pili-total-label">Total</td>
+                            <td class="pili-total-val">
+                                <span t-out="total_qty" t-options='{"widget": "float", "precision": 0}'/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Discount & Amount in Words block -->
+                <t t-set="discount_amount" t-value="o.pili_get_sale_discount()"/>
+                <div t-if="discount_amount &gt; 0" class="pili-discount-line" style="margin-top: 8px; font-size: 13px; text-align: left;">
+                    <strong>Discount: </strong>
+                    <span t-out="discount_amount" t-options='{"widget": "float", "precision": 0}'/>
+                </div>
+
+                <div class="pili-amount-words" data-od-id="dispatch-amount-words" style="margin-top: 5px; margin-bottom: 20px; text-align: left;">
+                    <span class="pili-amount-label">Total Amount (In words): </span>
+                </div>
+
+                <!-- Signatures -->
+                <table class="pili-signatures" data-od-id="dispatch-signatures-block">
+                    <tr>
+                        <td>
+                            <div class="pili-sig-title">Prepared By</div>
+                            <div class="pili-sig-sub">(Sign &amp; write full name)</div>
+                        </td>
+                        <td>
+                            <div class="pili-sig-title">Deliverer</div>
+                            <div class="pili-sig-sub">(Sign &amp; write full name)</div>
+                        </td>
+                        <td>
+                            <div class="pili-sig-title">Receiver</div>
+                            <div class="pili-sig-sub">(Sign &amp; write full name)</div>
+                        </td>
+                        <td>
+                            <div class="pili-sig-title">Stockkeeper</div>
+                            <div class="pili-sig-sub">(Sign &amp; write full name)</div>
+                        </td>
+                        <td>
+                            <div class="pili-sig-title">Director</div>
+                            <div class="pili-sig-sub">(Sign &amp; write full name)</div>
+                        </td>
+                    </tr>
+                </table>
+
+            </div>
+    </template>
+</odoo>

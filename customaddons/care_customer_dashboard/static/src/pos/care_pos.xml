@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="care_customer_dashboard.CareCustomerButton" owl="1">
+        <button class="control-button">
+            <i class="fa fa-star"/> Customer Care
+        </button>
+    </t>
+    <t t-name="care_customer_dashboard.CareCustomerCoinButton" owl="1">
+        <button class="control-button">
+            <i class="fa fa-money"/> Use Coins
+        </button>
+    </t>
+</templates>

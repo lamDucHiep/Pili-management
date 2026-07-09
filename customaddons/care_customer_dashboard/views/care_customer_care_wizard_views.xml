@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_care_customer_care_wizard_form" model="ir.ui.view">
+        <field name="name">care.customer.care.wizard.form</field>
+        <field name="model">care.customer.care.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Customer Care Action">
+                <group>
+                    <field name="profile_id" readonly="1"/>
+                    <field name="partner_id" readonly="1"/>
+                    <field name="tier_id" readonly="1"/>
+                </group>
+                <group>
+                    <field name="action_type"/>
+                    <field name="schedule_date"/>
+                    <field name="note"/>
+                </group>
+                <group string="Actions">
+                    <field name="create_interaction"/>
+                    <field name="create_activity"/>
+                    <field name="award_points"/>
+                    <field name="award_points_amount" modifiers="{'invisible': [('award_points','=', False)]}"/>
+                </group>
+                <footer>
+                    <button string="Confirm" type="object" name="action_confirm" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

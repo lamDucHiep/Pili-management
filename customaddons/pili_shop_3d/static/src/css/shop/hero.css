@@ -1,0 +1,359 @@
+/* =====================================================================
+   PILI Shop — hero carousel & section header
+   Markup:  views/shop/hero.xml (#psHeroCarousel, .ps-shop-hero)
+   Scope:   .ps-shop-hero*, .ps-shop-section-header*
+   ===================================================================== */
+
+.ps-shop-hero {
+    background-color: #ffffff;
+}
+
+.ps-shop-hero__row {
+    min-height: 70vh;
+}
+
+.ps-shop-hero__content {
+    max-width: 500px;
+}
+
+.ps-shop-hero__kicker {
+    color: var(--pili-stone, #6b7280);
+    display: block;
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+}
+
+.ps-shop-hero__title {
+    color: #1a1e24;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-style: italic;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.ps-shop-hero__desc {
+    color: #555;
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.ps-shop-hero__cta {
+    border-radius: 0;
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    padding: 14px 40px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.ps-shop-hero__media {
+    background-color: #ffffff;
+}
+
+.ps-shop-hero__img {
+    display: block;
+    height: 70vh;
+    object-fit: contain;
+    object-position: center;
+    width: 100%;
+}
+
+.ps-shop-hero__control .carousel-control-prev-icon,
+.ps-shop-hero__control .carousel-control-next-icon {
+    filter: invert(1) grayscale(100);
+    height: 3rem;
+    width: 3rem;
+}
+
+.ps-shop-section-header__title {
+    color: #1a1e24;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    margin-bottom: 0.75rem;
+}
+
+.ps-shop-section-header__kicker {
+    color: var(--pili-stone, #6b7280);
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.ps-quick-view-modal {
+    z-index: 1050;
+}
+
+.ps-quick-view-modal__content {
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.ps-quick-view-modal__loader {
+    background-color: #ffffff;
+    min-height: 450px;
+}
+
+.ps-product-description {
+    color: #666;
+    font-family: var(--pili-font-body, "Hanken Grotesk", sans-serif);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================================================
+   PILI HERO BANNER - Mio Gallery Layout & Ken Burns Effect
+   ========================================================================= */
+
+/* Ken Burns Zoom Animation */
+@keyframes kenburns {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.ps-hero-mio-slider {
+    position: relative;
+    height: 80vh;
+    min-height: 550px;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.ps-hero-mio-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.ps-hero-mio-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    animation: kenburns 25s ease-in-out infinite;
+}
+
+.ps-hero-mio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%) !important;
+    z-index: 2;
+}
+
+@media (max-width: 767.98px) {
+    .ps-hero-mio-overlay {
+        background: rgba(255, 255, 255, 0.7) !important;
+    }
+
+    .ps-hero-mio-slider {
+        height: 70vh;
+    }
+}
+
+.ps-slider-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.ps-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.ps-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+/* Ken Burns Zoom & Slow Pan Effect on Image */
+.ps-slide .ps-hero-mio-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.ps-slide .ps-hero-mio-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transform: scale(1.0) translate(0, 0);
+    transition: transform 7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.ps-slide.active .ps-hero-mio-bg img {
+    transform: scale(1.03) translate(-2%, 0);
+}
+
+/* Staggered Text Entrance Animations */
+.ps-slide .ps-animate-slide-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ps-slide.active .ps-animate-slide-up {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered delays */
+.ps-slide.active .ps-animate-slide-up:nth-child(1) {
+    transition-delay: 0.15s;
+}
+
+.ps-slide.active .ps-animate-slide-up:nth-child(2) {
+    transition-delay: 0.3s;
+}
+
+.ps-slide.active .ps-animate-slide-up:nth-child(3) {
+    transition-delay: 0.45s;
+}
+
+.ps-slide.active .ps-animate-slide-up:nth-child(4) {
+    transition-delay: 0.6s;
+}
+
+/* Pill-shaped Dots & Progress Bar */
+.ps-slider-dots {
+    align-items: center;
+}
+
+.ps-dot-wrapper {
+    width: 48px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.ps-dot-track {
+    width: 100%;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.25);
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5px;
+    transition: background-color 0.3s;
+}
+
+.ps-dot-wrapper:hover .ps-dot-track {
+    background-color: rgba(255, 255, 255, 0.45);
+}
+
+.ps-dot-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background-color: #ffffff;
+}
+
+.ps-dot-wrapper.active .ps-dot-progress {
+    animation: psDotFill 5s linear forwards;
+}
+
+@keyframes psDotFill {
+    from {
+        width: 0%;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+/* Button style hover */
+.ps-btn-mio:hover {
+    background-color: #1A1E24 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Visual Slider controls */
+.slider-arrow-btn {
+    outline: none !important;
+    cursor: pointer;
+    box-shadow: none !important;
+}
+
+.slider-arrow-btn:hover {
+    color: #1A1E24 !important;
+    background-color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+/* Scroll margin so sticky header doesn't cover hero sections */
+html {
+    scroll-padding-top: 88px !important;
+}
+
+html body #wrapwrap main {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+html body #wrapwrap #o_wsale_container,
+html body #wrapwrap #products_grid,
+html body #wrapwrap #products_grid_before,
+html body #wrapwrap #oe_structure_website_sale_products_1,
+html body #wrapwrap .oe_structure,
+html body #wrapwrap .ps-hero-mio-slider {
+    scroll-margin-top: 88px !important;
+}
+
+@media (max-width: 991.98px) {
+    html {
+        scroll-padding-top: 76px !important;
+    }
+
+    html body #wrapwrap #o_wsale_container,
+    html body #wrapwrap #products_grid,
+    html body #wrapwrap #products_grid_before,
+    html body #wrapwrap #oe_structure_website_sale_products_1,
+    html body #wrapwrap .oe_structure,
+    html body #wrapwrap .ps-hero-mio-slider {
+        scroll-margin-top: 76px !important;
+    }
+}

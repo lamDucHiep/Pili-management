@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Augment Odoo checkout_layout — do NOT replace #wrap.
+        Keeps .o_website_sale_checkout_container > .row so checkout/*.css applies.
+    -->
+    <template id="pili_checkout_layout" inherit_id="website_sale.checkout_layout" name="PILI Checkout Layout" priority="50">
+        <xpath expr="//t[@t-set='body_classname']" position="replace">
+            <t t-set="body_classname" t-value="'o_website_sale_checkout pili-checkout-cart-page' if show_shorter_cart_summary else ('o_website_sale_checkout pili-checkout-address-page pili-checkout-delivery-page' if pili_checkout_address_page else ('o_website_sale_checkout pili-checkout-payment-page' if pili_checkout_payment_page else ('o_website_sale_checkout pili-checkout-confirmation-page' if pili_checkout_confirmation else ('o_website_sale_checkout pili-checkout-delivery-page' if pili_checkout_delivery_page else 'o_website_sale_checkout'))))"/>
+        </xpath>
+        <xpath expr="//div[@id='wrap']" position="attributes">
+            <attribute name="class" add="pili-flow" separator=" "/>
+        </xpath>
+        <!-- Cart + delivery: wizard in full-width row above main content -->
+        <xpath expr="//div[@t-if='show_wizard_checkout']" position="attributes">
+            <attribute name="t-if">show_wizard_checkout or pili_checkout_delivery_page or pili_checkout_address_page or pili_checkout_payment_page or show_shorter_cart_summary</attribute>
+            <attribute name="class" add="pili-flow-wizard-wrap" separator=" "/>
+        </xpath>
+    </template>
+</odoo>

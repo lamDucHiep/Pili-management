@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Giao diện trong Giỏ hàng (Cart Summary) -->
+    <template id="care_loyalty_cart_summary" inherit_id="pili_shop_3d.pili_cart_summary" priority="20">
+        <!-- Slot do pili_shop_3d.pili_cart_summary cung cấp — inherit trực tiếp để xpath ổn định khi upgrade -->
+        <xpath expr="//div[@id='pili_cart_loyalty_slot']" position="inside">
+            <t t-set="partner" t-value="request.env.user.partner_id"/>
+            <t t-if="not request.env.user._is_public()">
+                <div class="care-loyalty-card mt-3">
+                    <h6 class="card-title mb-3 font-weight-bold text-dark">
+                        <i class="fa fa-gift text-primary mr-1"/> Ưu đãi khách hàng
+                    </h6>
+
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small text-muted">Điểm thưởng:</span>
+                            <span class="font-weight-bold text-warning">
+                                <i class="fa fa-star mr-1"/> <t t-out="partner.care_points or 0"/>
+                            </span>
+                        </div>
+                        <div class="input-group input-group-sm care-redeem-input-group">
+                            <input type="number" class="form-control care-redeem-points-input"
+                                   t-att-value="website_sale_order.care_loyalty_points_redeemed or ''"
+                                   placeholder="Nhập số điểm muốn dùng"/>
+                            <button class="btn btn-primary care-redeem-points-btn" type="button">ÁP DỤNG</button>
+                        </div>
+                    </div>
+
+                    <!-- Coins Section -->
+                    <div class="pt-2 border-top mt-2">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small text-muted">Care Xu:</span>
+                            <span class="font-weight-bold text-info">
+                                <i class="fa fa-database mr-1"/> <t t-out="partner.care_coin_balance or 0"/>
+                            </span>
+                        </div>
+                        <div class="input-group input-group-sm care-redeem-input-group">
+                            <input type="number" class="form-control care-redeem-coins-input"
+                                   t-att-value="website_sale_order.care_coin_redeemed or ''"
+                                   placeholder="Nhập số xu muốn dùng"/>
+                            <button class="btn btn-info care-redeem-coins-btn text-white" type="button">ÁP DỤNG</button>
+                        </div>
+                    </div>
+
+                    <div class="care-loyalty-status small mt-2 d-none"/>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Giao diện trong My Account (Portal) -->
+    <template id="care_loyalty_portal" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[contains(@class, 'o_portal_my_home')]" position="before">
+            <t t-if="request.env.user and not request.env.user._is_public()">
+                <style>
+                    /* Bỏ qua bộ nhớ đệm Odoo assets để hiển thị màu sắc ngay lập tức */
+                    .care-portal-premium-card {
+                        background: linear-gradient(135deg, #09172a 0%, #0d264a 50%, #061121 100%) !important;
+                        border-radius: 20px !important;
+                        padding: 30px !important;
+                        color: #ffffff !important;
+                        box-shadow: 0 10px 30px rgba(9, 23, 42, 0.35) !important;
+                        border: 1px solid rgba(255, 255, 255, 0.05) !important;
+                        font-family: 'Inter', 'Segoe UI', Roboto, sans-serif !important;
+                        position: relative !important;
+                        overflow: hidden !important;
+                    }
+                    .care-portal-premium-card::before {
+                        content: "" !important;
+                        position: absolute !important;
+                        top: -50px !important;
+                        right: -50px !important;
+                        width: 150px !important;
+                        height: 150px !important;
+                        background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0) 70%) !important;
+                        pointer-events: none !important;
+                    }
+                    .care-portal-premium-card::after {
+                        content: "" !important;
+                        position: absolute !important;
+                        bottom: -50px !important;
+                        left: -50px !important;
+                        width: 150px !important;
+                        height: 150px !important;
+                        background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(139, 92, 246, 0) 70%) !important;
+                        pointer-events: none !important;
+                    }
+                    .care-premium-header {
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+                        padding-bottom: 25px !important;
+                        margin-bottom: 25px !important;
+                        display: flex !important;
+                    }
+                    .care-avatar-circle {
+                        width: 64px !important;
+                        height: 64px !important;
+                        border-radius: 50% !important;
+                        background: #09172a !important;
+                        display: flex !important;
+                        align-items: center !important;
+                        justify-content: center !important;
+                        position: relative !important;
+                        border: 2.5px solid transparent !important;
+                        background-image: linear-gradient(#09172a, #09172a), linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899) !important;
+                        background-origin: border-box !important;
+                        background-clip: content-box, border-box !important;
+                        box-shadow: 0 0 20px rgba(139, 92, 246, 0.3) !important;
+                    }
+                    .care-avatar-letter {
+                        font-size: 24px !important;
+                        font-weight: 700 !important;
+                        color: #ffffff !important;
+                        letter-spacing: -0.5px !important;
+                    }
+                    .care-user-info {
+                        display: flex !important;
+                        flex-direction: column !important;
+                        justify-content: center !important;
+                    }
+                    .care-user-name {
+                        font-size: 20px !important;
+                        font-weight: 700 !important;
+                        color: #ffffff !important;
+                        letter-spacing: -0.2px !important;
+                    }
+                    .care-user-tier-badge {
+                        background: rgba(255, 255, 255, 0.06) !important;
+                        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+                        padding: 5px 14px !important;
+                        border-radius: 30px !important;
+                        font-size: 12px !important;
+                        color: rgba(255, 255, 255, 0.85) !important;
+                        font-weight: 500 !important;
+                        transition: all 0.2s ease !important;
+                    }
+                    .care-user-tier-badge:hover {
+                        background: rgba(255, 255, 255, 0.1) !important;
+                        border-color: rgba(255, 255, 255, 0.2) !important;
+                        transform: translateY(-1px) !important;
+                        cursor: pointer !important;
+                    }
+                    .care-shield-icon {
+                        color: #f59e0b !important;
+                        font-size: 13px !important;
+                    }
+                    .care-points-badge-top {
+                        background: rgba(245, 158, 11, 0.08) !important;
+                        border: 1px solid rgba(245, 158, 11, 0.3) !important;
+                        padding: 6px 16px !important;
+                        border-radius: 8px !important;
+                        font-size: 13px !important;
+                        font-weight: 600 !important;
+                        color: #fbbf24 !important;
+                        box-shadow: 0 2px 10px rgba(245, 158, 11, 0.15) !important;
+                        transition: all 0.2s ease !important;
+                    }
+                    .care-points-badge-top:hover {
+                        background: rgba(245, 158, 11, 0.12) !important;
+                        border-color: rgba(245, 158, 11, 0.4) !important;
+                        transform: scale(1.02) !important;
+                    }
+                    .care-badge-star-icon {
+                        color: #f59e0b !important;
+                    }
+                    .care-premium-stats {
+                        width: 100% !important;
+                    }
+                    .care-stat-item {
+                        padding: 5px 10px !important;
+                    }
+                    .care-stat-value {
+                        font-size: 26px !important;
+                        font-weight: 800 !important;
+                        line-height: 1.2 !important;
+                        margin-bottom: 6px !important;
+                        letter-spacing: -0.5px !important;
+                        transition: all 0.2s ease !important;
+                    }
+                    .care-stat-item:hover .care-stat-value {
+                        transform: translateY(-2px) !important;
+                    }
+                    .care-stat-label {
+                        font-size: 10px !important;
+                        font-weight: 700 !important;
+                        color: #94a3b8 !important;
+                        letter-spacing: 1.5px !important;
+                        text-transform: uppercase !important;
+                    }
+                    .text-gold {
+                        color: #fbbf24 !important;
+                    }
+                    .text-coin {
+                        color: #38bdf8 !important;
+                    }
+                    .text-tier {
+                        color: #c084fc !important;
+                    }
+                    .care-stat-divider {
+                        width: 1px !important;
+                        height: 45px !important;
+                        background: rgba(255, 255, 255, 0.08) !important;
+                    }
+                    @media (max-width: 576px) {
+                        .care-portal-premium-card {
+                            padding: 20px !important;
+                        }
+                        .care-premium-header {
+                            padding-bottom: 20px !important;
+                            margin-bottom: 20px !important;
+                        }
+                        .care-stat-value {
+                            font-size: 20px !important;
+                        }
+                        .care-stat-label {
+                            font-size: 8px !important;
+                            letter-spacing: 0.5px !important;
+                        }
+                        .care-stat-divider {
+                            height: 35px !important;
+                        }
+                    }
+                </style>
+                <t t-set="partner" t-value="request.env.user.partner_id"/>
+                <div class="care-portal-premium-card mb-4 shadow border-0">
+                    <!-- Top section with avatar, name, badges -->
+                    <div class="care-premium-header d-flex flex-column flex-sm-row justify-content-between align-items-sm-center align-items-start gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <!-- Glowing Avatar -->
+                            <div class="care-avatar-circle">
+                                <span class="care-avatar-letter" t-out="partner.name and partner.name[0].upper() or 'V'"/>
+                            </div>
+                            <!-- Name & Pill badge -->
+                            <div class="care-user-info">
+                                <h4 class="care-user-name mb-1" t-out="partner.name"/>
+                                <div class="care-user-tier-badge d-flex align-items-center gap-1">
+                                    <i class="fa fa-shield care-shield-icon"/>
+                                    <span>Bạn là thành viên <strong t-out="partner.care_tier_id.name or 'Member'"/></span>
+                                    <i class="fa fa-chevron-right ms-1 text-white-50" style="font-size: 8px;"/>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Top-Right Points Pill Badge -->
+                        <div class="care-points-badge-top align-self-start align-self-sm-center d-flex align-items-center gap-1">
+                            <i class="fa fa-star care-badge-star-icon"/>
+                            <span><t t-out="partner.care_points or 0"/> Điểm</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Bottom section: Stats -->
+                    <div class="care-premium-stats d-flex justify-content-between align-items-center text-center">
+                        <div class="care-stat-item flex-fill">
+                            <div class="care-stat-value text-gold d-flex align-items-center justify-content-center gap-2">
+                                <i class="fa fa-star"/>
+                                <t t-out="partner.care_points or 0"/>
+                            </div>
+                            <div class="care-stat-label">ĐIỂM TÍCH LŨY</div>
+                        </div>
+                        
+                        <div class="care-stat-divider"/>
+                        
+                        <div class="care-stat-item flex-fill">
+                            <div class="care-stat-value text-coin d-flex align-items-center justify-content-center gap-2">
+                                <i class="fa fa-database"/>
+                                <t t-out="partner.care_coin_balance or 0"/>
+                            </div>
+                            <div class="care-stat-label">XU THƯỞNG</div>
+                        </div>
+                        
+                        <div class="care-stat-divider"/>
+                        
+                        <div class="care-stat-item flex-fill">
+                            <div class="care-stat-value text-tier d-flex align-items-center justify-content-center gap-2">
+                                <i class="fa fa-trophy"/>
+                                <t t-out="partner.care_tier_id.name or 'Member'"/>
+                            </div>
+                            <div class="care-stat-label">HẠNG THÀNH VIÊN</div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Kế thừa User Dropdown của Odoo để hiển thị giao diện VIP Loyalty -->
+    <template id="care_user_dropdown_inherit" inherit_id="portal.user_dropdown" name="Care VIP User Dropdown">
+        <xpath expr="//li" position="replace">
+            <t t-set="is_connected" t-value="not user_id._is_public()"/>
+            <li t-if="is_connected" t-attf-class="#{_item_class} o_no_autohide_item care-user-dropdown-item">
+                <a href="#" role="button" data-bs-toggle="dropdown" t-attf-class="#{'' if _no_caret else 'dropdown-toggle'} #{_link_class} d-inline-flex align-items-center gap-2 py-1 px-2 care-user-dropdown-toggle">
+                    <t t-if="_avatar">
+                        <t t-set="avatar_source" t-value="image_data_uri(user_id.avatar_256)"/>
+                        <img t-att-src="avatar_source" t-attf-class="rounded-circle object-fit-cover border #{_avatar_class}" width="28" height="28" alt="" loading="eager"/>
+                    </t>
+                    <div t-if="_icon and not _avatar" t-attf-class="#{_icon_wrap_class}">
+                        <i t-attf-class="fa fa-1x fa-fw fa-user #{_icon_class}"/>
+                    </div>
+                    <span class="care-username-text" t-esc="user_id.name[:15] + '...' if user_id.name and len(user_id.name) &gt; 17 else user_id.name"/>
+                    <span class="care-points-divider text-muted mx-1">|</span>
+                    <span class="care-points-navbar-badge d-inline-flex align-items-center">
+                        <span class="care-points-icon-gold">P</span>
+                        <t t-out="user_id.partner_id.care_points or 0"/> Điểm
+                    </span>
+                </a>
+                <div t-attf-class="dropdown-menu js_usermenu #{_dropdown_menu_class} care-usermenu-dropdown border-0 shadow-lg p-0" role="menu">
+                    <!-- Header Section -->
+                    <div class="care-usermenu-header p-3 text-center border-bottom">
+                        <div class="care-usermenu-avatar-container mb-2">
+                            <t t-set="avatar_source" t-value="image_data_uri(user_id.avatar_256)"/>
+                            <img t-att-src="avatar_source" class="rounded-circle object-fit-cover border shadow-sm" width="64" height="64" alt=""/>
+                        </div>
+                        <h5 class="care-usermenu-name mb-1" t-esc="user_id.name"/>
+                        
+                        <!-- Tier Badge -->
+                        <div class="care-usermenu-tier-badge d-inline-flex align-items-center px-3 py-1 mt-1 rounded-pill">
+                            <i class="fa fa-trophy mr-1 text-silver" style="font-size: 14px;"/>
+                            <span>Bạn là thành viên <strong t-out="user_id.partner_id.care_tier_id.name or 'Silver'"/> Priority</span>
+                            <i class="fa fa-chevron-right ml-1 font-size-xs text-muted"/>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu Items Body -->
+                    <div class="care-usermenu-body py-2">
+                        <!-- Logout (Moved to top for visibility) -->
+                        <a t-attf-href="/web/session/logout?redirect=/" role="menuitem" id="o_logout" class="dropdown-item d-flex align-items-center py-2 px-3 care-menu-row-logout text-danger">
+                            <div class="care-menu-icon-box care-menu-icon-box-logout">
+                                <i class="fa fa-power-off text-danger"/>
+                            </div>
+                            <span class="fw-bold">Đăng xuất</span>
+                        </a>
+
+                        <div class="dropdown-divider my-1"/>
+                        
+                        <!-- Points -->
+                        <div class="dropdown-item d-flex align-items-center py-2 px-3 care-menu-row text-dark">
+                            <div class="care-menu-icon-box-gold">
+                                <span>P</span>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <span class="fw-bold"><t t-out="user_id.partner_id.care_points or 0"/> Điểm</span>
+                                <span class="text-muted small">Điểm tích lũy hiện tại</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Edit Profile -->
+                        <a href="/my/account" class="dropdown-item d-flex align-items-center py-2 px-3 care-menu-row">
+                            <div class="care-menu-icon-box">
+                                <i class="fa fa-user"/>
+                            </div>
+                            <span>Chỉnh sửa hồ sơ</span>
+                        </a>
+                        
+                        <!-- Payment -->
+                        <a href="/my" class="dropdown-item d-flex align-items-center py-2 px-3 care-menu-row">
+                            <div class="care-menu-icon-box">
+                                <i class="fa fa-credit-card"/>
+                            </div>
+                            <span>Thanh toán</span>
+                        </a>
+                        
+                        <!-- Transactions -->
+                        <a href="/my" class="dropdown-item d-flex align-items-center py-2 px-3 care-menu-row">
+                            <div class="care-menu-icon-box">
+                                <i class="fa fa-list-alt"/>
+                            </div>
+                            <span>Danh sách giao dịch</span>
+                        </a>
+                        
+                        <!-- My Bookings -->
+                        <a href="/my/orders" class="dropdown-item d-flex align-items-center py-2 px-3 care-menu-row">
+                            <div class="care-menu-icon-box">
+                                <i class="fa fa-calendar-check-o"/>
+                            </div>
+                            <span>Đặt hàng của tôi</span>
+                        </a>
+                        
+                        <!-- Refund -->
+                        <a href="/my" class="dropdown-item d-flex align-items-center py-2 px-3 care-menu-row">
+                            <div class="care-menu-icon-box">
+                                <i class="fa fa-undo"/>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span>Hoàn tiền</span>
+                                <span class="badge bg-warning text-white ms-2 px-2 py-0.5 rounded-pill care-new-badge" style="font-size: 10px;">New!</span>
+                            </div>
+                        </a>
+                        
+                        <!-- Promotions -->
+                        <a href="/my" class="dropdown-item d-flex align-items-center py-2 px-3 care-menu-row">
+                            <div class="care-menu-icon-box">
+                                <i class="fa fa-envelope"/>
+                            </div>
+                            <span>Khuyến mãi</span>
+                        </a>
+                        
+                        <div class="dropdown-divider my-1"/>
+                        
+                        <!-- Apps (for backend user) -->
+                        <a groups="base.group_user" href="/odoo" role="menuitem" class="dropdown-item d-flex align-items-center py-2 px-3 care-menu-row">
+                            <div class="care-menu-icon-box care-menu-icon-box-apps">
+                                <i class="fa fa-th text-primary-emphasis"/>
+                            </div>
+                            <span>Apps</span>
+                        </a>
+                    </div>
+                </div>
+            </li>
+        </xpath>
+    </template>
+</odoo>
+

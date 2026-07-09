@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tiktok_warehouse_list" model="ir.ui.view">
+        <field name="name">tiktok.warehouse.list</field>
+        <field name="model">tiktok.warehouse</field>
+        <field name="arch" type="xml">
+            <list string="TikTok Warehouses">
+                <field name="shop_id"/>
+                <field name="name"/>
+                <field name="tiktok_warehouse_id"/>
+                <field name="warehouse_type"/>
+                <field name="sub_type"/>
+                <field name="region"/>
+                <field name="odoo_warehouse_id"/>
+                <field name="odoo_location_id"/>
+                <field name="active"/>
+                <field name="last_sync_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tiktok_warehouse_form" model="ir.ui.view">
+        <field name="name">tiktok.warehouse.form</field>
+        <field name="model">tiktok.warehouse</field>
+        <field name="arch" type="xml">
+            <form string="TikTok Warehouse">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="shop_id"/>
+                            <field name="name"/>
+                            <field name="tiktok_warehouse_id"/>
+                            <field name="warehouse_type"/>
+                            <field name="sub_type"/>
+                        </group>
+                        <group>
+                            <field name="region"/>
+                            <field name="odoo_warehouse_id"/>
+                            <field name="odoo_location_id"/>
+                            <field name="last_sync_at"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Address">
+                            <field name="address" widget="text"/>
+                        </page>
+                        <page string="Raw Data">
+                            <field name="raw_data" widget="text" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_tiktok_warehouse_search" model="ir.ui.view">
+        <field name="name">tiktok.warehouse.search</field>
+        <field name="model">tiktok.warehouse</field>
+        <field name="arch" type="xml">
+            <search string="TikTok Warehouses">
+                <field name="shop_id"/>
+                <field name="name"/>
+                <field name="tiktok_warehouse_id"/>
+                <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="filter_mapped" string="Mapped" domain="['|', ('odoo_warehouse_id', '!=', False), ('odoo_location_id', '!=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_tiktok_warehouse" model="ir.actions.act_window">
+        <field name="name">Warehouses</field>
+        <field name="res_model">tiktok.warehouse</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

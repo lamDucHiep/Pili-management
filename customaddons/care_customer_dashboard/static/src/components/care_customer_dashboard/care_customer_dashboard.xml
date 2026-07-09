@@ -1,0 +1,870 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="care_customer_dashboard.CareCustomerDashboard" owl="1">
+        <div class="o_ccd_root">
+            <div class="ccd_header">
+                <div class="ccd_title">
+                    <h2>Care Customer Dashboard</h2>
+                    <span class="ccd_subtitle">CRM, Loyalty overview</span>
+                </div>
+                <div class="ccd_header_actions">
+                    <div class="ccd_search">
+                        <i class="fa fa-search"/>
+                        <input type="text" placeholder="Search..."/>
+                    </div>
+                    <div class="ccd_lang_switch" role="button" aria-label="Language selector">
+                        <button class="btn btn-light ccd_lang_button" type="button">
+                            <i class="fa fa-language"/>
+                            <span><t t-esc="getLanguageLabel(state.uiLanguage)"/></span>
+                            <i class="fa fa-angle-down"/>
+                        </button>
+                        <div class="ccd_lang_menu">
+                            <button class="ccd_lang_item" type="button" t-att-class="{ 'active': state.uiLanguage === 'en_US' }" t-on-mousedown.prevent="() => this.onLanguageSelect('en_US')">
+                                English
+                            </button>
+                            <button class="ccd_lang_item" type="button" t-att-class="{ 'active': state.uiLanguage === 'vi_VN' }" t-on-mousedown.prevent="() => this.onLanguageSelect('vi_VN')">
+                                Tiếng Việt
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn btn-light border">All time</button>
+                    <button class="btn btn-primary" t-on-click="loadAll">Refresh</button>
+                    <t t-if="state.currentTab === 'dashboard'">
+                        <button class="btn btn-light" t-on-click="addSampleData">Them du lieu mau</button>
+                        <button class="btn btn-outline-danger" t-on-click="clearSampleData">Xoa du lieu mau</button>
+                    </t>
+                </div>
+            </div>
+
+            <div class="ccd_body">
+                <aside class="ccd_sidebar">
+                    <div class="ccd_menu_group">
+                        <div class="ccd_menu_title">Sales</div>
+                        <a href="#" class="ccd_menu_item" t-att-class="{ active: state.currentTab === 'dashboard' }" t-on-click.prevent="() => this.switchTab('dashboard')">
+                            <i class="fa fa-line-chart"/> Overview
+                        </a>
+                        <a href="#" class="ccd_menu_item" t-att-class="{ active: state.currentTab === 'loyalty' }" t-on-click.prevent="() => this.switchTab('loyalty')">
+                            <i class="fa fa-tags"/> Loyalty &amp; Discounts
+                        </a>
+                    </div>
+
+                    <div class="ccd_menu_group">
+                        <div class="ccd_menu_title">CRM</div>
+                        <a href="#" class="ccd_menu_item" t-att-class="{ active: state.currentTab === 'crm' }" t-on-click.prevent="() => this.switchTab('crm')">
+                            <i class="fa fa-users"/> Leads &amp; Pipeline
+                        </a>
+                        <a href="#" class="ccd_menu_item" t-on-click.prevent="openEmailMarketing">
+                            <i class="fa fa-envelope"/> Email Marketing
+                        </a>
+                        <a href="#" class="ccd_menu_item" t-att-class="{ active: state.currentTab === 'call_center' }" t-on-click.prevent="() => this.switchTab('call_center')">
+                            <i class="fa fa-phone"/> Call Center
+                        </a>
+                    </div>
+
+                    <div class="ccd_menu_group">
+                        <div class="ccd_menu_title">Customers</div>
+                        <a href="#" class="ccd_menu_item" t-att-class="{ active: state.currentTab === 'customers' }" t-on-click.prevent="() => this.switchTab('customers')">
+                            <i class="fa fa-id-card"/> Customer Care
+                        </a>
+                        <a href="#" class="ccd_menu_item" t-att-class="{ active: state.currentTab === 'customer_directory' }" t-on-click.prevent="() => this.switchTab('customer_directory')">
+                            <i class="fa fa-address-book"/> Customers Directory 
+                        </a>
+                        <a href="#" class="ccd_menu_item" t-att-class="{ active: state.currentTab === 'tracking' }" t-on-click.prevent="() => this.switchTab('tracking')">
+                            <i class="fa fa-bullseye"/> Tracking Customer
+                        </a>
+                    </div>
+
+                    <div class="ccd_menu_group">
+                        <div class="ccd_menu_title">Finance</div>
+                        <a href="#" class="ccd_menu_item" t-att-class="{active : state.currentTab === 'invoicing' }" t-on-click.prevent="() => this.switchTab('invoicing')">
+                            <i class="fa fa-credit-card"/> Invoicing
+                        </a>
+                        <a href="#" class="ccd_menu_item">
+                            <i class="fa fa-line-chart"/> Benchmarks
+                        </a>
+                    </div>
+                </aside>
+
+                <main class="ccd_content">
+                    <t t-if="state.loading">
+                        <div class="ccd_loading">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <t t-if="state.currentTab === 'dashboard'">
+                            <div class="ccd_kpi_grid">
+                                <div class="ccd_card">
+                                    <div class="ccd_card_label">Total deals</div>
+                                    <div class="ccd_card_value"><t t-esc="state.kpis.totalDeals"/></div>
+                                </div>
+                                <div class="ccd_card">
+                                    <div class="ccd_card_label">Average deal</div>
+                                    <div class="ccd_card_value">$<t t-esc="formatCurrency(state.kpis.avgDeal)"/></div>
+                                </div>
+                                <div class="ccd_card">
+                                    <div class="ccd_card_label">Leads</div>
+                                    <div class="ccd_card_value"><t t-esc="state.kpis.leadCount"/></div>
+                                </div>
+                                <div class="ccd_card">
+                                    <div class="ccd_card_label">Win rate</div>
+                                    <div class="ccd_card_value"><t t-esc="state.kpis.winRate"/>%</div>
+                                </div>
+                            </div>
+
+                            <div class="ccd_grid_two">
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Revenue by month</h4>
+                                        <span>Last 12 months</span>
+                                    </div>
+                                    <div class="ccd_line_chart">
+                                        <svg viewBox="0 0 600 160" preserveAspectRatio="none">
+                                            <path t-att-d="getLinePath(state.monthlySeries)" class="ccd_line_path"/>
+                                        </svg>
+                                        <div class="ccd_line_labels">
+                                            <t t-foreach="state.monthlySeries" t-as="point" t-key="point.key">
+                                                <span><t t-esc="point.label"/></span>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Leads by owner</h4>
+                                        <span>Top 6</span>
+                                    </div>
+                                    <div class="ccd_bar_chart">
+                                        <t t-set="maxOwner" t-value="Math.max(...state.ownerSeries.map(item => item.value), 1)"/>
+                                        <t t-foreach="state.ownerSeries" t-as="item" t-key="item.label">
+                                            <div class="ccd_bar_row">
+                                                <span class="ccd_bar_label"><t t-esc="item.label"/></span>
+                                                <div class="ccd_bar_track">
+                                                    <div class="ccd_bar_fill" t-att-style="'height: ' + getBarHeight(item.value, maxOwner) + '%;'"/>
+                                                </div>
+                                                <span class="ccd_bar_value"><t t-esc="item.value"/></span>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ccd_grid_two">
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Loyalty &amp; Discounts</h4>
+                                        <div class="ccd_panel_actions">
+                                            <button class="btn btn-light btn-sm" t-on-click="openLoyaltyPrograms">Open</button>
+                                            <button class="btn btn-primary btn-sm" t-on-click="openCreateLoyaltyProgram">Add</button>
+                                        </div>
+                                    </div>
+                                    <div class="ccd_table ccd_table_four ccd_table_scroll">
+                                        <div class="ccd_table_head">
+                                            <span>Name</span>
+                                            <span>Type</span>
+                                            <span>Status</span>
+                                        </div>
+                                        <t t-foreach="state.loyaltyPrograms.slice(0, 6)" t-as="program" t-key="program.id">
+                                            <div class="ccd_table_row" t-on-dblclick="() => this.openLoyaltyProgram(program.id)" t-on-click.prevent="() => this.selectRow('program', program.id)" t-att-class="{ 'ccd_row_selected': state.selectedRow.type === 'program' &amp;&amp; state.selectedRow.id === program.id }">
+                                                <span><t t-esc="program.name"/></span>
+                                                <span><t t-esc="getProgramTypeLabel(program.program_type)"/></span>
+                                                <span class="ccd_badge" t-att-class="'ccd_badge_' + getProgramStatus(program).toLowerCase()">
+                                                    <t t-esc="getProgramStatus(program)"/>
+                                                </span>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.loyaltyPrograms.length">
+                                            <div class="ccd_table_empty">No loyalty programs found.</div>
+                                        </t>
+                                    </div>
+                                </div>
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Recent orders</h4>
+                                        <div class="ccd_panel_actions">
+                                            <button class="btn btn-light btn-sm" t-on-click="openSaleOrders">Sale</button>
+                                            <button class="btn btn-light btn-sm" t-on-click="openPosOrders">POS</button>
+                                        </div>
+                                    </div>
+                                    <div class="ccd_table ccd_table_four ccd_table_scroll">
+                                        <div class="ccd_table_head">
+                                            <span>Order</span>
+                                            <span>Customer</span>
+                                            <span>Total</span>
+                                            <span>Date</span>
+                                        </div>
+                                        <t t-foreach="state.recentOrders" t-as="order" t-key="order.key">
+                                            <div class="ccd_table_row" t-on-dblclick="() => this.openOrderFromKey(order.key)" t-on-click.prevent="() => this.selectRow('order', order.key)" t-att-class="{ 'ccd_row_selected': state.selectedRow.type === 'order' &amp;&amp; state.selectedRow.id === order.key }">
+                                                <div class="ccd_order_cell">
+                                                    <div class="ccd_order_name"><t t-esc="order.name"/></div>
+                                                    <span class="ccd_tag" t-att-class="order.type === 'POS' ? 'ccd_tag_pos' : 'ccd_tag_sale'">
+                                                        <t t-esc="order.type"/>
+                                                    </span>
+                                                </div>
+                                                <span><t t-esc="order.partner"/></span>
+                                                <span>$<t t-esc="formatCurrency(order.amount)"/></span>
+                                                <span><t t-esc="formatDate(order.date)"/></span>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.recentOrders.length">
+                                            <div class="ccd_table_empty">No recent orders found.</div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ccd_grid_two">
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Point transactions</h4>
+                                        <div class="ccd_panel_actions">
+                                            <button class="btn btn-light btn-sm" t-on-click="openPointTxList">Open</button>
+                                        </div>
+                                    </div>
+                                    <div class="ccd_table ccd_table_four ccd_table_scroll">
+                                        <div class="ccd_table_head">
+                                            <span>Customer</span>
+                                            <span>Type</span>
+                                            <span>Amount</span>
+                                            <span>Date</span>
+                                        </div>
+                                        <t t-foreach="state.pointTxs" t-as="tx" t-key="tx.id">
+                                            <div class="ccd_table_row" t-on-dblclick="() => this.openPointTx(tx.id)" t-on-click.prevent="() => this.selectRow('point', tx.id)" t-att-class="{ 'ccd_row_selected': state.selectedRow.type === 'point' &amp;&amp; state.selectedRow.id === tx.id }">
+                                                <span><t t-esc="tx.partner_id ? tx.partner_id[1] : '-'"/></span>
+                                                <span class="ccd_badge" t-att-class="getPointBadgeClass(tx.point_type)">
+                                                    <t t-esc="getPointTypeLabel(tx.point_type)"/>
+                                                </span>
+                                                <span><t t-esc="formatCurrency(tx.amount)"/></span>
+                                                <span><t t-esc="formatDateTime(tx.create_date)"/></span>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.pointTxs.length">
+                                            <div class="ccd_table_empty">No point transactions found.</div>
+                                        </t>
+                                    </div>
+                                </div>
+
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Coin transactions</h4>
+                                        <div class="ccd_panel_actions">
+                                            <button class="btn btn-light btn-sm" t-on-click="openCoinTxList">Open</button>
+                                        </div>
+                                    </div>
+                                    <div class="ccd_table ccd_table_four ccd_table_scroll">
+                                        <div class="ccd_table_head">
+                                            <span>Customer</span>
+                                            <span>Type</span>
+                                            <span>Amount</span>
+                                            <span>Date</span>
+                                        </div>
+                                        <t t-foreach="state.coinTxs" t-as="tx" t-key="tx.id">
+                                            <div class="ccd_table_row" t-on-dblclick="() => this.openCoinTx(tx.id)" t-on-click.prevent="() => this.selectRow('coin', tx.id)" t-att-class="{ 'ccd_row_selected': state.selectedRow.type === 'coin' &amp;&amp; state.selectedRow.id === tx.id }">
+                                                <span><t t-esc="tx.partner_id ? tx.partner_id[1] : '-'"/></span>
+                                                <span class="ccd_badge" t-att-class="getCoinBadgeClass(tx.tx_type)">
+                                                    <t t-esc="getCoinTypeLabel(tx.tx_type)"/>
+                                                </span>
+                                                <span><t t-esc="formatCurrency(tx.amount)"/></span>
+                                                <span><t t-esc="formatDateTime(tx.create_date)"/></span>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.coinTxs.length">
+                                            <div class="ccd_table_empty">No coin transactions found.</div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <t t-if="state.currentTab === 'loyalty'">
+                            <div class="ccd_panel">
+                                <div class="ccd_panel_header">
+                                    <h4>Loyalty &amp; Discounts</h4>
+                                    <div class="ccd_panel_actions">
+                                        <button class="btn btn-light btn-sm" t-on-click="openLoyaltyPrograms">Open</button>
+                                        <button class="btn btn-primary btn-sm" t-on-click="openCreateLoyaltyProgram">Add</button>
+                                    </div>
+                                </div>
+                                <div class="ccd_table ccd_table_five ccd_table_scroll">
+                                    <div class="ccd_table_head">
+                                        <span>Name</span>
+                                        <span>Type</span>
+                                        <span>Conditions</span>
+                                        <span>Rewards</span>
+                                        <span>Status</span>
+                                    </div>
+                                    <t t-foreach="state.loyaltyPrograms" t-as="program" t-key="program.id">
+                                        <div class="ccd_table_row" t-on-dblclick="() => this.openLoyaltyProgram(program.id)" t-on-click.prevent="() => this.selectRow('loyalty_program', program.id)" t-att-class="{ 'ccd_row_selected': state.selectedRow.type === 'loyalty_program' &amp;&amp; state.selectedRow.id === program.id }">
+                                            <span><t t-esc="program.name"/></span>
+                                            <span><t t-esc="getProgramTypeLabel(program.program_type)"/></span>
+                                            
+                                            <div class="ccd_chip_list">
+                                                <t t-foreach="program.rules" t-as="rule" t-key="rule.id">
+                                                    <span class="ccd_chip"><t t-esc="formatRuleSummary(rule)"/></span>
+                                                </t>
+                                                <t t-if="!program.rules.length">
+                                                    <span class="ccd_table_empty">-</span>
+                                                </t>
+                                            </div>
+                                            <div class="ccd_chip_list">
+                                                <t t-foreach="program.rewards" t-as="reward" t-key="reward.id">
+                                                    <span class="ccd_chip"><t t-esc="formatRewardSummary(reward)"/></span>
+                                                </t>
+                                                <t t-if="!program.rewards.length">
+                                                    <span class="ccd_table_empty">-</span>
+                                                </t>
+                                            </div>
+                                            <span class="ccd_badge" t-att-class="'ccd_badge_' + getProgramStatus(program).toLowerCase()">
+                                                <t t-esc="getProgramStatus(program)"/>
+                                            </span>
+                                        </div>
+                                    </t>
+                                    <t t-if="!state.loyaltyPrograms.length">
+                                        <div class="ccd_table_empty">No loyalty programs found.</div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+
+                        <t t-if="state.currentTab === 'crm'">
+                            <div class="ccd_grid_two">
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Top deals</h4>
+                                        <span>CRM opportunities</span>
+                                    </div>
+                                    <div class="ccd_deal_list">
+                                        <t t-foreach="state.topDeals" t-as="deal" t-key="deal.id">
+                                            <div class="ccd_deal_item" t-on-dblclick="() => this.openDeal(deal.id)" t-on-click.prevent="() => this.selectRow('deal', deal.id)" t-att-class="{ 'ccd_row_selected': state.selectedRow.type === 'deal' &amp;&amp; state.selectedRow.id === deal.id }">
+                                                <div>
+                                                    <div class="ccd_deal_name"><t t-esc="deal.name"/></div>
+                                                    <div class="ccd_deal_sub">Owner: <t t-esc="deal.user_id ? deal.user_id[1] : 'Unassigned'"/></div>
+                                                </div>
+                                                <div class="ccd_deal_value">$<t t-esc="formatCurrency(deal.expected_revenue)"/></div>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.topDeals.length">
+                                            <div class="ccd_table_empty">No opportunities found.</div>
+                                        </t>
+                                    </div>
+                                </div>
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Monthly goal</h4>
+                                        <span><t t-esc="state.nowLabel"/></span>
+                                    </div>
+                                    <div class="ccd_gauge_wrap">
+                                        <div class="ccd_gauge" t-att-style="getGaugeStyle()">
+                                            <div class="ccd_gauge_inner">
+                                                <div class="ccd_gauge_value">$<t t-esc="formatCurrency(state.monthlyGoal.value)"/></div>
+                                                <div class="ccd_gauge_target">Target $<t t-esc="formatCurrency(state.monthlyGoal.target)"/></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ccd_grid_three">
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Leads by medium</h4>
+                                    </div>
+                                    <div class="ccd_hbar_chart">
+                                        <t t-set="maxMedium" t-value="Math.max(...state.leadsByMedium.map(item => item.value), 1)"/>
+                                        <t t-foreach="state.leadsByMedium" t-as="item" t-key="item.label" t-foreach-index="index">
+                                            <div class="ccd_hbar_row">
+                                                <span class="ccd_hbar_label"><t t-esc="item.label"/></span>
+                                                <div class="ccd_hbar_track">
+                                                    <div class="ccd_hbar_fill" t-att-style="'width: ' + getBarWidth(item.value, maxMedium) + '%; background: ' + getSeriesColor(index, ['#ff9f43', '#00cfe8', '#7367f0', '#28c76f', '#ea5455']) + ';'"/>
+                                                </div>
+                                                <span class="ccd_hbar_value"><t t-esc="item.percent"/>%</span>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.leadsByMedium.length">
+                                            <div class="ccd_table_empty">No data found.</div>
+                                        </t>
+                                    </div>
+                                </div>
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Leads by campaign</h4>
+                                    </div>
+                                    <div class="ccd_hbar_chart">
+                                        <t t-set="maxCampaign" t-value="Math.max(...state.leadsByCampaign.map(item => item.value), 1)"/>
+                                        <t t-foreach="state.leadsByCampaign" t-as="item" t-key="item.label" t-foreach-index="index">
+                                            <div class="ccd_hbar_row">
+                                                <span class="ccd_hbar_label"><t t-esc="item.label"/></span>
+                                                <div class="ccd_hbar_track">
+                                                    <div class="ccd_hbar_fill" t-att-style="'width: ' + getBarWidth(item.value, maxCampaign) + '%; background: ' + getSeriesColor(index, ['#7367f0', '#00cfe8', '#ff9f43', '#ea5455', '#28c76f']) + ';'"/>
+                                                </div>
+                                                <span class="ccd_hbar_value"><t t-esc="item.percent"/>%</span>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.leadsByCampaign.length">
+                                            <div class="ccd_table_empty">No data found.</div>
+                                        </t>
+                                    </div>
+                                </div>
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Leads by source</h4>
+                                    </div>
+                                    <div class="ccd_hbar_chart">
+                                        <t t-set="maxSource" t-value="Math.max(...state.leadsBySource.map(item => item.value), 1)"/>
+                                        <t t-foreach="state.leadsBySource" t-as="item" t-key="item.label" t-foreach-index="index">
+                                            <div class="ccd_hbar_row">
+                                                <span class="ccd_hbar_label"><t t-esc="item.label"/></span>
+                                                <div class="ccd_hbar_track">
+                                                    <div class="ccd_hbar_fill" t-att-style="'width: ' + getBarWidth(item.value, maxSource) + '%; background: ' + getSeriesColor(index, ['#28c76f', '#7367f0', '#ff9f43', '#00cfe8', '#ea5455']) + ';'"/>
+                                                </div>
+                                                <span class="ccd_hbar_value"><t t-esc="item.percent"/>%</span>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.leadsBySource.length">
+                                            <div class="ccd_table_empty">No data found.</div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <t t-if="state.currentTab === 'email_marketing'">
+                            <t t-if="state.emailMarketing.loading">
+                                <div class="ccd_loading">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <t t-set="selectedTemplate" t-value="getSelectedEmailTemplate()"/>
+                                <div class="ccd_panel ccd_email_panel">
+                                    <div class="ccd_email_header">
+                                        <div class="ccd_email_stats">
+                                            <div class="ccd_email_stat">
+                                                <div class="ccd_email_stat_value"><t t-esc="state.emailMarketing.stats.total"/></div>
+                                                <div class="ccd_email_stat_label">Total templates</div>
+                                            </div>
+                                            <div class="ccd_email_stat">
+                                                <div class="ccd_email_stat_value"><t t-esc="state.emailMarketing.stats.recent"/></div>
+                                                <div class="ccd_email_stat_label">Updated 30 days</div>
+                                            </div>
+                                            <div class="ccd_email_stat">
+                                                <div class="ccd_email_stat_value"><t t-esc="state.emailMarketing.stats.withCampaign"/></div>
+                                                <div class="ccd_email_stat_label">With campaign</div>
+                                            </div>
+                                            <div class="ccd_email_stat">
+                                                <div class="ccd_email_stat_value"><t t-esc="state.emailMarketing.stats.lastUpdated"/></div>
+                                                <div class="ccd_email_stat_label">Last update</div>
+                                            </div>
+                                        </div>
+                                        <div class="ccd_email_filters">
+                                            <div class="ccd_email_search">
+                                                <i class="fa fa-search"/>
+                                                <input type="text" placeholder="Search templates..." t-on-input="onEmailSearchInput"/>
+                                            </div>
+                                            <select class="ccd_email_select" t-on-change="onEmailTagChange">
+                                                <t t-foreach="state.emailMarketing.tags" t-as="tag" t-key="tag">
+                                                    <option t-att-selected="tag === state.emailMarketing.selectedTag" t-att-value="tag">
+                                                        <t t-esc="tag"/>
+                                                    </option>
+                                                </t>
+                                            </select>
+                                            <button class="btn btn-light" t-on-click="openEmailMarketingApp">Open app</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="ccd_email_detail">
+                                        <div>
+                                            <div class="ccd_email_detail_title">
+                                                <t t-esc="selectedTemplate ? selectedTemplate.subject : 'Select a template'"/>
+                                            </div>
+                                            <div class="ccd_email_detail_meta">
+                                                <span>Campaign: <t t-esc="selectedTemplate ? selectedTemplate.campaign : '-'"/></span>
+                                                <span>Owner: <t t-esc="selectedTemplate ? selectedTemplate.author : '-'"/></span>
+                                                <span>State: <t t-esc="selectedTemplate ? selectedTemplate.state : '-'"/></span>
+                                            </div>
+                                        </div>
+                                        <div class="ccd_email_detail_actions">
+                                            <button class="btn btn-primary" t-att-disabled="!selectedTemplate" t-on-click="useSelectedEmailTemplate">Use template</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="ccd_email_layout">
+                                        <div class="ccd_email_list">
+                                            <div class="ccd_email_list_header">Templates</div>
+                                            <t t-foreach="state.emailMarketing.filtered" t-as="template" t-key="template.id">
+                                                <div class="ccd_email_list_item" t-att-class="{ active: state.emailMarketing.selectedId === template.id }" t-on-click="() => this.selectEmailTemplate(template.id)" t-on-dblclick="() => this.openMailingTemplate(template.id)">
+                                                    <div class="ccd_email_list_name"><t t-esc="template.name"/></div>
+                                                    <div class="ccd_email_list_subject"><t t-esc="template.subject"/></div>
+                                                    <div class="ccd_email_list_meta">
+                                                        <span><t t-esc="template.mailingType"/></span>
+                                                        <span><t t-esc="formatDate(template.writeDate || template.createDate)"/></span>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                            <t t-if="!state.emailMarketing.filtered.length">
+                                                <div class="ccd_table_empty">No templates found.</div>
+                                            </t>
+                                        </div>
+                                        <div class="ccd_email_gallery">
+                                            <t t-foreach="state.emailMarketing.filtered" t-as="template" t-key="template.id">
+                                                <div class="ccd_email_card" t-att-class="'ccd_email_theme_' + template.theme + (state.emailMarketing.selectedId === template.id ? ' is_selected' : '')" t-on-click="() => this.selectEmailTemplate(template.id)" t-on-dblclick="() => this.openMailingTemplate(template.id)">
+                                                    <div class="ccd_email_card_preview">
+                                                        <div class="ccd_email_card_badge"><t t-esc="template.state"/></div>
+                                                    </div>
+                                                    <div class="ccd_email_card_body">
+                                                        <div class="ccd_email_card_title"><t t-esc="template.subject"/></div>
+                                                        <div class="ccd_email_card_text"><t t-esc="template.preview"/></div>
+                                                        <div class="ccd_email_card_tags">
+                                                            <t t-foreach="template.tags" t-as="tag" t-key="tag">
+                                                                <span class="ccd_email_tag"><t t-esc="tag"/></span>
+                                                            </t>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </t>
+
+                        <t t-if="state.currentTab === 'call_center'">
+                            <div class="ccd_panel">
+                                <div class="ccd_panel_header">
+                                    <h4>Customer interactions</h4>
+                                    <div class="ccd_panel_actions">
+                                        <button class="btn btn-light btn-sm" t-on-click="loadInteractionData">Refresh</button>
+                                        <button class="btn btn-primary btn-sm" t-on-click="openCreateInteraction">Log interaction</button>
+                                    </div>
+                                </div>
+                                <div class="ccd_table ccd_table_five ccd_table_scroll">
+                                    <div class="ccd_table_head">
+                                        <span>Date</span>
+                                        <span>Customer</span>
+                                        <span>Channel</span>
+                                        <span>Summary</span>
+                                        <span>Actions</span>
+                                    </div>
+                                    <t t-foreach="state.interactions" t-as="interaction" t-key="interaction.id">
+                                        <div class="ccd_table_row" t-on-dblclick="() => this.openInteraction(interaction.id)" t-on-click.prevent="() => this.selectRow('interaction', interaction.id)" t-att-class="{ 'ccd_row_selected': state.selectedRow.type === 'interaction' &amp;&amp; state.selectedRow.id === interaction.id }">
+                                            <span><t t-esc="formatDateTime(interaction.date)"/></span>
+                                            <span><t t-esc="interaction.partner_id ? interaction.partner_id[1] : '-'"/></span>
+                                            <span><t t-esc="interaction.channel"/></span>
+                                            <span class="ccd_truncate"><t t-esc="interaction.summary"/></span>
+                                            <div class="ccd_action_group">
+                                                <button class="btn btn-light btn-sm" t-on-click="() => this.openInteraction(interaction.id)">View</button>
+                                                <button t-att-class="getOutcomeButtonClass('btn btn-outline-success btn-sm', interaction.outcome, 'positive')" t-on-click="() => this.setInteractionOutcome(interaction.id, 'positive')">Positive</button>
+                                                <button t-att-class="getOutcomeButtonClass('btn btn-outline-secondary btn-sm', interaction.outcome, 'neutral')" t-on-click="() => this.setInteractionOutcome(interaction.id, 'neutral')">Neutral</button>
+                                                <button t-att-class="getOutcomeButtonClass('btn btn-outline-danger btn-sm', interaction.outcome, 'negative')" t-on-click="() => this.setInteractionOutcome(interaction.id, 'negative')">Negative</button>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <t t-if="!state.interactions.length">
+                                        <div class="ccd_table_empty">No interactions found.</div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+
+                        <t t-if="state.currentTab === 'customers'">
+                            <div class="ccd_kpi_grid">
+                                <div class="ccd_card">
+                                    <div class="ccd_card_label">Total customers</div>
+                                    <div class="ccd_card_value"><t t-esc="state.customerSummary.total"/></div>
+                                </div>
+                                <div class="ccd_card">
+                                    <div class="ccd_card_label">Total points</div>
+                                    <div class="ccd_card_value"><t t-esc="formatCurrency(state.customerSummary.pointsTotal)"/></div>
+                                </div>
+                                <div class="ccd_card">
+                                    <div class="ccd_card_label">Gold</div>
+                                    <div class="ccd_card_value"><t t-esc="state.customerSummary.tierCounts['Gold'] || 0"/></div>
+                                </div>
+                                <div class="ccd_card">
+                                    <div class="ccd_card_label">Silver</div>
+                                    <div class="ccd_card_value"><t t-esc="state.customerSummary.tierCounts['Silver'] || 0"/></div>
+                                </div>
+                                <div class="ccd_card">
+                                    <div class="ccd_card_label">Platinum</div>
+                                    <div class="ccd_card_value"><t t-esc="state.customerSummary.tierCounts['Platinum'] || 0"/></div>
+                                </div>
+                                <div class="ccd_card">
+                                    <div class="ccd_card_label">Bronze</div>
+                                    <div class="ccd_card_value"><t t-esc="state.customerSummary.tierCounts['Bronze'] || 0"/></div>
+                                </div>
+                            </div>
+
+                            <div class="ccd_grid_two">
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Top customers by revenue</h4>
+                                        <div class="ccd_panel_actions">
+                                            <button class="btn btn-light btn-sm" t-on-click="openCustomerList">Open</button>
+                                            <button class="btn btn-primary btn-sm" t-on-click="openCreateCustomer">Add</button>
+                                        </div>
+                                    </div>
+                                    <div class="ccd_table ccd_table_four ccd_table_scroll">
+                                        <div class="ccd_table_head">
+                                            <span>Customer</span>
+                                            <span>Tier</span>
+                                            <span>Points</span>
+                                            <span>Revenue</span>
+                                        </div>
+                                        <t t-foreach="state.topCustomers" t-as="customer" t-key="customer.id">
+                                            <div class="ccd_table_row" t-on-dblclick="() => this.openCustomerProfile(customer.id)" t-on-click.prevent="() => this.selectRow('customer', customer.id)" t-att-class="{ 'ccd_row_selected': state.selectedRow.type === 'customer' &amp;&amp; state.selectedRow.id === customer.id }">
+                                                <span><t t-esc="customer.name"/></span>
+                                                <span t-att-class="'ccd_tier_badge ' + getTierBadgeClass(customer.tier)">
+                                                    <t t-esc="customer.tier"/>
+                                                </span>
+                                                <span><t t-esc="formatCurrency(customer.points)"/></span>
+                                                <span><t t-esc="formatCurrency(customer.revenue)"/></span>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.topCustomers.length">
+                                            <div class="ccd_table_empty">No customer profiles yet.</div>
+                                        </t>
+                                    </div>
+                                </div>
+
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Revenue by segment</h4>
+                                        <div class="ccd_panel_actions">
+                                            <button class="btn btn-light btn-sm" t-on-click="openTierList">Manage tiers</button>
+                                        </div>
+                                    </div>
+                                    <div class="ccd_table">
+                                        <div class="ccd_table_head">
+                                            <span>Segment</span>
+                                            <span>Revenue</span>
+                                            <span></span>
+                                        </div>
+                                        <t t-foreach="state.segmentRevenue" t-as="segment" t-key="segment.label">
+                                            <div class="ccd_table_row">
+                                                <span>
+                                                    <span t-att-class="'ccd_tier_badge ' + getTierBadgeClass(segment.label)">
+                                                        <t t-esc="segment.label"/>
+                                                    </span>
+                                                </span>
+                                                <span><t t-esc="formatCurrency(segment.value)"/></span>
+                                                <span></span>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.segmentRevenue.length">
+                                            <div class="ccd_table_empty">No revenue data yet.</div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <t t-if="state.currentTab === 'tracking'">
+                            <div class="ccd_grid_two">
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Tracking Customer</h4>
+                                        <div class="ccd_panel_actions">
+                                            <button class="btn btn-light btn-sm" t-on-click="loadTrackingEvents">Refresh</button>
+                                            <button class="btn btn-primary btn-sm" t-on-click="sendTrackingJson">Send JSON</button>
+                                        </div>
+                                    </div>
+                                    <div class="ccd_tracking_form">
+                                        <div class="ccd_field_row">
+                                            <label>Email</label>
+                                            <input type="email" placeholder="customer@email.com" t-att-value="state.trackingEmail" t-on-input="onTrackingEmailInput"/>
+                                        </div>
+                                        <div class="ccd_field_row">
+                                            <label>Event JSON</label>
+                                            <textarea placeholder='{"event":"product_click","event_group":"interest","product_id":1,"url":"/product/sku-1"}' t-on-input="onTrackingJsonInput"><t t-esc="state.trackingJson"/></textarea>
+                                        </div>
+                                        <div class="ccd_help_text">Tip: add "email" in JSON or use the email field above.</div>
+                                    </div>
+                                </div>
+
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Recent Tracking Events</h4>
+                                        <span>Last 20</span>
+                                    </div>
+                                    <div class="ccd_table ccd_table_scroll">
+                                        <div class="ccd_table_head">
+                                            <span>Time</span>
+                                            <span>Event</span>
+                                            <span>Product</span>
+                                        </div>
+                                        <t t-foreach="state.trackingEvents" t-as="event" t-key="event.id">
+                                            <div class="ccd_table_row" t-on-dblclick="() => this.openTrackingEvent(event.id)" t-on-click.prevent="() => this.selectRow('tracking_event', event.id)" t-att-class="{ 'ccd_row_selected': state.selectedRow.type === 'tracking_event' &amp;&amp; state.selectedRow.id === event.id }">
+                                                <span><t t-esc="formatDateTime(event.event_time)"/></span>
+                                                <span><t t-esc="event.event_type"/></span>
+                                                <span><t t-esc="event.product_id ? event.product_id[1] : '-'"/></span>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.trackingEvents.length">
+                                            <div class="ccd_table_empty">No tracking events yet.</div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <t t-if="state.currentTab === 'customer_directory'">
+                            <div class="ccd_grid_two">
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Customers by type</h4>
+                                        <span>Purchase share</span>
+                                    </div>
+                                    <t t-if="state.customerTypeSeries.length">
+                                        <div class="ccd_donut" t-att-style="getDonutStyle(state.customerTypeSeries, ['#7367f0', '#00cfe8', '#ff9f43', '#28c76f', '#ea5455'])">
+                                            <div class="ccd_donut_center"><t t-esc="state.customerSummary.total || state.customerDirectory.length"/></div>
+                                        </div>
+                                        <div class="ccd_legend">
+                                            <t t-foreach="state.customerTypeSeries" t-as="item" t-key="item.label">
+                                                <div class="ccd_legend_item">
+                                                    <span><t t-esc="item.label"/></span>
+                                                    <span><t t-esc="item.value"/> (<t t-esc="item.percent"/>%)</span>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="ccd_table_empty">No chart data.</div>
+                                    </t>
+                                </div>
+
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Top customers by purchases</h4>
+                                        <span>Top 8</span>
+                                    </div>
+                                    <div class="ccd_hbar_chart">
+                                        <t t-set="maxPurchase" t-value="Math.max(...state.customerPurchaseSeries.map(item => item.value), 1)"/>
+                                        <t t-foreach="state.customerPurchaseSeries" t-as="item" t-key="item.label" t-foreach-index="index">
+                                            <div class="ccd_hbar_row">
+                                                <span class="ccd_hbar_label"><t t-esc="item.label"/></span>
+                                                <div class="ccd_hbar_track">
+                                                    <div class="ccd_hbar_fill" t-att-style="'width: ' + getBarWidth(item.value, maxPurchase) + '%; background: ' + getSeriesColor(index, ['#7367f0', '#00cfe8', '#ff9f43', '#28c76f', '#ea5455']) + ';'"/>
+                                                </div>
+                                                <span class="ccd_hbar_value"><t t-esc="item.value"/></span>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.customerPurchaseSeries.length">
+                                            <div class="ccd_table_empty">No chart data.</div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ccd_panel">
+                                <div class="ccd_panel_header">
+                                    <h4>Customer directory</h4>
+                                    <div class="ccd_panel_actions">
+                                        <button class="btn btn-light btn-sm" t-on-click="openPartnerList">Open</button>
+                                    </div>
+                                </div>
+                                <div class="ccd_table ccd_table_six ccd_table_scroll">
+                                    <div class="ccd_table_head">
+                                        <span>Customer</span>
+                                        <span>Purchases</span>
+                                        <span>Tier</span>
+                                        <span>Type</span>
+                                        <span>Segment</span>
+                                        <span>Revenue</span>
+                                    </div>
+                                    <t t-foreach="state.customerDirectory" t-as="customer" t-key="customer.partnerId || customer.profileId || customer.name">
+                                        <div class="ccd_table_row" t-on-dblclick="() => customer.partnerId &amp;&amp; this.openPartner(customer.partnerId)" t-on-click.prevent="() => this.selectRow('customer_directory', customer.partnerId || customer.profileId)" t-att-class="{ 'ccd_row_selected': state.selectedRow.type === 'customer_directory' &amp;&amp; state.selectedRow.id === (customer.partnerId || customer.profileId) }">
+                                            <span><t t-esc="customer.name"/></span>
+                                            <span><t t-esc="customer.purchaseCount"/></span>
+                                            <span>
+                                                <span t-att-class="'ccd_tier_badge ' + getTierBadgeClass(customer.tier)">
+                                                    <t t-esc="customer.tier"/>
+                                                </span>
+                                            </span>
+                                            <span><t t-esc="getCustomerTypeLabel(customer.customerType)"/></span>
+                                            <span><t t-esc="getCustomerSegmentLabel(customer.segment)"/></span>
+                                            <span>$<t t-esc="formatCurrency(customer.revenue)"/></span>
+                                        </div>
+                                    </t>
+                                    <t t-if="!state.customerDirectory.length">
+                                        <div class="ccd_table_empty">No customers found.</div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+
+                        <t t-if="state.currentTab === 'invoicing'">
+                            <t t-if="state.invoicing.available">
+                                <div class="ccd_kpi_grid">
+                                    <div class="ccd_card">
+                                        <div class="ccd_card_label">Total invoice value</div>
+                                        <div class="ccd_card_value">$<t t-esc="formatCurrency(state.invoicing.totalAmount)"/></div>
+                                    </div>
+                                    <div class="ccd_card">
+                                        <div class="ccd_card_label">Total due</div>
+                                        <div class="ccd_card_value">$<t t-esc="formatCurrency(state.invoicing.totalDue)"/></div>
+                                    </div>
+                                    <div class="ccd_card">
+                                        <div class="ccd_card_label">Paid</div>
+                                        <div class="ccd_card_value"><t t-esc="state.invoicing.paidCount"/></div>
+                                    </div>
+                                    <div class="ccd_card">
+                                        <div class="ccd_card_label">Overdue</div>
+                                        <div class="ccd_card_value"><t t-esc="state.invoicing.overdueCount"/></div>
+                                    </div>
+                                </div>
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_header">
+                                        <h4>Recent invoices</h4>
+                                        <div class="ccd_panel_actions">
+                                            <button class="btn btn-light btn-sm" t-on-click="openInvoiceList">Open</button>
+                                        </div>
+                                    </div>
+                                    <div class="ccd_table ccd_table_five ccd_table_scroll">
+                                        <div class="ccd_table_head">
+                                            <span>Invoice</span>
+                                            <span>Customer</span>
+                                            <span>Total</span>
+                                            <span>Due date</span>
+                                            <span>Status</span>
+                                        </div>
+                                        <t t-foreach="state.invoicing.recentInvoices" t-as="invoice" t-key="invoice.key">
+                                            <div class="ccd_table_row" t-on-dblclick="() => this.openInvoiceFromKey(invoice.key)" t-on-click.prevent="() => this.selectRow('invoice', invoice.key)" t-att-class="{ 'ccd_row_selected': state.selectedRow.type === 'invoice' &amp;&amp; state.selectedRow.id === invoice.key }">
+                                                <div class="ccd_order_cell">
+                                                    <div class="ccd_order_name"><t t-esc="invoice.name"/></div>
+                                                    <div class="ccd_deal_sub">Origin: <t t-esc="invoice.origin || '-'"/></div>
+                                                    <span class="ccd_tag" t-att-class="invoice.type === 'POS' ? 'ccd_tag_pos' : 'ccd_tag_sale'">
+                                                        <t t-esc="invoice.type"/>
+                                                    </span>
+                                                </div>
+                                                <span><t t-esc="invoice.partner"/></span>
+                                                <span>$<t t-esc="formatCurrency(invoice.amount)"/></span>
+                                                <span><t t-esc="formatDate(invoice.dueDate)"/></span>
+                                                <span t-att-class="'ccd_badge ' + getInvoiceBadgeClass(invoice.status)">
+                                                    <t t-esc="getInvoiceStatusLabel(invoice.status)"/>
+                                                </span>
+                                            </div>
+                                        </t>
+                                        <t t-if="!state.invoicing.invoices.length">
+                                            <div class="ccd_table_empty">No invoices found.</div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <div class="ccd_panel">
+                                    <div class="ccd_panel_body">
+                                        <div class="ccd_table_empty">Accounting module is required to show invoices.</div>
+                                    </div>
+                                </div>
+                            </t>
+                        </t>
+                    </t>
+                </main>
+            </div>
+        </div>
+    </t>    
+</templates>

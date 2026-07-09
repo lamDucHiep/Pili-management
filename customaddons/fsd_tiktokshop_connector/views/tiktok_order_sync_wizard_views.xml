@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tiktok_order_sync_wizard_form" model="ir.ui.view">
+        <field name="name">tiktok.order.sync.wizard.form</field>
+        <field name="model">tiktok.order.sync.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Sync TikTok Orders">
+                <group>
+                    <group>
+                        <field name="shop_id"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="status"/>
+                        <field name="limit"/>
+                        <field name="force_update_existing"/>
+                        <field name="create_missing_orders"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_sync_orders" string="Sync Orders" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

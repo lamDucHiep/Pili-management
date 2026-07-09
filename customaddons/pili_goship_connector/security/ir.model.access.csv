@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pili_goship_shipment_user,pili.goship.shipment user,model_pili_goship_shipment,base.group_user,1,1,0,0
+access_pili_goship_shipment_manager,pili.goship.shipment manager,model_pili_goship_shipment,base.group_system,1,1,1,1
+access_pili_goship_shipment_event_user,pili.goship.shipment.event user,model_pili_goship_shipment_event,base.group_user,1,0,0,0
+access_pili_goship_shipment_event_manager,pili.goship.shipment.event manager,model_pili_goship_shipment_event,base.group_system,1,1,1,1
+access_pili_goship_client,pili.goship.client,model_pili_goship_client,base.group_system,1,0,0,0

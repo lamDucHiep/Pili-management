@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pili_cart_lines" inherit_id="website_sale.cart_lines" name="PILI Cart Lines">
+        <xpath expr="//div[@id='cart_products']" position="replace">
+            <div id="cart_products"
+                 t-if="website_sale_order and website_sale_order.website_order_line"
+                 class="js_cart_lines pili-cart-list"
+                 t-att-data-order-id="website_sale_order.id"
+                 t-att-data-currency-id="website_sale_order.currency_id.id"
+                 t-att-data-currency-symbol="website_sale_order.currency_id.symbol"
+                 t-att-data-currency-position="website_sale_order.currency_id.position">
+                <div class="pili-cart-select-all">
+                    <label class="pili-cart-select-all__label">
+                        <input type="checkbox"
+                               class="pili-cart-select-all__input"
+                               checked="checked"
+                               onchange="window.piliCartSelectAll &amp;&amp; window.piliCartSelectAll(event, this)"/>
+                        <span class="pili-cart-select-all__text">Chọn tất cả</span>
+                    </label>
+                </div>
+                <t t-foreach="website_sale_order.website_order_line" t-as="line">
+                    <article class="o_cart_product"
+                             t-att-data-line-id="line.id"
+                             t-attf-data-product-id="#{line.product_id and line.product_id.id}"
+                             t-att-data-price-subtotal="line.price_subtotal"
+                             t-att-data-price-tax="line.price_tax"
+                             t-att-data-price-total="line.price_total">
+                        <label class="pili-cart-line__check">
+                            <input type="checkbox"
+                                   class="pili-cart-line__input"
+                                   checked="checked"
+                                   onchange="window.piliCartLineSelect &amp;&amp; window.piliCartLineSelect(event, this)"/>
+                        </label>
+                        <div class="o_cart_product_image">
+                            <t t-call="website_sale.cart_line_product_link">
+                                <img t-if="not line._is_sellable() and line.product_id.image_128"
+                                     t-att-src="image_data_uri(line.product_id.image_128)"
+                                     t-att-alt="line.name_short"/>
+                                <div t-else=""
+                                     t-field="line.product_id.image_128"
+                                     t-options="{'widget': 'image', 'qweb_img_responsive': False, 'class': 'img'}"/>
+                            </t>
+                        </div>
+
+                        <div class="o_cart_product_body">
+                            <div class="o_cart_product_header">
+                                <div class="o_cart_product_info">
+                                    <t t-call="website_sale.cart_line_product_link">
+                                        <h6 t-out="line._get_line_header()"/>
+                                    </t>
+                                    <t t-call="website_sale.cart_line_description_following_lines"/>
+                                </div>
+                                <a href="#"
+                                   aria-label="Xóa sản phẩm"
+                                   class="js_delete_product o_cart_product_remove"
+                                   title="Xóa sản phẩm"
+                                   onclick="window.piliCartDeleteLine &amp;&amp; window.piliCartDeleteLine(event, this)">
+                                    <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                                </a>
+                            </div>
+
+                            <div class="o_cart_product_footer">
+                                <div class="css_quantity input-group pili-qty"
+                                     name="website_sale_cart_line_quantity">
+                                    <a href="#"
+                                       class="btn btn-link pili-qty__btn pili-qty__btn--minus"
+                                       aria-label="Giảm số lượng"
+                                       title="Giảm số lượng"
+                                       onclick="window.piliCartQuantityClick &amp;&amp; window.piliCartQuantityClick(event, this)">
+                                        <i class="oi oi-minus position-relative z-1" aria-hidden="true"/>
+                                        <span class="material-symbols-outlined" aria-hidden="true">remove</span>
+                                    </a>
+                                    <input type="text"
+                                           class="js_quantity quantity form-control pili-qty__input"
+                                           t-att-data-line-id="line.id"
+                                           t-att-data-product-id="line.product_id.id"
+                                           t-att-value="line._get_displayed_quantity()"
+                                           onchange="window.piliCartQuantityChange &amp;&amp; window.piliCartQuantityChange(event, this)"/>
+                                    <a href="#"
+                                       class="btn btn-link pili-qty__btn pili-qty__btn--plus"
+                                       aria-label="Tăng số lượng"
+                                       title="Tăng số lượng"
+                                       onclick="window.piliCartQuantityClick &amp;&amp; window.piliCartQuantityClick(event, this)">
+                                        <i class="oi oi-plus position-relative z-1" aria-hidden="true"/>
+                                        <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                                    </a>
+                                </div>
+                                <div class="o_cart_product_price-wrap">
+                                    <t t-call="website_sale.cart_lines_price"/>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </t>
+            </div>
+        </xpath>
+    </template>
+</odoo>

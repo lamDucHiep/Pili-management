@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pili_smart_fit_log_list" model="ir.ui.view">
+        <field name="name">pili.smart.fit.log.list</field>
+        <field name="model">pili.smart.fit.log</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="submitted_at"/>
+                <field name="completed_at"/>
+                <field name="prediction_id"/>
+                <field name="status"/>
+                <field name="category"/>
+                <field name="product_tmpl_id"/>
+                <field name="product_variant_id" optional="show"/>
+                <field name="product_default_code" optional="show"/>
+                <field name="created_by_id"/>
+                <field name="creator_partner_id"/>
+                <field name="credits_used"/>
+                <field name="credits_used_value" optional="hide"/>
+                <field name="processing_seconds" optional="hide"/>
+                <field name="model_image_url" optional="hide"/>
+                <field name="garment_image_url" optional="hide"/>
+                <field name="result_image_url" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pili_smart_fit_log_form" model="ir.ui.view">
+        <field name="name">pili.smart.fit.log.form</field>
+        <field name="model">pili.smart.fit.log</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Request">
+                            <field name="prediction_id"/>
+                            <field name="status"/>
+                            <field name="category"/>
+                            <field name="source"/>
+                            <field name="submitted_at"/>
+                            <field name="completed_at"/>
+                        </group>
+                        <group string="Creator">
+                            <field name="created_by_id"/>
+                            <field name="creator_partner_id"/>
+                            <field name="credits_used"/>
+                            <field name="credits_used_value" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Product">
+                        <field name="product_tmpl_id"/>
+                        <field name="product_variant_id"/>
+                        <field name="product_name_snapshot"/>
+                        <field name="product_default_code"/>
+                    </group>
+                    <group string="Images">
+                        <field name="model_image_url" widget="url"/>
+                        <field name="garment_image_url" widget="url"/>
+                        <field name="result_image_url" widget="url"/>
+                    </group>
+                    <group string="Performance">
+                        <field name="processing_seconds" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Payload">
+                            <field name="request_payload_json"/>
+                        </page>
+                        <page string="Result">
+                            <field name="result_output_json"/>
+                        </page>
+                        <page string="Error">
+                            <field name="error_json"/>
+                        </page>
+                        <page string="Creator Snapshot">
+                            <field name="creator_snapshot_json"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pili_smart_fit_log_search" model="ir.ui.view">
+        <field name="name">pili.smart.fit.log.search</field>
+        <field name="model">pili.smart.fit.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="prediction_id"/>
+                <field name="status"/>
+                <field name="category"/>
+                <field name="product_tmpl_id"/>
+                <field name="product_variant_id"/>
+                <field name="product_default_code"/>
+                <field name="created_by_id"/>
+                <field name="creator_partner_id"/>
+                <filter name="completed" string="Completed" domain="[('status', '=', 'completed')]"/>
+                <filter name="failed" string="Failed" domain="[('status', '=', 'failed')]"/>
+                <filter name="pending" string="Pending" domain="[('status', 'not in', ['completed', 'failed'])]"/>
+                <filter name="today" string="Today" domain="[('submitted_at', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')), ('submitted_at', '&lt;=', context_today().strftime('%Y-%m-%d 23:59:59'))]"/>
+                <filter name="last_7_days" string="Last 7 Days" domain="[('submitted_at', '&gt;=', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter name="last_30_days" string="Last 30 Days" domain="[('submitted_at', '&gt;=', (context_today() - relativedelta(days=30)).strftime('%Y-%m-%d 00:00:00'))]"/>
+                <separator/>
+                <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                <filter name="group_product" string="Product" context="{'group_by': 'product_tmpl_id'}"/>
+                <filter name="group_creator" string="Creator" context="{'group_by': 'created_by_id'}"/>
+                <filter name="group_submitted_day" string="Submitted Date" context="{'group_by': 'submitted_at:day'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pili_smart_fit_log" model="ir.actions.act_window">
+        <field name="name">SmartFit Logs</field>
+        <field name="res_model">pili.smart.fit.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pili_smart_fit_log_search"/>
+    </record>
+
+    <record id="action_pili_smart_fit_dashboard_client" model="ir.actions.client">
+        <field name="name">SmartFit Dashboard</field>
+        <field name="tag">pili_smart_fit.dashboard</field>
+    </record>
+
+    <menuitem id="menu_pili_smart_fit_root"
+              name="SmartFit"
+              sequence="56"/>
+
+    <menuitem id="menu_pili_smart_fit_dashboard"
+              name="Dashboard"
+              parent="menu_pili_smart_fit_root"
+              action="action_pili_smart_fit_dashboard_client"
+              sequence="5"/>
+
+    <menuitem id="menu_pili_smart_fit_logs"
+              name="Try-On Logs"
+              parent="menu_pili_smart_fit_root"
+              action="action_pili_smart_fit_log"
+              sequence="10"/>
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_provider_form_payos" model="ir.ui.view">
+        <field name="name">PayOS Provider Form</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <group name="provider_credentials" position="inside">
+                <group string="PayOS" invisible="code != 'payos'" groups="base.group_system">
+                    <field name="payos_client_id" required="code == 'payos' and state != 'disabled'"/>
+                    <field name="payos_api_key" password="True" required="code == 'payos' and state != 'disabled'"/>
+                    <field name="payos_checksum_key" password="True" required="code == 'payos' and state != 'disabled'"/>
+                    <field name="payos_link_ttl_minutes"/>
+                    <field name="payos_test_amount_divisor" invisible="state != 'test'"/>
+                </group>
+                <group string="PayOS — Reduced Charge Experiment"
+                       invisible="code != 'payos'"
+                       groups="base.group_system">
+                    <div class="alert alert-danger" role="alert"
+                         invisible="not payos_reduced_charge_enabled"
+                         style="background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 10px; border-radius: 6px; margin-bottom: 8px;">
+                        <strong>Production charging 1/N</strong>
+                        <p style="margin: 4px 0 0 0;">
+                            The amount sent to PayOS is divided by the
+                            configured divisor. The order total, accounting
+                            amount and COD total are unchanged. The override
+                            automatically expires at the configured date.
+                        </p>
+                    </div>
+                    <field name="payos_reduced_charge_enabled"/>
+                    <field name="payos_reduced_charge_divisor"
+                           invisible="not payos_reduced_charge_enabled"/>
+                    <field name="payos_reduced_charge_expires_at"
+                           invisible="not payos_reduced_charge_enabled"/>
+                    <field name="payos_reduced_charge_audit_log"
+                           invisible="not payos_reduced_charge_audit_log"
+                           readonly="1"
+                           nolabel="1"
+                           widget="text"
+                           style="font-family: monospace; max-height: 160px; overflow: auto; background: #f8f8f8; padding: 8px; border: 1px solid #ddd;"/>
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>

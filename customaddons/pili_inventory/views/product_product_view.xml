@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="product_product_list_view_inherit_currency" model="ir.ui.view">
+        <field name="name">pili.product.list.inherit.currency</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <!-- Override lst_price field by adding/modifying the 'options' attribute -->
+            <field name='lst_price' position="replace">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="lst_price" optional="show" string="Sales Price" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+            </field>
+
+            <!-- Override standard_price field by adding/modifying the 'options' attribute -->
+            <field name='standard_price' position="replace">
+                <field name="cost_currency_id" column_invisible="True"/>
+                <field name="standard_price" optional="show" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="stock.stock_product_normal_action" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <record id="view_product_product_tree_inherit_sort" model="ir.ui.view">
+        <field name="name">product.product.list.inherit.sort</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="default_order">is_favorite desc,product_tmpl_id,size_sequence</attribute>
+            </xpath>
+
+            <field name="default_code" position="replace">
+                <field name="display_info_widget" widget="html" string="Name"/>
+                <field name="default_code" optional="show" readonly="1"/>
+            </field>
+
+            <field name="name" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+
+            <field name="product_template_variant_value_ids" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+
+            <field name="barcode" position="attributes">
+                <attribute name="optional">show</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="stock.stock_product_normal_action" model="ir.actions.act_window">
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <record id="view_product_product_tree_simple_transfer" model="ir.ui.view">
+        <field name="name">product.product.list.simple.transfer</field>
+        <field name="model">product.product</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="default_code" optional="show"/>
+                <field name="name"/>
+                <field name="lst_price" optional="hide"/>
+                <field name="uom_id" groups="uom.group_uom"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_picking_form_inherit_custom_search" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.custom.search</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_ids']/list/field[@name='product_id']" position="replace">
+                <field name="product_id" context="{'default_is_storable': True, 'list_view_ref': 'pili_inventory.view_product_product_tree_simple_transfer'}" required="1" readonly="(state != 'draft' and not additional) or move_lines_count &gt; 0" force_save="1"/>
+            </xpath>
+            <xpath expr="//field[@name='move_ids']/list/field[@name='forecast_availability']" position="attributes">
+                <attribute name="invisible">not product_id or product_uom_qty == 0</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+
+</odoo>

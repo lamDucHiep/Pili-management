@@ -1,0 +1,482 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * pili_inventory
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-30 07:20:45+0000\n"
+"PO-Revision-Date: 2026-03-30 07:20:45+0000\n"
+"Last-Translator: FusionDream Team\n"
+"Language-Team: Vietnamese\n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: pili_inventory
+#: model:ir.ui.menu,name:pili_inventory.menu_inventory_overview
+msgid "Overview"
+msgstr "Tổng quan"
+
+#. module: pili_inventory
+#: model:ir.ui.menu,name:pili_inventory.menu_inventory_control
+#: model:ir.actions.client,name:pili_inventory.inventory_custom_dashboard_client_action
+msgid "Inventory Dashboard"
+msgstr "Bảng điều khiển kho"
+
+#. module: pili_inventory
+#. odoo-python
+#: code:addons/pili_inventory/models/stock_picking.py:0
+msgid "A new stocking picking was added to the stocking inventory."
+msgstr "Một phiếu chuyển kho mới đã được thêm vào danh sách kho."
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "(Sign &amp; write full name)"
+msgstr "(Ký, họ tên)"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "<span class=\"pili-amount-label\">Total Amount (In words): </span>"
+msgstr "<span class=\"pili-amount-label\">Tổng số tiền (viết bằng chữ): </span>"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "<span class=\"pili-amount-text\">Zero</span>"
+msgstr "<span class=\"pili-amount-text\">Không đồng</span>"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "<span class=\"pili-notes-label\">Notes: </span>"
+msgstr "<span class=\"pili-notes-label\">Ghi chú: </span>"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "<span>...</span>"
+msgstr "<span>...</span>"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "<strong>Discount: </strong>"
+msgstr "<strong>Chiết khấu: </strong>"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+msgid "<strong>Net Amount: </strong>"
+msgstr "<strong>Tổng tiền thanh toán: </strong>"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+msgid "<strong>Total Amount: </strong>"
+msgstr "<strong>Tổng cộng tiền hàng: </strong>"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+msgid "Address:"
+msgstr "Địa chỉ:"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Barcode"
+msgstr "Mã vạch"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Company:"
+msgstr "Doanh nghiệp:"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Date:"
+msgstr "Time:"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Deliverer"
+msgstr "Người giao hàng"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Director"
+msgstr "Giám đốc"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+msgid "Dispatch Date:"
+msgstr "Time:"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+msgid "Dispatch No:"
+msgstr "ID Phiếu:"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+msgid "GOODS DISPATCH"
+msgstr "PHIẾU XUẤT KHO"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "GOODS RECEIPT"
+msgstr "PHIẾU NHẬP KHO"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "IMEI"
+msgstr "IMEI"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "No."
+msgstr "#"
+
+#. module: pili_inventory
+#: code:addons/pili_inventory/models/stock_picking.py:0
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "<span>Copy 1</span>"
+msgstr "<span>Liên 1</span>"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "<span>Copy 2</span>"
+msgstr "<span>Liên 2</span>"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "<span>Copy 3</span>"
+msgstr "<span>Liên 3</span>"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Prepared By"
+msgstr "Người lập phiếu"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Prepared By:"
+msgstr "Người lập:"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Print Date:"
+msgstr "Ngày in:"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Product Name"
+msgstr "Tên sản phẩm"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Qty"
+msgstr "SL"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Receiver"
+msgstr "Người nhận hàng"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "SKU"
+msgstr "Mã sản phẩm"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Stockkeeper"
+msgstr "Thủ kho"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Total"
+msgstr "Tổng"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Transfer No:"
+msgstr "ID Phiếu:"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Type:"
+msgstr "Kiểu:"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_dispatch_page
+#: model_terms:ir.ui.view,arch_db:pili_inventory.report_pili_goods_receipt_page
+msgid "Warehouse:"
+msgstr "Kho:"
+
+#. module: pili_inventory
+#: model:ir.model.fields,field_description:pili_inventory.field_res_users__pili_warehouse_ids
+msgid "Allowed Warehouses"
+msgstr "Kho được phép truy cập"
+
+#. module: pili_inventory
+#: model:ir.model.fields,help:pili_inventory.field_res_users__pili_warehouse_ids
+msgid ""
+"Warehouses this user is allowed to access. Leave empty for unrestricted "
+"access (admin default)."
+msgstr ""
+"Các kho người dùng này được phép truy cập. Để trống nếu muốn cho phép "
+"truy cập tất cả các kho (mặc định cho admin)."
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.pili_view_users_form_warehouse
+msgid "Warehouse Access"
+msgstr "Quyền truy cập kho"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.pili_view_users_form_warehouse
+msgid "All warehouses"
+msgstr "Tất cả các kho"
+
+#. module: pili_inventory
+#: model:ir.module.category,name:pili_inventory.module_category_pili_warehouse_access
+msgid "Warehouse Access Control"
+msgstr "Kiểm soát truy cập Kho"
+
+#. module: pili_inventory
+#: model:res.groups.privilege,name:pili_inventory.res_groups_privilege_pili_warehouse
+msgid "Warehouse Permissions"
+msgstr "Quyền truy cập Kho"
+
+#. module: pili_inventory
+#: model:res.groups,name:pili_inventory.group_pili_warehouse_all
+msgid "All Warehouses"
+msgstr "Tất cả kho"
+
+#. module: pili_inventory
+#: model:ir.ui.menu,name:pili_inventory.menu_hubs_operation_group
+msgid "Warehouse ⇌ Hub"
+msgstr "Kho ⇌ Hub"
+
+#. module: pili_inventory
+#: model:ir.ui.menu,name:pili_inventory.it_from_main_inventory
+msgid "Transfer to hub"
+msgstr "Phân phối hàng từ kho tổng"
+
+#. module: pili_inventory
+#: model:ir.ui.menu,name:pili_inventory.rcpt_from_main_inventory
+msgid "Receipt from hub"
+msgstr "Tiếp nhận hàng kho tổng"
+
+#. module: stock
+#: model:ir.model.fields,field_description:stock.field_stock_picking__picking_type_id
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__name
+msgid "Operation Type"
+msgstr "Loại chuyển hàng"
+
+#. module: stock
+#: model:ir.model.fields,field_description:stock.field_stock_picking__location_id
+msgid "Source Location"
+msgstr "Kho chuyển"
+
+#. module: stock
+#: model:ir.model.fields,field_description:stock.field_stock_picking__location_dest_id
+msgid "Destination Location"
+msgstr "Kho nhận"
+
+#. module: stock
+#: model:ir.model.fields,field_description:stock.field_stock_picking__scheduled_date
+msgid "Scheduled Date"
+msgstr "Ngày dự kiến đến"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.view_picking_form_pili_outgoing_label
+msgid "Customer"
+msgstr "Khách hàng"
+
+#. module: pili_inventory
+#. odoo-python
+#: code:customaddons/pili_inventory/models/stock_picking.py:0
+msgid "Transfer to hub"
+msgstr "Phân phối hàng từ kho tổng"
+
+#. module: pili_inventory
+#. odoo-python
+#: code:customaddons/pili_inventory/models/stock_picking.py:0
+msgid "Receipt from hub"
+msgstr "Tiếp nhận hàng kho tổng"
+
+#. module: pili_inventory
+#. odoo-javascript
+#: code:addons/pili_inventory/static/src/js/res_user_group_ids_filed_patch.js:0
+msgid "Detail Permissions"
+msgstr "Phân quyền chi tiết"
+
+#. module: pili_inventory
+#. odoo-javascript
+#: code:addons/pili_inventory/static/src/js/res_user_group_ids_filed_patch.js:0
+msgid "View/Edit Inventory Permission Details"
+msgstr "Xem / Chỉnh sửa phân quyền kho chi tiết"
+
+#. module: pili_inventory
+#. odoo-javascript
+#: code:addons/pili_inventory/static/src/js/res_user_group_ids_filed_patch.js:0
+msgid "Please save the user before viewing detailed permissions."
+msgstr "Vui lòng lưu người dùng trước khi xem phân quyền chi tiết."
+
+#. module: pili_inventory
+#. odoo-javascript
+#: code:addons/pili_inventory/static/src/js/res_user_group_ids_filed_patch.js:0
+msgid "Inventory Permission Details"
+msgstr "Chi tiết quyền kho"
+
+#. module: pili_inventory
+#. odoo-python
+#: code:addons/pili_inventory/wizards/pili_stock_permission_wizard.py:0
+msgid "Stock Picking & Transfers"
+msgstr "Phiếu kho & Điều chuyển"
+
+#. module: pili_inventory
+#. odoo-python
+#: code:addons/pili_inventory/wizards/pili_stock_permission_wizard.py:0
+msgid "Stock Move Details"
+msgstr "Chi tiết điều chuyển"
+
+#. module: pili_inventory
+#. odoo-python
+#: code:addons/pili_inventory/wizards/pili_stock_permission_wizard.py:0
+msgid "Move Line Details"
+msgstr "Chi tiết dòng điều chuyển"
+
+#. module: pili_inventory
+#. odoo-python
+#: code:addons/pili_inventory/wizards/pili_stock_permission_wizard.py:0
+msgid "Stock Location"
+msgstr "Vị trí kho"
+
+#. module: pili_inventory
+#. odoo-python
+#: code:addons/pili_inventory/wizards/pili_stock_permission_wizard.py:0
+msgid "Warehouse"
+msgstr "Kho hàng"
+
+#. module: pili_inventory
+#. odoo-python
+#: code:addons/pili_inventory/wizards/pili_stock_permission_wizard.py:0
+msgid "Orderpoint / Reordering Rule"
+msgstr "Điểm đặt hàng / Tái cung ứng"
+
+#. module: pili_inventory
+#. odoo-python
+#: code:addons/pili_inventory/wizards/pili_stock_permission_wizard.py:0
+msgid "Scrap"
+msgstr "Phế phẩm"
+
+#. module: pili_inventory
+#. odoo-python
+#: code:addons/pili_inventory/wizards/pili_stock_permission_wizard.py:0
+msgid "Operation Types"
+msgstr "Loại chuyển hàng"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.view_pili_stock_permission_wizard_form
+msgid "Notice: The current access group (Manager / User) has a fixed configuration. You can only view the details and cannot modify them."
+msgstr "Lưu ý: Nhóm quyền hiện tại (Quản lý / Người dùng) có cấu hình cố định. Bạn chỉ có thể xem chi tiết và không thể chỉnh sửa."
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.view_pili_stock_permission_wizard_form
+msgid "Instruction: Custom access group. You can check/uncheck the boxes below to change the Read/Write/Create/Delete permissions of this group."
+msgstr "Hướng dẫn: Đây là nhóm quyền tùy chỉnh. Bạn có thể tích hoặc bỏ tích các ô bên dưới để thay đổi quyền Xem/Sửa/Tạo/Xóa của nhóm này."
+
+#. module: pili_inventory
+#: model:ir.model.fields,field_description:pili_inventory.field_pili_stock_permission_wizard__user_id
+msgid "User"
+msgstr "Người dùng"
+
+#. module: pili_inventory
+#: model:ir.model.fields,field_description:pili_inventory.field_pili_stock_permission_wizard__group_id
+msgid "Inventory Group"
+msgstr "Nhóm quyền kho"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.view_pili_stock_permission_wizard_form
+msgid "Detailed Permission List"
+msgstr "Danh sách phân quyền chi tiết"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.view_pili_stock_permission_wizard_form
+msgid "Permission for user"
+msgstr "Phân quyền cho đối tượng"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.view_pili_stock_permission_wizard_form
+msgid "Read"
+msgstr "Xem"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.view_pili_stock_permission_wizard_form
+msgid "Write"
+msgstr "Sửa"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.view_pili_stock_permission_wizard_form
+msgid "Create"
+msgstr "Tạo"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.view_pili_stock_permission_wizard_form
+msgid "Delete"
+msgstr "Xóa"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.view_pili_stock_permission_wizard_form
+msgid "Save & Apply Changes"
+msgstr "Lưu & Áp dụng thay đổi"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.view_pili_stock_permission_wizard_form
+msgid "Reset to default"
+msgstr "Thiết lập mặc định"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.view_pili_stock_permission_wizard_form
+msgid "Close"
+msgstr "Đóng"
+
+#. module: pili_inventory
+#: model_terms:ir.ui.view,arch_db:pili_inventory.view_pili_stock_permission_wizard_form
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: pili_inventory
+msgid "Warehouse Scopes"
+msgstr "Phạm vi Kho hàng"
+
+#. module: pili_inventory
+msgid "Data Access Scopes"
+msgstr "Phạm vi truy cập dữ liệu"
+
+#. module: pili_inventory
+msgid "Select warehouses linked to this role..."
+msgstr "Chọn các kho được liên kết với vai trò này..."

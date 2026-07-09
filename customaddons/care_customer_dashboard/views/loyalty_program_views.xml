@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_loyalty_program_form_inherit_care_customer" model="ir.ui.view">
+        <field name="name">loyalty.program.form.inherit.care.customer</field>
+        <field name="model">loyalty.program</field>
+        <field name="inherit_id" ref="loyalty.loyalty_program_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='program_type']" position="after">
+                <separator string="Allowed Customer Types"/>
+                <group col="4">
+                    <field name="care_allow_retail"/>
+                    <field name="care_allow_member"/>
+                    <field name="care_allow_vip"/>
+                    <field name="care_allow_agent"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_loyalty_program_gift_ewallet_form_inherit_care_customer" model="ir.ui.view">
+        <field name="name">loyalty.program.gift.ewallet.form.inherit.care.customer</field>
+        <field name="model">loyalty.program</field>
+        <field name="inherit_id" ref="loyalty.loyalty_program_gift_ewallet_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='program_type']" position="after">
+                <separator string="Allowed Customer Types"/>
+                <group col="4">
+                    <field name="care_allow_retail"/>
+                    <field name="care_allow_member"/>
+                    <field name="care_allow_vip"/>
+                    <field name="care_allow_agent"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit and extend the standard stock.picking form view -->
+    <record id="stock_picking_form_inherit_pili_barcode" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.pili.barcode</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!-- 1. Add custom SCSS class to the form view to apply custom styles -->
+            <xpath expr="//form" position="attributes">
+                <attribute name="class" add="o_form_view_custom_barcode" separator=" "/>
+            </xpath>
+
+            <!-- 2. Remove standard barcode field from its default position -->
+            <xpath expr="//field[@name='barcode']" position="replace"/>
+
+            <!-- 3. Insert the full-width barcode scanner dashboard below picking metadata -->
+            <xpath expr="//sheet/group[1]" position="after">
+                <div class="pili_barcode_scanner_container mb-4" data-od-id="pili-barcode-scanner-box">
+                    <field name="barcode" widget="pili_barcode_scanner" nolabel="1" placeholder="Type manually..."/>
+                </div>
+            </xpath>
+
+            <!-- 4. Insert custom large Save button in header before Validate button -->
+            <xpath expr="//header/button[@name='button_validate']" position="before">
+                <button name="action_pili_save_confirmation" string="Save" type="object" class="btn-success pili_btn_save_large" invisible="state in ('done', 'cancel')" icon="fa-save"/>
+            </xpath>
+
+            <!-- 5. Insert custom full-width Save button at the bottom -->
+            <xpath expr="//notebook" position="after">
+                <div class="mt-4 mb-3 d-flex justify-content-center" data-od-id="pili-save-bottom-box">
+                    <button name="action_pili_save_confirmation" string="Save" type="object" class="btn-success btn-lg w-100 pili_btn_save_large_bottom" invisible="state in ('done', 'cancel')" icon="fa-save"/>
+                </div>
+            </xpath>
+
+            <!-- 6. Remove chatter to keep the form clean and distraction-free -->
+            <xpath expr="//chatter" position="replace"/>
+
+            <!-- 7. Inherit move_ids list fields and ensure standard float widget for editing -->
+            <xpath expr="//field[@name='move_ids']//field[@name='product_uom_qty']" position="replace">
+                <field name="product_uom_qty" widget="float" string="Demand Qty" readonly="not is_initial_demand_editable"/>
+            </xpath>
+            <xpath expr="//field[@name='move_ids']//field[@name='quantity']" position="attributes">
+                <attribute name="widget">float</attribute>
+                <attribute name="decoration-success">quantity == product_uom_qty</attribute>
+                <attribute name="decoration-danger">quantity &gt; product_uom_qty</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
